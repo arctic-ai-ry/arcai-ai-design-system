@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — story / vertical 1080 × 1920 (facets look)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* Story, Reel cover, TikTok, Shorts: 1080 × 1920 px. Facets look: white ground + facets.
+   Keep logo and text between y = 250 and y = 1580 (the apps cover the rest with their own buttons).
+   Text is in Finnish and English: Finnish shows by default, add ?lang=en for English. Edit the text in <main>; keep the positions. */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-facets--top-right { width: 50%; }
+.arcai-facets--bottom-right { width: 66%; }
+.arcai-logo { position: absolute; left: var(--m); top: calc(var(--u) * 23); }
+.arcai-title { position: absolute; left: calc(var(--m) - var(--u) * 0.38); top: calc(var(--u) * 43.5); font-size: calc(var(--u) * 9.6); }
+.arcai-lead { position: absolute; left: var(--m); top: calc(var(--u) * 64.5); width: calc(var(--u) * 80); }
+.offer { position: absolute; left: var(--m); top: calc(var(--u) * 80); }
+.offer .arcai-heading { margin-bottom: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.4); }
+.offer .arcai-checks { font-size: calc(var(--u) * 4.7); }
+.action { position: absolute; left: calc(var(--m) - var(--u) * 0.3); top: calc(var(--u) * 125.5); }
+.action .arcai-link { margin-top: calc(var(--u) * 1.8); padding-left: calc(var(--u) * 0.3); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" style="--w:1080; --h:1920">
+  <img class="arcai-facets arcai-facets--top-right" src="../../assets/facets/facets-top-right.svg" alt="">
+  <img class="arcai-facets arcai-facets--bottom-right" src="../../assets/facets/facets-bottom-right.svg" alt="">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+
+  <h1 class="arcai-title"><span lang="fi">Tekoäly<br>käyttöön</span><span lang="en">Put AI<br>to work</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></h1>
+  <p class="arcai-lead"><span lang="fi"><b>Arctic AI</b> rakentaa pohjoisen tekoälyverkostoa.</span><span lang="en"><b>Arctic AI</b> is building the AI network of Northern Finland.</span></p>
+
+  <section class="offer">
+    <h2 class="arcai-heading"><span lang="fi">Mitä teemme</span><span lang="en">What we do</span></h2>
+    <ul class="arcai-checks">
+      <li><span lang="fi">Tapahtumia ja kohtaamisia</span><span lang="en">Events and meetups</span></li>
+      <li><span lang="fi">Koulutuksia ja työpajoja</span><span lang="en">Training and workshops</span></li>
+      <li><span lang="fi">Kokeiluja ja pilotteja</span><span lang="en">Experiments and pilots</span></li>
+      <li><span lang="fi">Hackathoneja</span><span lang="en">Hackathons</span></li>
+      <li><span lang="fi">Tukea sääntelyyn</span><span lang="en">Help with regulation</span></li>
+    </ul>
+  </section>
+
+  <div class="action">
+    <p class="arcai-cta"><span lang="fi">Tule<br>mukaan</span><span lang="en">Join<br>us</span></p>
+    <p class="arcai-link">arcai.fi</p>
+  </div>
+</main>
+</body>
+</html>

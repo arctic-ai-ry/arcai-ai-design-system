@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — social post, square 1080 × 1080 (facets look)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* Square post, 1080 × 1080 px. Facets look: white ground + facets.
+   Text is in Finnish and English: Finnish shows by default, add ?lang=en for English. Edit the text in <main>; keep the positions. */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-facets--top-right { width: 46.2%; }
+.arcai-facets--bottom-right { width: 54%; }
+.arcai-logo { position: absolute; left: var(--m); top: calc(var(--u) * 5.2); }
+.arcai-title { position: absolute; left: calc(var(--m) - var(--u) * 0.38); top: calc(var(--u) * 29); font-size: calc(var(--u) * 9.6); }
+.arcai-lead { position: absolute; left: var(--m); top: calc(var(--u) * 50.5); width: calc(var(--u) * 66); }
+.action { position: absolute; left: calc(var(--m) - var(--u) * 0.3); bottom: calc(var(--u) * 6.2); }
+.action .arcai-link { margin-top: calc(var(--u) * 1.8); padding-left: calc(var(--u) * 0.3); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" style="--w:1080; --h:1080">
+  <img class="arcai-facets arcai-facets--top-right" src="../../assets/facets/facets-top-right.svg" alt="">
+  <img class="arcai-facets arcai-facets--bottom-right" src="../../assets/facets/facets-bottom-right.svg" alt="">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+
+  <h1 class="arcai-title"><span lang="fi">Tekoäly<br>käyttöön</span><span lang="en">Put AI<br>to work</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></h1>
+  <p class="arcai-lead"><span lang="fi"><b>Arctic AI</b> rakentaa pohjoisen tekoälyverkostoa.</span><span lang="en"><b>Arctic AI</b> is building the AI network of Northern Finland.</span></p>
+
+  <div class="action">
+    <p class="arcai-cta"><span lang="fi">Tule<br>mukaan</span><span lang="en">Join<br>us</span></p>
+    <p class="arcai-link">arcai.fi</p>
+  </div>
+</main>
+</body>
+</html>

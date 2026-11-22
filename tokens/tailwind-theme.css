@@ -1,0 +1,35 @@
+/* Arctic AI Association ry — Tailwind CSS v4 theme.
+   Usage:  @import "tailwindcss";  @import "./tailwind-theme.css";
+   Gives you: bg-navy, text-blue, from-blue via-teal to-flare, font-display, font-sans, ease-snap … */
+@theme {
+  --color-navy: #013047;
+  --color-blue: #06547f;
+  --color-teal: #17b588;
+  --color-flare: #1efd6e;
+  --color-white: #fefefe;
+
+  --font-display: 'Archivo', 'Arial Black', sans-serif;
+  --font-sans: 'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
+
+  --radius-*: initial;        /* sharp corners: no radius scale */
+  --radius-none: 0px;
+
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* The largest titles. Example: <h1 class="arcai-title text-[clamp(2.5rem,8vw,6rem)]">Puheista tuotantoon</h1> */
+@utility arcai-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+}
+
+/* The gradient line. Example: <div class="arcai-gradient-line" aria-hidden="true"></div> */
+@utility arcai-gradient-line {
+  height: 4px;
+  background: linear-gradient(to right in oklab, var(--color-blue), var(--color-teal), var(--color-flare));
+}

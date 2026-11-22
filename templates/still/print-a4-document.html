@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — A4 document (letter, minutes, report)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* A4 document: letters, minutes, reports, invoices, press releases. No facets, no bands.
+   The gradient line is the brand's mark here: under the header on page 1, alone at the top of the text on later pages.
+   It is 1 mm high and exactly as wide as the text (170 mm). Margins: 20 mm.
+   Text is in Finnish and English: Finnish shows by default, add ?lang=en (or --lang en) for English.
+   PDF: node tools/render-still.mjs templates/still/print-a4-document.html --out document.pdf */
+@page { size: A4 portrait; margin: 0; }
+html, body { margin: 0; background: #cfd6da; }
+.page {
+  box-sizing: border-box; position: relative; width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 0 20mm; overflow: hidden;
+  background: var(--arcai-white); color: var(--arcai-navy);
+  font: 400 11pt/1.5 var(--arcai-font-text);
+  break-after: page;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+
+/* header, page 1: logo, then the line */
+.doc-logo { display: block; width: 42mm; height: auto; padding-top: 16mm; box-sizing: content-box; }
+.page > .arcai-gradient-line { margin-top: 7.5mm; }          /* twice the logo's clear space */
+/* later pages: the line alone, at the top margin */
+.page--next > .arcai-gradient-line { margin-top: 20mm; }
+
+.doc-meta { margin: 9mm 0 0; font-weight: 600; font-size: 10pt; line-height: 1.3; color: var(--arcai-blue); }
+h1 { margin: 2.5mm 0 4mm; font-weight: 700; font-size: 24pt; line-height: 1.1; letter-spacing: -0.01em; }
+.doc-lead { margin: 0 0 7mm; max-width: 150mm; font-size: 13pt; line-height: 1.4; }
+h2 { margin: 7mm 0 1.8mm; font-weight: 700; font-size: 14pt; line-height: 1.2; letter-spacing: -0.005em; color: var(--arcai-blue); }
+.page--next h2:first-of-type { margin-top: 10mm; }
+p { margin: 0 0 3.2mm; max-width: 150mm; }
+a { color: var(--arcai-blue); font-weight: 600; text-decoration: none; }
+.arcai-checks { margin: 0 0 3.2mm; font-size: 11pt; font-weight: 400; line-height: 1.5; }
+.arcai-checks > li { padding-left: 1.5em; margin: 0.6mm 0; }
+.arcai-checks > li::before { left: 0; top: 0.18em; }
+
+/* an image inside a document: square corners; no line of its own on a page that already has one */
+.doc-image { display: grid; place-items: center; width: 100%; height: 62mm; margin: 2mm 0 2.5mm; background: rgb(1 48 71 / 0.08); font-weight: 600; font-size: 10pt; color: var(--arcai-blue); }
+.doc-caption { font-size: 9.5pt; line-height: 1.4; }
+
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 10.5pt; line-height: 1.35; }
+th, td { text-align: left; vertical-align: top; padding: 2mm 5mm 2mm 0; border-bottom: 0.3pt solid var(--arcai-navy); }
+th { font-weight: 700; }
+
+.doc-foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; margin: 0; max-width: none; font-weight: 500; font-size: 9pt; line-height: 1; }
+@media print { html, body { background: none; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============ page 1 ============ -->
+<main class="page">
+  <img class="doc-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+  <div class="arcai-gradient-line arcai-gradient-line--print" aria-hidden="true"></div>
+
+  <p class="doc-meta"><span lang="fi">Asiakirjan tyyppi, 22.11.2026</span><span lang="en">Type of document, 22 November 2026</span></p>
+  <h1><span lang="fi">Asiakirjan otsikko</span><span lang="en">Document title</span></h1>
+  <p class="doc-lead"><span lang="fi">Yksi tai kaksi virkettä, jotka kertovat, mistä asiakirjassa on kyse ja mitä lukijan pitää tehdä.</span><span lang="en">One or two sentences that say what this document is about and what the reader should do with it.</span></p>
+
+  <h2><span lang="fi">Väliotsikko</span><span lang="en">A heading</span></h2>
+  <p><span lang="fi">Leipäteksti on Familjen Groteskia, 11 pt, väljällä rivivälillä. Pidä virkkeet lyhyinä ja rivit alle 75 merkin mittaisina. Kirjoita niin, että asian ymmärtää myös lukija, joka ei ole tekoälyn asiantuntija.</span><span lang="en">Body text is Familjen Grotesk at 11 pt with generous line spacing. Keep sentences short and lines under about 75 characters. Write so that a reader who is not an AI specialist understands.</span></p>
+  <p><span lang="fi">Liukuväriviiva on ensimmäisellä sivulla logon alla, täsmälleen tekstin levyisenä. Se näyttää, mistä sisältö alkaa, samaan tapaan kuin viiva arcai.fi-sivuston yläreunassa.</span><span lang="en">The gradient line sits under the logo on the first page, exactly as wide as the text. It marks where the content begins, in the same way as the line across the top of arcai.fi.</span></p>
+
+  <h2><span lang="fi">Luettelo</span><span lang="en">A list</span></h2>
+  <ul class="arcai-checks">
+    <li><span lang="fi">Luettelon merkkinä on valintamerkki</span><span lang="en">Lists use the check-mark as their bullet</span></li>
+    <li><span lang="fi">Kolmesta viiteen riviä</span><span lang="en">Three to five lines</span></li>
+    <li><span lang="fi">Muutama sana rivillä</span><span lang="en">A few words on each line</span></li>
+  </ul>
+
+  <h2><span lang="fi">Nimet ja linkit</span><span lang="en">Names and links</span></h2>
+  <p><span lang="fi">Kirjoita ensimmäisellä kerralla Arctic AI Association ry ja sen jälkeen Arctic AI. Linkit ja verkko-osoitteet ovat sinisiä ja puolilihavia: <a href="https://arcai.fi">arcai.fi</a>.</span><span lang="en">Write Arctic AI Association ry the first time and Arctic AI after that. Links and web addresses are blue and semibold: <a href="https://arcai.fi">arcai.fi</a>.</span></p>
+
+  <h2><span lang="fi">Otsikot</span><span lang="en">Titles</span></h2>
+  <p><span lang="fi">Asiakirjan otsikot ovat Familjen Groteskia. Archivo kuuluu vain pidemmän raportin kanteen, ei koskaan tekstin väliotsikoihin.</span><span lang="en">Headings in a document are Familjen Grotesk. Archivo is for the cover of a longer report, never for headings inside the text.</span></p>
+
+  <p class="doc-foot"><span>Arctic AI Association ry, arcai.fi</span><span>1 / 2</span></p>
+</main>
+
+<!-- ============ page 2 and later ============ -->
+<section class="page page--next">
+  <div class="arcai-gradient-line arcai-gradient-line--print" aria-hidden="true"></div>
+
+  <h2><span lang="fi">Seuraavat sivut</span><span lang="en">Following pages</span></h2>
+  <p><span lang="fi">Ensimmäisen sivun jälkeen liukuväriviiva on yksin tekstin yläreunassa. Logoa ei toisteta.</span><span lang="en">On every page after the first, the gradient line stands alone at the top of the text. The logo is not repeated.</span></p>
+
+  <h2><span lang="fi">Kuvat</span><span lang="en">Images</span></h2>
+  <p><span lang="fi">Kuva on suorakulmainen, ja se on valkoisella sivulla kuin tekstikappale. Ei suodattimia, ei värikerroksia eikä tekstiä kuvan päällä.</span><span lang="en">An image has square corners and sits on the white page like a block of text. No filters, no overlays, and no text on top of it.</span></p>
+  <div class="doc-image"><span lang="fi">Kuva tähän</span><span lang="en">Your image</span></div>
+  <p class="doc-caption"><span lang="fi">Kuvateksti kertoo, mitä kuvassa on. Tällä sivulla viiva on jo yläreunassa, joten kuva ei saa omaa viivaansa.</span><span lang="en">A caption says what the image shows. This page already has the line at its top, so the image goes without one of its own.</span></p>
+
+  <h2><span lang="fi">Taulukot</span><span lang="en">Tables</span></h2>
+  <table>
+    <thead><tr><th><span lang="fi">Mitä</span><span lang="en">What</span></th><th><span lang="fi">Milloin</span><span lang="en">When</span></th><th><span lang="fi">Kuka</span><span lang="en">Who</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="fi">Ensimmäinen rivi</span><span lang="en">First row</span></td><td><span lang="fi">Päivä ja kellonaika</span><span lang="en">Date and time</span></td><td><span lang="fi">Nimi</span><span lang="en">Name</span></td></tr>
+      <tr><td><span lang="fi">Toinen rivi</span><span lang="en">Second row</span></td><td><span lang="fi">Päivä ja kellonaika</span><span lang="en">Date and time</span></td><td><span lang="fi">Nimi</span><span lang="en">Name</span></td></tr>
+      <tr><td><span lang="fi">Kolmas rivi</span><span lang="en">Third row</span></td><td><span lang="fi">Päivä ja kellonaika</span><span lang="en">Date and time</span></td><td><span lang="fi">Nimi</span><span lang="en">Name</span></td></tr>
+    </tbody>
+  </table>
+  <p><span lang="fi">Taulukoissa on ohuet tummansiniset viivat, ei täytettyjä soluja.</span><span lang="en">Tables have thin navy rules and no filled cells.</span></p>
+
+  <p class="doc-foot"><span>Arctic AI Association ry, arcai.fi</span><span>2 / 2</span></p>
+</section>
+
+</body>
+</html>

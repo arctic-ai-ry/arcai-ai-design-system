@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Arctic AI design system</title>
+<meta name="description" content="Rules, assets, templates and render tools for making Arctic AI Association ry material with AI assistants: print, social media and animation.">
+<link rel="icon" href="assets/logo/arctic-ai-symbol.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="components/arcai.css">
+<link rel="stylesheet" href="components/buttons.css">
+<style>
+/* Overview page for the design system. Page chrome only; the brand pieces come from tokens/ and components/. */
+:root { --wrap: 1120px; --gutter: clamp(20px, 5vw, 64px); --hair: var(--arcai-rule); --quiet: var(--arcai-text-quiet); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--arcai-white); color: var(--arcai-navy); font: 400 1.125rem/1.55 var(--arcai-font-text); -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; }
+p { margin: 0 0 1rem; max-width: 64ch; }
+a { color: var(--arcai-blue); font-weight: 600; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+:focus-visible { outline: 2px solid var(--arcai-blue); outline-offset: 3px; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+
+.hero { position: relative; overflow: hidden; }
+.hero__aurora { position: absolute; inset: 0; }
+.hero__inner { position: relative; padding-block: clamp(28px, 4.5vw, 52px) clamp(48px, 7vw, 96px); }
+.hero__logo { display: block; width: clamp(150px, 20vw, 240px); height: auto; }
+.hero__title { margin-top: clamp(40px, 7vw, 88px); font-size: clamp(2.6rem, 10.5vw, 8rem); }
+.hero__title .row { display: inline-block; }
+.hero__lead { max-width: 34ch; margin: clamp(20px, 3vw, 36px) 0 0; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.25; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; margin-top: 1.8rem; }
+.hero__meta { margin: 1.4rem 0 0; color: var(--quiet); font-weight: 500; font-size: 1rem; }
+
+section { padding-top: clamp(48px, 7vw, 96px); }
+h2 { margin: 0 0 0.5em; font-family: var(--arcai-font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.8rem, 4.6vw, 3.2rem); line-height: 0.92; letter-spacing: -0.012em; }
+h3 { margin: 2.4rem 0 0.8rem; font-weight: 700; font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.008em; color: var(--arcai-blue); }
+.lead { max-width: 48ch; margin: 0 0 2rem; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.35; }
+.note { color: var(--quiet); font-size: 1rem; }
+
+.steps { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.6rem clamp(20px, 3vw, 44px); }
+.steps h4 { margin: 0 0 0.4rem; font-size: 1.2rem; line-height: 1.2; }
+.steps p { font-size: 1.0625rem; }
+.prompt { position: relative; margin: 0 0 1rem; padding: 1.3rem 1.4rem 1.4rem; background: var(--arcai-navy); color: var(--arcai-white); }
+.prompt pre { margin: 0 0 1.1rem; white-space: pre-wrap; font: 500 1.0625rem/1.5 var(--arcai-font-text); }
+
+.docs { list-style: none; margin: 0 0 1.5rem; padding: 0; columns: 2 300px; column-gap: 3rem; }
+.docs li { break-inside: avoid; padding: 0.55rem 0; border-bottom: 1px solid var(--hair); }
+.docs a { text-decoration: none; font-weight: 700; }
+.docs a:hover { text-decoration: underline; }
+.docs small { display: block; font-weight: 500; font-size: 0.9375rem; line-height: 1.35; color: var(--quiet); }
+
+.grid { display: grid; gap: clamp(14px, 2vw, 26px); margin: 0 0 1.5rem; }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.grid--6 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.grid--end { align-items: end; }
+figure { margin: 0; }
+figcaption { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.4; font-weight: 500; color: var(--quiet); }
+figcaption a { font-weight: 700; }
+.sheet { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hair); }
+.tile { display: grid; place-items: center; min-height: 150px; padding: 22px; }
+.tile img { display: block; max-width: 100%; height: auto; }
+.tile--white { box-shadow: inset 0 0 0 1px var(--hair); }
+.tile--navy { background: var(--arcai-navy); }
+.videos { display: grid; grid-template-columns: 0.5625fr 1fr 1.7778fr; gap: clamp(14px, 2vw, 26px); align-items: start; margin: 0 0 1.5rem; }
+.videos video { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hair); }
+@media (max-width: 760px) { .videos { grid-template-columns: 1fr 1fr; } .videos figure:last-child { grid-column: 1 / -1; } }
+
+.swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 0.6rem; }
+.swatches div { height: 84px; display: flex; align-items: flex-end; padding: 0.5rem 0.6rem; font-weight: 600; font-size: 0.875rem; line-height: 1.2; }
+.swatches div:last-child { box-shadow: inset 0 0 0 1px var(--hair); }
+@media (max-width: 600px) { .swatches div { font-size: 0.6875rem; padding: 0.4rem; } }
+
+.cmd { margin: 0 0 1rem; padding: 1.1rem 1.3rem; box-shadow: inset 0 0 0 1px var(--hair); overflow-x: auto; }
+.cmd pre { margin: 0; font: 500 0.9375rem/1.7 var(--arcai-font-text); white-space: pre; }
+.footer { margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid var(--hair); padding-block: 2rem 3rem; font-size: 1rem; color: var(--quiet); }
+.footer p { margin: 0 0 0.4rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__aurora" id="hero-aurora"></div>
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <img class="hero__logo" src="assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+    <h1 class="arcai-title hero__title"><span class="row">Design</span><br><span class="row">system<img class="arcai-tick" src="assets/elements/check-mark.svg" alt=""></span></h1>
+    <p class="hero__lead">Everything an AI assistant needs to make Arctic AI material: the look, the voice, print, social media and animation.</p>
+    <div class="hero__actions">
+      <a class="arcai-btn" href="AGENTS.md"><span class="arcai-btn__label">Open AGENTS.md</span><span class="arcai-btn__icon" aria-hidden="true"><svg class="arcai-btn__arrow" viewBox="0 0 64 30"><path d="M0 10.5H40V1L64 15L40 29V19.5H0Z"/></svg></span></a>
+      <a class="arcai-btn arcai-btn--quiet" href="design-system.full.md"><span class="arcai-btn__label">All rules in one file</span></a>
+    </div>
+    <p class="hero__meta">Version 1.1, 22 November 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="use">
+    <h2>Use it with AI</h2>
+    <p class="lead">Give an assistant this folder or its web address, and ask for what you need.</p>
+    <ul class="steps">
+      <li><h4>A coding agent</h4><p>Claude Code, Cursor, Codex and similar. It reads AGENTS.md, edits a template and renders the image or video. This gives the best results.</p></li>
+      <li><h4>A chat assistant</h4><p>Attach or paste <a href="design-system.full.md">design-system.full.md</a>. Good for copy, captions and planning.</p></li>
+      <li><h4>An image or video generator</h4><p>Background art and footage only. The logo, titles and check-marks are added afterwards from the real files. Prompts are in <a href="guidelines/09-working-with-ai-tools.md">guideline 09</a>.</p></li>
+    </ul>
+    <div class="prompt">
+      <pre id="prompt-text">Read AGENTS.md in the Arctic AI design system at &lt;path or URL&gt; and follow it exactly.
+Make a square Instagram post in Finnish announcing: &lt;what, when, where&gt;.
+Start from templates/still/social-square-1080.html. Title: at most three words. Use only the facts I gave you.
+Render a PNG with tools/render-still.mjs and show it to me.
+If the text does not fit, propose shorter text instead of smaller type.</pre>
+      <div class="arcai-on-navy"><button class="arcai-btn" type="button" id="copy-prompt"><span class="arcai-btn__label">Copy the prompt</span></button></div>
+    </div>
+  </section>
+
+  <section id="guidelines">
+    <h2>Guidelines</h2>
+    <p class="lead">Ten short documents, written for AI assistants and readable by people.</p>
+    <ul class="docs">
+      <li><a href="AGENTS.md">AGENTS.md</a><small>Start here: the look, the hard rules, which template to use</small></li>
+      <li><a href="guidelines/01-brand-core.md">01 Brand core</a><small>Who we are, what we do, voice, headlines in Finnish and English</small></li>
+      <li><a href="guidelines/02-logo.md">02 Logo</a><small>Versions, placement, clear space, smallest sizes</small></li>
+      <li><a href="guidelines/03-colour.md">03 Colour</a><small>Five colours, contrast pairs, gradients, print</small></li>
+      <li><a href="guidelines/04-typography.md">04 Typography</a><small>Archivo 900 at 125% and Familjen Grotesk; type scales</small></li>
+      <li><a href="guidelines/05-graphic-elements.md">05 Graphic elements</a><small>Check-mark, facets, bands, arrow, QR tile, gradient line, aurora</small></li>
+      <li><a href="guidelines/06-still-media.md">06 Still media</a><small>Print and social formats, proportions, how much text</small></li>
+      <li><a href="guidelines/07-motion.md">07 Motion</a><small>Drift and snap, timings, the aurora, video delivery</small></li>
+      <li><a href="guidelines/08-buttons.md">08 Buttons</a><small>The one button, for clickable media only</small></li>
+      <li><a href="guidelines/09-working-with-ai-tools.md">09 Working with AI tools</a><small>Prompts for coding agents, image and video generators</small></li>
+      <li><a href="guidelines/10-checklist.md">10 Checklist</a><small>Checks before anything is published</small></li>
+      <li><a href="llms.txt">llms.txt</a><small>Index for AI crawlers</small></li>
+    </ul>
+  </section>
+
+  <section id="templates">
+    <h2>Templates</h2>
+    <p class="lead">Plain HTML, with the text in Finnish and English. Change the words, keep the positions, render.</p>
+
+    <h3>Still: print and social images</h3>
+    <div class="grid grid--6 grid--end">
+      <figure><img class="sheet" src="templates/still/print-a4-facets.png" alt="A4 sheet, facets look"><figcaption><a href="templates/still/print-a4-facets.html">A4, facets look</a><br>Approved layout</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/print-a4-bands.png" alt="A4 sheet, bands look"><figcaption><a href="templates/still/print-a4-bands.html">A4, bands look</a><br>Approved layout</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/social-square-1080.png" alt="Square post"><figcaption><a href="templates/still/social-square-1080.html">Square</a><br>1080 × 1080</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/social-portrait-1080x1350.png" alt="Portrait post"><figcaption><a href="templates/still/social-portrait-1080x1350.html">Portrait</a><br>1080 × 1350</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/social-story-1080x1920.png" alt="Story"><figcaption><a href="templates/still/social-story-1080x1920.html">Story</a><br>1080 × 1920</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/social-landscape-1200x630.png" alt="Landscape image"><figcaption><a href="templates/still/social-landscape-1200x630.html">Landscape</a><br>1200 × 630</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/social-photo-1080x1350.png" alt="Post with a photo and the gradient line on its top edge"><figcaption><a href="templates/still/social-photo-1080x1350.html">Photo post</a><br>1080 × 1350</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/print-a4-document.png" alt="A4 document with the gradient line under the logo"><figcaption><a href="templates/still/print-a4-document.html">A4 document</a><br>Letter, minutes, report</figcaption></figure>
+    </div>
+
+    <h3>Motion: animated posts, stories and screens</h3>
+    <div class="videos">
+      <figure><video controls muted loop playsinline preload="none" poster="examples/story-1080x1920.png" src="examples/story-1080x1920.mp4"></video><figcaption><a href="templates/motion/story-1080x1920.html">Story</a>, 8 s</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="examples/square-1080.png" src="examples/square-1080.mp4"></video><figcaption><a href="templates/motion/square-1080.html">Square</a>, 7 s</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="examples/landscape-1920x1080.png" src="examples/landscape-1920x1080.mp4"></video><figcaption><a href="templates/motion/landscape-1920x1080.html">Landscape</a>, 8 s</figcaption></figure>
+    </div>
+    <p class="note">Previews show the Finnish text; add <b>?lang=en</b> to a template's address for English. The social and animated templates are derived from the two approved A4 layouts. The volunteer-fair originals are kept as a campaign example: <a href="templates/still/campaign-examples/volunteer-fair-take-the-lead.html">facets</a>, <a href="templates/still/campaign-examples/volunteer-fair-open-to-everyone.html">bands</a>.</p>
+  </section>
+
+  <section id="assets">
+    <h2>Assets</h2>
+    <p class="lead">Use the files. Never redraw the logo, the check-mark or the facets.</p>
+    <h3>Logo</h3>
+    <div class="grid grid--4">
+      <figure><div class="tile tile--white"><img src="assets/logo/arctic-ai-logo.svg" alt="" width="170"></div><figcaption><a href="assets/logo/arctic-ai-logo.svg">Default</a></figcaption></figure>
+      <figure><div class="tile tile--navy"><img src="assets/logo/arctic-ai-logo-negative.svg" alt="" width="170"></div><figcaption><a href="assets/logo/arctic-ai-logo-negative.svg">Negative</a></figcaption></figure>
+      <figure><div class="tile tile--white"><img src="assets/logo/arctic-ai-logo-navy.svg" alt="" width="170"></div><figcaption><a href="assets/logo/arctic-ai-logo-navy.svg">One colour, navy</a></figcaption></figure>
+      <figure><div class="tile tile--navy"><img src="assets/logo/arctic-ai-logo-white.svg" alt="" width="170"></div><figcaption><a href="assets/logo/arctic-ai-logo-white.svg">One colour, white</a></figcaption></figure>
+    </div>
+    <p class="note">Also: <a href="assets/logo/arctic-ai-symbol.svg">symbol only</a> for square spaces, and PNG versions in <a href="assets/logo/png/arctic-ai-logo.png">assets/logo/png/</a>.</p>
+
+    <h3>Elements</h3>
+    <div class="grid grid--6">
+      <figure><div class="tile tile--white"><img src="assets/elements/check-mark.svg" alt="" width="62"></div><figcaption><a href="assets/elements/check-mark.svg">Check-mark</a></figcaption></figure>
+      <figure><div class="tile tile--navy"><img src="assets/elements/check-mark-on-navy.svg" alt="" width="62"></div><figcaption><a href="assets/elements/check-mark-on-navy.svg">On navy</a></figcaption></figure>
+      <figure><div class="tile tile--white"><img src="assets/elements/check-mark-boxed.svg" alt="" width="70"></div><figcaption><a href="assets/elements/check-mark-boxed.svg">Ticked box</a></figcaption></figure>
+      <figure><div class="tile tile--navy"><img src="assets/elements/check-mark-boxed-on-navy.svg" alt="" width="70"></div><figcaption><a href="assets/elements/check-mark-boxed-on-navy.svg">Ticked box on navy</a></figcaption></figure>
+      <figure><div class="tile tile--white"><img src="assets/elements/arrow.svg" alt="" width="80"></div><figcaption><a href="assets/elements/arrow.svg">Arrow</a>, <a href="assets/elements/arrow-white.svg">white</a></figcaption></figure>
+      <figure><div class="tile tile--white"><img src="assets/elements/qr-placeholder.svg" alt="" width="76"></div><figcaption><a href="assets/elements/qr-placeholder.svg">QR placeholder</a></figcaption></figure>
+    </div>
+
+    <p class="note">Also: the gradient line as <a href="assets/elements/gradient-line.svg">SVG</a> and <a href="assets/elements/gradient-line.png">PNG</a>, and <a href="assets/elements/arrow-white.svg">the arrow in white</a>.</p>
+
+    <h3>Facets and aurora</h3>
+    <div class="grid grid--4">
+      <figure><div class="tile tile--white" style="padding:0;place-items:start end"><img src="assets/facets/facets-top-right.svg" alt="" width="190"></div><figcaption><a href="assets/facets/facets-top-right.svg">Facets, top-right</a></figcaption></figure>
+      <figure><div class="tile tile--white" style="padding:0;place-items:end end"><img src="assets/facets/facets-bottom-right.svg" alt="" width="190"></div><figcaption><a href="assets/facets/facets-bottom-right.svg">Facets, bottom-right</a></figcaption></figure>
+      <figure><div class="tile tile--white" style="padding:0;place-items:center end"><img src="assets/facets/facets-right-edge.svg" alt="" width="34"></div><figcaption><a href="assets/facets/facets-right-edge.svg">Right-edge shard</a>, <a href="assets/facets/facets-a4-full.svg">A4 full layer</a></figcaption></figure>
+      <figure><div class="tile tile--white" style="padding:0"><img src="assets/aurora/aurora-veils-1920x1080.png" alt=""></div><figcaption><a href="assets/aurora/aurora-veils-1920x1080.png">Aurora still</a>, also <a href="assets/aurora/aurora-veils-1080x1080.png">square</a> and <a href="assets/aurora/aurora-veils-1080x1920.png">vertical</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="tokens">
+    <h2>Tokens and components</h2>
+    <p class="lead">The values behind everything, and the building blocks that use them.</p>
+    <div class="swatches" aria-label="The five brand colours">
+      <div style="background:#013047;color:#fefefe">Navy<br>#013047</div>
+      <div style="background:#06547f;color:#fefefe">Blue<br>#06547F</div>
+      <div style="background:#17b588;color:#013047">Teal<br>#17B588</div>
+      <div style="background:#1efd6e;color:#013047">Flare green<br>#1EFD6E</div>
+      <div style="background:#fefefe;color:#013047">White<br>#FEFEFE</div>
+    </div>
+    <p class="note">Titles: Archivo, weight 900, width 125%, uppercase. Everything else: Familjen Grotesk, 400–700.</p>
+    <ul class="docs">
+      <li><a href="tokens/tokens.json">tokens/tokens.json</a><small>Colour, type, layout, button and motion values</small></li>
+      <li><a href="tokens/tokens.css">tokens/tokens.css</a><small>The same as CSS custom properties</small></li>
+      <li><a href="tokens/tailwind-theme.css">tokens/tailwind-theme.css</a><small>Tailwind CSS v4 theme</small></li>
+      <li><a href="components/arcai.css">components/arcai.css</a><small>Canvas, title, check lists, bands, QR tile, facet placement</small></li>
+      <li><a href="components/buttons.css">components/buttons.css</a><small>The button, for clickable media only</small></li>
+      <li><a href="components/aurora.js">components/aurora.js</a><small>The animated aurora veils from arcai.fi</small></li>
+      <li><a href="components/motion.js">components/motion.js</a><small>Timeline and the signature moves</small></li>
+      <li><a href="components/lang.js">components/lang.js</a><small>Finnish and English in one template</small></li>
+      <li><a href="components/aurora-still.html">components/aurora-still.html</a><small>One frame of the aurora at any size</small></li>
+    </ul>
+  </section>
+
+  <section id="tools">
+    <h2>Render</h2>
+    <p class="lead">From a template to a file. Needs Node 22 or newer and Chrome, Chromium or Edge; video also needs ffmpeg.</p>
+    <div class="cmd"><pre>node tools/render-still.mjs templates/still/social-square-1080.html --out post.png
+node tools/render-still.mjs templates/still/social-square-1080.html --lang en --out post-en.png
+node tools/render-still.mjs templates/still/print-a4-bands.html --out sheet.pdf
+node tools/render-video.mjs templates/motion/story-1080x1920.html --out story.mp4
+node tools/render-video.mjs templates/motion/square-1080.html --out post.gif
+node tools/build-bundle.mjs</pre></div>
+    <p class="note">The last command rebuilds design-system.full.md after a guideline has been edited.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Arctic AI Association ry, design system, version 1.1.</p>
+    <p>For people: the brand style guide in the arcai-brand-style-guide folder says the same things with fewer details.</p>
+  </div>
+</footer>
+
+<script src="components/aurora.js"></script>
+<script src="components/motion.js"></script>
+<script>
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ArcaiAurora.mount('#hero-aurora', reduced ? { time: 1.4 } : { interactive: true });
+
+    // one entrance: the title rises, the check-mark strikes
+    var tl = ArcaiMotion.timeline({ duration: 2, loop: false });
+    tl.add('.hero__title .row', 'rise', { at: 0.15, stagger: 0.08 })
+      .add('.hero__title .arcai-tick', 'strike', { at: 0.9 })
+      .add('.hero__lead', 'fadeUp', { at: 1.15 })
+      .add('.hero__actions', 'fadeUp', { at: 1.3 });
+    tl.seek(reduced ? 2 : 0);
+    if (!reduced) (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { tl.play(); });
+
+    var button = document.getElementById('copy-prompt');
+    var label = button.querySelector('.arcai-btn__label');
+    button.addEventListener('click', function () {
+      var text = document.getElementById('prompt-text').textContent;
+      var done = function () { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy the prompt'; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { label.textContent = 'Select the text to copy it'; });
+      else label.textContent = 'Select the text to copy it';
+    });
+  })();
+</script>
+</body>
+</html>

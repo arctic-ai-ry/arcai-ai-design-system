@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arctic AI — aurora still frame</title>
+<style>
+/* A single frame of the aurora veils at any size, for slides, posters and video covers.
+   Address parameters: ?w=1920&h=1080&t=1.4&shift=0&blur=14
+   Render with a transparent background:
+   node tools/render-still.mjs "components/aurora-still.html?w=1920&h=1080&t=1.4" --transparent --out aurora.png */
+html, body { margin: 0; background: transparent; }
+.arcai-canvas { position: relative; overflow: hidden; }
+#aurora { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<main class="arcai-canvas"><div id="aurora"></div></main>
+<script src="aurora.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = Number(q.get('w') || 1920), h = Number(q.get('h') || 1080);
+  const box = document.querySelector('.arcai-canvas');
+  box.style.width = w + 'px';
+  box.style.height = h + 'px';
+  ArcaiAurora.mount('#aurora', {
+    time: Number(q.get('t') || 1.4),
+    shiftY: Number(q.get('shift') || 0),
+    blur: Number(q.get('blur') || Math.round(Math.min(w, h) / 100)),
+    interactive: false
+  });
+</script>
+</body>
+</html>

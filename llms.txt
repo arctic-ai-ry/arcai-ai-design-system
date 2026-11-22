@@ -1,0 +1,62 @@
+# Arctic AI design system
+
+> Brand and design rules, voice, assets, templates and render tools for Arctic AI Association ry (arcai.fi), the independent association building the AI network of Northern Finland, based in Oulu. Main language Finnish; English second. Use it to make on-brand marketing, social media, print and animated material. Start with AGENTS.md. Never redraw the logo or check-mark: use the files.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): the look, the ten hard rules, which template to start from, file map
+- [design-system.full.md](design-system.full.md): every guideline in one file
+
+## Guidelines
+
+- [01 Brand core](guidelines/01-brand-core.md): who we are, what we do and for whom, voice, headlines and calls to action in Finnish and English
+- [02 Logo](guidelines/02-logo.md): versions, placement, clear space, minimum size
+- [03 Colour](guidelines/03-colour.md): the five colours, contrast pairs, gradients, print notes
+- [04 Typography](guidelines/04-typography.md): Archivo 900 / 125% titles, Familjen Grotesk, type scales
+- [05 Graphic elements](guidelines/05-graphic-elements.md): check-mark, facets, bands, arrow, QR tile, gradient line, aurora
+- [06 Still media](guidelines/06-still-media.md): print and social formats, layout proportions, text limits
+- [07 Motion](guidelines/07-motion.md): drift and snap, timings, presets, the aurora specification, video delivery
+- [08 Buttons](guidelines/08-buttons.md): the one button style ("Rise"), states, code, still form, links
+- [09 Working with AI tools](guidelines/09-working-with-ai-tools.md): prompts for coding agents, image and video generators
+- [10 Checklist](guidelines/10-checklist.md): checks before publishing
+
+## Tokens
+
+- [tokens.json](tokens/tokens.json): colour, type, layout and motion values (W3C design tokens format)
+- [tokens.css](tokens/tokens.css): the same as CSS custom properties
+- [tailwind-theme.css](tokens/tailwind-theme.css): Tailwind CSS v4 theme
+
+## Components
+
+- [arcai.css](components/arcai.css): canvas, title, check lists, bands, QR tile, facet placement
+- [buttons.css](components/buttons.css): the button: navy block, gradient line, floods green on hover
+- [aurora.js](components/aurora.js): the animated aurora veils from arcai.fi
+- [motion.js](components/motion.js): timeline and animation presets (rise, strike, bandIn, slideIn, crystallise …)
+- [lang.js](components/lang.js): templates carry Finnish and English text; Finnish by default, ?lang=en for English
+
+## Templates
+
+- [Square post 1080 × 1080](templates/still/social-square-1080.html)
+- [Portrait post 1080 × 1350](templates/still/social-portrait-1080x1350.html)
+- [Story 1080 × 1920](templates/still/social-story-1080x1920.html)
+- [Landscape 1200 × 630](templates/still/social-landscape-1200x630.html)
+- [Photo post 1080 × 1350, gradient line on the photo](templates/still/social-photo-1080x1350.html)
+- [A4 document: letter, minutes, report, with the gradient line under the header](templates/still/print-a4-document.html)
+- [A4 sheet, facets look](templates/still/print-a4-facets.html)
+- [A4 sheet, bands look](templates/still/print-a4-bands.html)
+- [Campaign example: volunteer fair, facets](templates/still/campaign-examples/volunteer-fair-take-the-lead.html) and [bands](templates/still/campaign-examples/volunteer-fair-open-to-everyone.html) (layout reference only)
+- [Animated story 1080 × 1920](templates/motion/story-1080x1920.html)
+- [Animated square 1080 × 1080](templates/motion/square-1080.html)
+- [Animated landscape 1920 × 1080](templates/motion/landscape-1920x1080.html)
+
+## Assets
+
+- [Logo, default](assets/logo/arctic-ai-logo.svg), [negative](assets/logo/arctic-ai-logo-negative.svg), [navy](assets/logo/arctic-ai-logo-navy.svg), [white](assets/logo/arctic-ai-logo-white.svg), [symbol only](assets/logo/arctic-ai-symbol.svg)
+- [Check-mark](assets/elements/check-mark.svg), [on navy](assets/elements/check-mark-on-navy.svg), [boxed](assets/elements/check-mark-boxed.svg), [boxed on navy](assets/elements/check-mark-boxed-on-navy.svg)
+- [Arrow](assets/elements/arrow.svg), [arrow white](assets/elements/arrow-white.svg), [gradient line](assets/elements/gradient-line.svg) ([PNG](assets/elements/gradient-line.png)), [QR placeholder](assets/elements/qr-placeholder.svg)
+- [Facets top-right](assets/facets/facets-top-right.svg), [bottom-right](assets/facets/facets-bottom-right.svg), [right edge](assets/facets/facets-right-edge.svg), [A4 full](assets/facets/facets-a4-full.svg)
+
+## Tools
+
+- [render-still.mjs](tools/render-still.mjs): HTML to PNG or PDF
+- [render-video.mjs](tools/render-video.mjs): animated HTML to MP4, WebM, GIF or a PNG sequence

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — landscape 1200 × 630 (bands look)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* Link preview, LinkedIn / Facebook post, event cover: 1200 × 630 px. Bands look: white ground + green call-to-action band.
+   Text is in Finnish and English: Finnish shows by default, add ?lang=en for English. Edit the text in <main>; keep the positions. */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-canvas { --m: calc(var(--u) * 7.4); }
+.arcai-logo { position: absolute; left: var(--m); top: calc(var(--u) * 4.6); width: calc(var(--u) * 24); }
+.arcai-title { position: absolute; left: calc(var(--m) - var(--u) * 0.38); top: calc(var(--u) * 24.4); font-size: calc(var(--u) * 10); }
+.arcai-cta-band { --band-h: calc(var(--u) * 12.4); position: absolute; left: 0; top: calc(var(--u) * 50.6); width: 80%; }
+.arcai-cta { font-size: calc(var(--u) * 5.3); }
+.arcai-link { position: absolute; right: var(--m); top: calc(var(--u) * 54.6); font-size: calc(var(--u) * 4.6); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas arcai-canvas--landscape" style="--w:1200; --h:630">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+
+  <h1 class="arcai-title"><span lang="fi">Puheista<br>tuotantoon</span><span lang="en">From talk to<br>production</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></h1>
+
+  <div class="arcai-cta-band">
+    <p class="arcai-cta"><span lang="fi">Liity verkostoon</span><span lang="en">Join the network</span><img class="arcai-arrow" src="../../assets/elements/arrow.svg" alt=""></p>
+  </div>
+  <p class="arcai-link">arcai.fi</p>
+</main>
+</body>
+</html>

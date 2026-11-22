@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — animated story 1080 × 1920 (aurora + bands)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* Animated story / Reel / TikTok / Short: 1080 × 1920 px, 8 s, loops without a jump.
+   Aurora veils drift behind the title; everything sharp snaps in. Text stays between y = 250 and y = 1580.
+   Preview: open this file (add ?lang=en for English, ?t=6 to freeze on a frame).
+   Video: node tools/render-video.mjs templates/motion/story-1080x1920.html [--lang en] */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-logo { position: absolute; left: var(--m); top: calc(var(--u) * 23); }
+.arcai-title { position: absolute; left: calc(var(--m) - var(--u) * 0.38); top: calc(var(--u) * 43.5); font-size: calc(var(--u) * 8.6); }
+.arcai-title .row { display: inline-block; }
+.arcai-lead { position: absolute; left: var(--m); top: calc(var(--u) * 63); width: calc(var(--u) * 84); }
+.arcai-band { position: absolute; left: 0; right: 0; top: calc(var(--u) * 80); height: calc(var(--u) * 37); padding-top: calc(var(--u) * 5.6); }
+.arcai-checks--boxed { font-size: calc(var(--u) * 6.6); }
+.arcai-cta-band { --band-h: calc(var(--u) * 17.6); position: absolute; left: 0; top: calc(var(--u) * 117); width: 95.2%; }
+.arcai-cta { font-size: calc(var(--u) * 6.9); }
+.arcai-arrow { will-change: transform; }
+.arcai-link { position: absolute; left: var(--m); top: calc(var(--u) * 138.6); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" style="--w:1080; --h:1920">
+  <div class="arcai-aurora" id="aurora"></div>
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+
+  <!-- everything inside .stage fades out together at the end of the loop -->
+  <div class="stage">
+    <h1 class="arcai-title"><span class="row"><span lang="fi">Puheista</span><span lang="en">From talk to</span></span><br><span class="row"><span lang="fi">tuotantoon</span><span lang="en">production</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></span></h1>
+    <p class="arcai-lead"><span lang="fi"><b>Arctic AI</b> kokoaa pohjoisen tekoälyn käyttäjät, tekijät ja tutkijat.</span><span lang="en"><b>Arctic AI</b> connects the people who use, build and study AI in the North.</span></p>
+
+    <section class="arcai-band">
+      <ul class="arcai-checks arcai-checks--boxed">
+        <li><span lang="fi">Tekeminen edellä</span><span lang="en">Doing comes first</span></li>
+        <li><span lang="fi">Neutraali alusta</span><span lang="en">Neutral ground</span></li>
+        <li><span lang="fi">Teemme, mitä opetamme</span><span lang="en">We do what we teach</span></li>
+      </ul>
+    </section>
+
+    <div class="arcai-cta-band">
+      <p class="arcai-cta"><span lang="fi">Liity<br>verkostoon</span><span lang="en">Join the<br>network</span><img class="arcai-arrow" src="../../assets/elements/arrow.svg" alt=""></p>
+    </div>
+    <p class="arcai-link">arcai.fi</p>
+  </div>
+</main>
+
+<script src="../../components/aurora.js"></script>
+<script src="../../components/motion.js"></script>
+<script>
+  const aurora = ArcaiAurora.mount('#aurora', { time: 0, interactive: false, blur: 10 });
+  const tl = ArcaiMotion.timeline({ duration: 8, aurora, auroraStart: 1.4 });
+
+  tl.add('.arcai-title .row', 'rise', { at: 0.4, stagger: 0.08 })     // title lines rise
+    .add('.arcai-tick', 'strike', { at: 1.15 })                        // the check-mark ends the title
+    .add('.arcai-lead', 'fadeUp', { at: 1.6 })
+    .add('.arcai-band', 'bandIn', { at: 2.1 })                         // navy band wipes in from the left
+    .add('.arcai-checks > li', 'fadeUp', { at: 2.6, stagger: 0.25 })   // rows arrive …
+    .add('.arcai-checks > li', 'strikeBullet', { at: 2.75, stagger: 0.25 })   // … and get ticked one by one
+    .add('.arcai-cta-band', 'slideIn', { at: 3.7 })                    // green band, slanted end leading
+    .add('.arcai-arrow', 'nudge', { at: 4.4 })
+    .add('.arcai-link', 'fadeUp', { at: 4.3 })
+    .add('.stage', 'fadeOut', { at: 7.5 });                            // clear the stage: last frame = first frame
+
+  ArcaiMotion.run(tl, { holdAt: 6 });
+</script>
+</body>
+</html>

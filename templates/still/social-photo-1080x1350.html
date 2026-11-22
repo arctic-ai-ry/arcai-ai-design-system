@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — social post with a photo, portrait 1080 × 1350</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* Portrait post (4:5) built around a photo: 1080 × 1350 px. No facets, no bands.
+   The gradient line sits flush on the photo's top edge, exactly as wide as the photo.
+   Replace the placeholder <div class="photo"> with  <img src="your-photo.jpg" alt="what the photo shows">.
+   Text is in Finnish and English: Finnish shows by default, add ?lang=en for English. Edit the text in <main>; keep the positions. */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-logo { position: absolute; left: var(--m); top: calc(var(--u) * 4.6); width: calc(var(--u) * 24); }
+.arcai-image { position: absolute; left: var(--m); right: var(--m); top: calc(var(--u) * 23.5); }
+.arcai-image > img, .photo { display: block; width: 100%; height: calc(var(--u) * 58); object-fit: cover; }
+.photo { display: grid; place-items: center; background: rgb(1 48 71 / 0.1); font-weight: 600; font-size: calc(var(--u) * 3.4); color: var(--arcai-blue); }   /* placeholder only */
+.arcai-title { position: absolute; left: calc(var(--m) - var(--u) * 0.38); top: calc(var(--u) * 88.4); font-size: calc(var(--u) * 8.4); }
+.arcai-lead { position: absolute; left: var(--m); top: calc(var(--u) * 106.4); width: calc(var(--u) * 86); font-size: calc(var(--u) * 4.3); }
+.arcai-link { position: absolute; left: var(--m); top: calc(var(--u) * 115.4); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" style="--w:1080; --h:1350">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+
+  <figure class="arcai-image">
+    <div class="photo"><span lang="fi">Kuva tähän</span><span lang="en">Your photo</span></div>
+  </figure>
+
+  <h1 class="arcai-title"><span lang="fi">Tekoälyilta<br>Oulussa</span><span lang="en">AI evening<br>in Oulu</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></h1>
+  <p class="arcai-lead"><span lang="fi">Yksi virke siitä, mitä kuvassa tapahtuu.</span><span lang="en">One sentence about what the photo shows.</span></p>
+  <p class="arcai-link">arcai.fi</p>
+</main>
+</body>
+</html>

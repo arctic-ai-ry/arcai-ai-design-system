@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — animated landscape 1920 × 1080 (aurora + gradient line)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<style>
+/* Animated landscape for screens: event screen, video opener, YouTube, LinkedIn video. 1920 × 1080 px, 8 s, loops without a jump.
+   The gradient line sits at the very top, as on the website; aurora veils drift behind the title.
+   Preview: open this file (add ?lang=en for English, ?t=6 to freeze on a frame).
+   Video: node tools/render-video.mjs templates/motion/landscape-1920x1080.html [--lang en] */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-canvas { --m: calc(var(--u) * 7.4); }
+.arcai-logo { position: absolute; left: var(--m); top: calc(var(--u) * 5.4); width: calc(var(--u) * 24); }
+.arcai-title { position: absolute; left: calc(var(--m) - var(--u) * 0.38); top: calc(var(--u) * 24.6); font-size: calc(var(--u) * 10); }
+.arcai-title .row { display: inline-block; }
+.arcai-lead { position: absolute; left: var(--m); top: calc(var(--u) * 46.5); }
+.arcai-cta-band { --band-h: calc(var(--u) * 12.4); position: absolute; left: 0; top: calc(var(--u) * 56.4); width: 80%; }
+.arcai-cta { font-size: calc(var(--u) * 5.3); }
+.arcai-link { position: absolute; right: var(--m); top: calc(var(--u) * 60.4); font-size: calc(var(--u) * 4.6); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas arcai-canvas--landscape" style="--w:1920; --h:1080">
+  <div class="arcai-aurora" id="aurora"></div>
+  <div class="arcai-gradient-line"></div>
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
+
+  <div class="stage">
+    <h1 class="arcai-title"><span class="row"><span lang="fi">Puheista</span><span lang="en">From talk to</span></span><br><span class="row"><span lang="fi">tuotantoon</span><span lang="en">production</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></span></h1>
+    <p class="arcai-lead"><span lang="fi"><b>Arctic AI</b> rakentaa pohjoisen tekoälyverkostoa.</span><span lang="en"><b>Arctic AI</b> is building the AI network of Northern Finland.</span></p>
+
+    <div class="arcai-cta-band">
+      <p class="arcai-cta"><span lang="fi">Liity verkostoon</span><span lang="en">Join the network</span><img class="arcai-arrow" src="../../assets/elements/arrow.svg" alt=""></p>
+    </div>
+    <p class="arcai-link">arcai.fi</p>
+  </div>
+</main>
+
+<script src="../../components/aurora.js"></script>
+<script src="../../components/motion.js"></script>
+<script>
+  const aurora = ArcaiAurora.mount('#aurora', { time: 0, interactive: false, blur: 14 });
+  const tl = ArcaiMotion.timeline({ duration: 8, aurora, auroraStart: 1.4 });
+
+  tl.add('.arcai-gradient-line', 'lineWipe', { at: 0.1 })              // the gradient line draws across the top
+    .add('.arcai-title .row', 'rise', { at: 0.5, stagger: 0.08 })
+    .add('.arcai-tick', 'strike', { at: 1.25 })
+    .add('.arcai-lead', 'fadeUp', { at: 1.7 })
+    .add('.arcai-cta-band', 'slideIn', { at: 2.3 })
+    .add('.arcai-arrow', 'nudge', { at: 3.0 })
+    .add('.arcai-link', 'fadeUp', { at: 2.9 })
+    .add('.stage', 'fadeOut', { at: 7.5 })
+    .add('.arcai-gradient-line', 'fadeOut', { at: 7.5 });
+
+  ArcaiMotion.run(tl, { holdAt: 5 });
+</script>
+</body>
+</html>
