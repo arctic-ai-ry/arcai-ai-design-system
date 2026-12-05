@@ -18,7 +18,7 @@
   --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* The largest titles. Example: <h1 class="arcai-title text-[clamp(2.5rem,8vw,6rem)]">Puheista tuotantoon</h1> */
+/* The largest titles. Example: <h1 class="arcai-title text-[clamp(2.5rem,8vw,5.5rem)]">Arctic intelligence</h1> */
 @utility arcai-title {
   font-family: var(--font-display);
   font-weight: 900;

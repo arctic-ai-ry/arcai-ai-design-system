@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Arctic AI design system</title>
-<meta name="description" content="Rules, assets, templates and render tools for making Arctic AI Association ry material with AI assistants: print, social media and animation.">
+<meta name="description" content="Rules, assets, templates and render tools for making Arctic AI Association ry material with AI assistants: web pages, social media, store images, print, brochures and animation.">
 <link rel="icon" href="assets/logo/arctic-ai-symbol.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,11 @@ figcaption a { font-weight: 700; }
 
 .cmd { margin: 0 0 1rem; padding: 1.1rem 1.3rem; box-shadow: inset 0 0 0 1px var(--hair); overflow-x: auto; }
 .cmd pre { margin: 0; font: 500 0.9375rem/1.7 var(--arcai-font-text); white-space: pre; }
+.status-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0; margin: 0 0 1rem; }
+.status-demo > div { display: grid; gap: 1rem; padding: 1.6rem 1.5rem; font-size: 1.125rem; }
+.status-demo > div:first-child { box-shadow: inset 0 0 0 1px var(--hair); }
+.status-demo small { display: block; margin-top: 0.3rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; opacity: 0.8; }
+.cover-tile { background: var(--arcai-cover-ground); }
 .footer { margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid var(--hair); padding-block: 2rem 3rem; font-size: 1rem; color: var(--quiet); }
 .footer p { margin: 0 0 0.4rem; }
 </style>
@@ -89,12 +94,12 @@ figcaption a { font-weight: 700; }
   <div class="wrap hero__inner">
     <img class="hero__logo" src="assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
     <h1 class="arcai-title hero__title"><span class="row">Design</span><br><span class="row">system<img class="arcai-tick" src="assets/elements/check-mark.svg" alt=""></span></h1>
-    <p class="hero__lead">Everything an AI assistant needs to make Arctic AI material: the look, the voice, print, social media and animation.</p>
+    <p class="hero__lead">Everything an AI assistant needs to make Arctic AI material: the look and the words of arcai.fi, social media, store images, print, brochures and animation.</p>
     <div class="hero__actions">
       <a class="arcai-btn" href="AGENTS.md"><span class="arcai-btn__label">Open AGENTS.md</span><span class="arcai-btn__icon" aria-hidden="true"><svg class="arcai-btn__arrow" viewBox="0 0 64 30"><path d="M0 10.5H40V1L64 15L40 29V19.5H0Z"/></svg></span></a>
       <a class="arcai-btn arcai-btn--quiet" href="design-system.full.md"><span class="arcai-btn__label">All rules in one file</span></a>
     </div>
-    <p class="hero__meta">Version 1.1, 22 November 2026</p>
+    <p class="hero__meta">Version 1.2, 5 December 2026</p>
   </div>
 </header>
 
@@ -110,8 +115,9 @@ figcaption a { font-weight: 700; }
     </ul>
     <div class="prompt">
       <pre id="prompt-text">Read AGENTS.md in the Arctic AI design system at &lt;path or URL&gt; and follow it exactly.
-Make a square Instagram post in Finnish announcing: &lt;what, when, where&gt;.
-Start from templates/still/social-square-1080.html. Title: at most three words. Use only the facts I gave you.
+Make a LinkedIn and Facebook picture announcing: &lt;what, when, where&gt;.
+Start from templates/still/social-post.html. Finnish title of at most three words, one English line under it.
+Use only the facts I gave you.
 Render a PNG with tools/render-still.mjs and show it to me.
 If the text does not fit, propose shorter text instead of smaller type.</pre>
       <div class="arcai-on-navy"><button class="arcai-btn" type="button" id="copy-prompt"><span class="arcai-btn__label">Copy the prompt</span></button></div>
@@ -120,28 +126,63 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
 
   <section id="guidelines">
     <h2>Guidelines</h2>
-    <p class="lead">Ten short documents, written for AI assistants and readable by people.</p>
+    <p class="lead">Thirteen short documents, written for AI assistants and readable by people.</p>
     <ul class="docs">
       <li><a href="AGENTS.md">AGENTS.md</a><small>Start here: the look, the hard rules, which template to use</small></li>
-      <li><a href="guidelines/01-brand-core.md">01 Brand core</a><small>Who we are, what we do, voice, headlines in Finnish and English</small></li>
+      <li><a href="guidelines/01-brand-core.md">01 Brand core</a><small>Who we are in the website's words: mission, tagline, vision, names, voice, headlines</small></li>
       <li><a href="guidelines/02-logo.md">02 Logo</a><small>Versions, placement, clear space, smallest sizes</small></li>
       <li><a href="guidelines/03-colour.md">03 Colour</a><small>Five colours, contrast pairs, gradients, print</small></li>
       <li><a href="guidelines/04-typography.md">04 Typography</a><small>Archivo 900 at 125% and Familjen Grotesk; type scales</small></li>
-      <li><a href="guidelines/05-graphic-elements.md">05 Graphic elements</a><small>Check-mark, facets, bands, arrow, QR tile, gradient line, aurora</small></li>
+      <li><a href="guidelines/05-graphic-elements.md">05 Graphic elements</a><small>Check-mark, facets, bands, gradient line, aurora, status label, date box, name band, brochure cover</small></li>
       <li><a href="guidelines/06-still-media.md">06 Still media</a><small>Print and social formats, proportions, how much text</small></li>
       <li><a href="guidelines/07-motion.md">07 Motion</a><small>Drift and snap, timings, the aurora, video delivery</small></li>
-      <li><a href="guidelines/08-buttons.md">08 Buttons</a><small>The one button, for clickable media only</small></li>
+      <li><a href="guidelines/08-buttons.md">08 Buttons</a><small>The one button and the arrow link, for clickable media only</small></li>
       <li><a href="guidelines/09-working-with-ai-tools.md">09 Working with AI tools</a><small>Prompts for coding agents, image and video generators</small></li>
       <li><a href="guidelines/10-checklist.md">10 Checklist</a><small>Checks before anything is published</small></li>
+      <li><a href="guidelines/11-web-pages.md">11 Web pages</a><small>The look of arcai.fi: page anatomy, building blocks, rules</small></li>
+      <li><a href="guidelines/12-social-media.md">12 Social media</a><small>The social post and the photo overlay for LinkedIn and Facebook</small></li>
+      <li><a href="guidelines/13-holvi-store.md">13 Holvi store</a><small>How a product image is built; the banner; the words of a product</small></li>
       <li><a href="llms.txt">llms.txt</a><small>Index for AI crawlers</small></li>
     </ul>
   </section>
 
+  <section id="status">
+    <h2>Status labels</h2>
+    <p class="lead">A five-step meter and a word. It says honestly how far along an activity is.</p>
+    <div class="status-demo">
+      <div>
+        <span class="arcai-status" style="--v:5"><i aria-hidden="true"></i>Running · Käynnissä</span>
+        <span class="arcai-status" style="--v:4"><i aria-hidden="true"></i>Starting · Alkamassa</span>
+        <span class="arcai-status" style="--v:3"><i aria-hidden="true"></i>In preparation · Valmisteilla</span>
+        <span class="arcai-status" style="--v:2"><i aria-hidden="true"></i>Planned · Suunnitteilla</span>
+        <span class="arcai-status" style="--v:1"><i aria-hidden="true"></i>Blueprint · Luonnos</span>
+      </div>
+      <div class="arcai-on-navy" style="background:var(--arcai-gradient-navy);color:var(--arcai-white)">
+        <span class="arcai-status" style="--v:5"><i aria-hidden="true"></i>Running</span>
+        <span class="arcai-status" style="--v:4"><i aria-hidden="true"></i>Starting</span>
+        <span class="arcai-status" style="--v:3"><i aria-hidden="true"></i>In preparation</span>
+        <span class="arcai-status" style="--v:2"><i aria-hidden="true"></i>Planned</span>
+        <span class="arcai-status" style="--v:1"><i aria-hidden="true"></i>Blueprint</span>
+      </div>
+    </div>
+    <p class="note">Always with the word written out. Class <b>.arcai-status</b> in <a href="components/arcai.css">components/arcai.css</a>; the meters as files in <a href="assets/elements/status-5-running.svg">assets/elements/status-*.svg</a>; the rules in <a href="guidelines/05-graphic-elements.md">guideline 05</a>.</p>
+  </section>
+
   <section id="templates">
     <h2>Templates</h2>
-    <p class="lead">Plain HTML, with the text in Finnish and English. Change the words, keep the positions, render.</p>
+    <p class="lead">Plain HTML. Change the words, keep the positions, render.</p>
 
-    <h3>Still: print and social images</h3>
+    <h3>Social media and the store</h3>
+    <div class="grid grid--6 grid--end">
+      <figure><img class="sheet" src="templates/still/social-post.png" alt="Social post: the name band, a Finnish title with the check-mark, one English line, the veil and the logo at the foot"><figcaption><a href="templates/still/social-post.html">Social post</a><br>1080 × 1350, square, link size</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/social-overlay.png" alt="Photo overlay on a grey stand-in photo: the veil and the logo at the foot"><figcaption><a href="templates/still/social-overlay.html">Photo overlay</a><br>Transparent layer for photos</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/holvi-product-1200.png" alt="Store product image for a fee: ticked box, Henkilöjäsen, 2026–2027"><figcaption><a href="templates/still/holvi-product-1200.html">Store image, fee</a><br>1200 × 1200</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/holvi-product-1200.event.png" alt="Store product image for an event: the date box 27.1.2027, Arctic AI Night #1, First Light"><figcaption><a href="templates/still/holvi-product-1200.html">Store image, event</a><br>1200 × 1200</figcaption></figure>
+      <figure><img class="sheet" src="templates/still/print-a4-brochure-cover.png" alt="Brochure cover on the dark cover background"><figcaption><a href="templates/still/print-a4-brochure-cover.html">Brochure</a><br>Cover, white page, closing page</figcaption></figure>
+    </div>
+    <figure style="margin-bottom:1.5rem"><img class="sheet" src="templates/still/holvi-banner-3840x700.png" alt="Store banner: the aurora veil hanging from the top edge on white"><figcaption><a href="templates/still/holvi-banner-3840x700.html">Store banner</a>, 3840 × 700</figcaption></figure>
+
+    <h3>Print, documents and the older social formats</h3>
     <div class="grid grid--6 grid--end">
       <figure><img class="sheet" src="templates/still/print-a4-facets.png" alt="A4 sheet, facets look"><figcaption><a href="templates/still/print-a4-facets.html">A4, facets look</a><br>Approved layout</figcaption></figure>
       <figure><img class="sheet" src="templates/still/print-a4-bands.png" alt="A4 sheet, bands look"><figcaption><a href="templates/still/print-a4-bands.html">A4, bands look</a><br>Approved layout</figcaption></figure>
@@ -159,7 +200,7 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
       <figure><video controls muted loop playsinline preload="none" poster="examples/square-1080.png" src="examples/square-1080.mp4"></video><figcaption><a href="templates/motion/square-1080.html">Square</a>, 7 s</figcaption></figure>
       <figure><video controls muted loop playsinline preload="none" poster="examples/landscape-1920x1080.png" src="examples/landscape-1920x1080.mp4"></video><figcaption><a href="templates/motion/landscape-1920x1080.html">Landscape</a>, 8 s</figcaption></figure>
     </div>
-    <p class="note">Previews show the Finnish text; add <b>?lang=en</b> to a template's address for English. The social and animated templates are derived from the two approved A4 layouts. The volunteer-fair originals are kept as a campaign example: <a href="templates/still/campaign-examples/volunteer-fair-take-the-lead.html">facets</a>, <a href="templates/still/campaign-examples/volunteer-fair-open-to-everyone.html">bands</a>.</p>
+    <p class="note">Previews show the Finnish text; add <b>?lang=en</b> to a print or story template's address for English. The older social and the animated templates are derived from the two approved A4 layouts. The volunteer-fair originals are kept as a campaign example: <a href="templates/still/campaign-examples/volunteer-fair-take-the-lead.html">facets</a>, <a href="templates/still/campaign-examples/volunteer-fair-open-to-everyone.html">bands</a>.</p>
   </section>
 
   <section id="assets">
@@ -186,6 +227,13 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
 
     <p class="note">Also: the gradient line as <a href="assets/elements/gradient-line.svg">SVG</a> and <a href="assets/elements/gradient-line.png">PNG</a>, and <a href="assets/elements/arrow-white.svg">the arrow in white</a>.</p>
 
+    <h3>Social media and brochures</h3>
+    <div class="grid grid--4">
+      <figure><div class="tile tile--white" style="padding:0"><img src="assets/social/post-base-1080x1350.png" alt=""></div><figcaption><a href="assets/social/post-base-1080x1350.png">Social post base</a>, also <a href="assets/social/post-base-1080x1080.png">square</a> and <a href="assets/social/post-base-1200x627.png">link size</a></figcaption></figure>
+      <figure><div class="tile" style="padding:0;background:linear-gradient(165deg,#dfe6ea,#5d7786)"><img src="assets/social/overlay-1080x1350.png" alt=""></div><figcaption><a href="assets/social/overlay-1080x1350.png">Photo overlay</a>, also <a href="assets/social/overlay-1080x1080.png">square</a>, <a href="assets/social/overlay-1200x627.png">link size</a> and <a href="assets/social/overlay-1200x1200.png">1200 × 1200</a></figcaption></figure>
+      <figure><div class="tile cover-tile" style="min-height:220px"></div><figcaption><a href="assets/backgrounds/brochure-cover-a4.png">Brochure cover background</a>, also <a href="assets/backgrounds/brochure-cover-a4-landscape.png">landscape</a> and <a href="assets/backgrounds/brochure-cover-16x9.png">16:9</a>. Covers and closing pages only</figcaption></figure>
+    </div>
+
     <h3>Facets and aurora</h3>
     <div class="grid grid--4">
       <figure><div class="tile tile--white" style="padding:0;place-items:start end"><img src="assets/facets/facets-top-right.svg" alt="" width="190"></div><figcaption><a href="assets/facets/facets-top-right.svg">Facets, top-right</a></figcaption></figure>
@@ -210,21 +258,27 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
       <li><a href="tokens/tokens.json">tokens/tokens.json</a><small>Colour, type, layout, button and motion values</small></li>
       <li><a href="tokens/tokens.css">tokens/tokens.css</a><small>The same as CSS custom properties</small></li>
       <li><a href="tokens/tailwind-theme.css">tokens/tailwind-theme.css</a><small>Tailwind CSS v4 theme</small></li>
-      <li><a href="components/arcai.css">components/arcai.css</a><small>Canvas, title, check lists, bands, QR tile, facet placement</small></li>
+      <li><a href="components/arcai.css">components/arcai.css</a><small>Canvas, title, check lists, bands, QR tile, facets, status label, date box, name band, cover</small></li>
+      <li><a href="components/web.css">components/web.css</a><small>Web pages: arrow link, cards, columns, rows, steps, tables, bands as sections</small></li>
+      <li><a href="components/brochure.css">components/brochure.css</a><small>A4 brochure pages: cover, white pages, closing page</small></li>
+      <li><a href="components/social.js">components/social.js</a><small>The foot of the social post and of the photo overlay</small></li>
       <li><a href="components/buttons.css">components/buttons.css</a><small>The button, for clickable media only</small></li>
       <li><a href="components/aurora.js">components/aurora.js</a><small>The animated aurora veils from arcai.fi</small></li>
       <li><a href="components/motion.js">components/motion.js</a><small>Timeline and the signature moves</small></li>
       <li><a href="components/lang.js">components/lang.js</a><small>Finnish and English in one template</small></li>
       <li><a href="components/aurora-still.html">components/aurora-still.html</a><small>One frame of the aurora at any size</small></li>
+      <li><a href="components/cover-still.html">components/cover-still.html</a><small>The brochure cover background at any size</small></li>
     </ul>
   </section>
 
   <section id="tools">
     <h2>Render</h2>
     <p class="lead">From a template to a file. Needs Node 22 or newer and Chrome, Chromium or Edge; video also needs ffmpeg.</p>
-    <div class="cmd"><pre>node tools/render-still.mjs templates/still/social-square-1080.html --out post.png
-node tools/render-still.mjs templates/still/social-square-1080.html --lang en --out post-en.png
+    <div class="cmd"><pre>node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&amp;sub=Join us · arcai.fi" --scale 2 --out post.png
+node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out photo-post.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&amp;sub=2026–2027" --out product.png
 node tools/render-still.mjs templates/still/print-a4-bands.html --out sheet.pdf
+node tools/render-still.mjs templates/still/print-a4-bands.html --lang en --out sheet-en.pdf
 node tools/render-video.mjs templates/motion/story-1080x1920.html --out story.mp4
 node tools/render-video.mjs templates/motion/square-1080.html --out post.gif
 node tools/build-bundle.mjs</pre></div>
@@ -235,7 +289,7 @@ node tools/build-bundle.mjs</pre></div>
 
 <footer class="footer">
   <div class="wrap">
-    <p>Arctic AI Association ry, design system, version 1.1.</p>
+    <p>Arctic AI Association ry, design system, version 1.2, 5 December 2026.</p>
     <p>For people: the brand style guide in the arcai-brand-style-guide folder says the same things with fewer details.</p>
   </div>
 </footer>

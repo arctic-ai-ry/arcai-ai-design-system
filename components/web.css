@@ -1,0 +1,257 @@
+/* Arctic AI Association ry — building blocks for web pages, as built on arcai.fi (December 2026).
+   Requires ../tokens/tokens.css, arcai.css (title, check-mark, status label, date box), buttons.css
+   and the two Google Fonts. Guideline: ../guidelines/11-web-pages.md.
+
+   The page: a white ground, the aurora fixed behind the window (aurora.js), the gradient line on the top
+   edge, one Archivo page title that ends in the check-mark, then short sections with room around them.
+   The sections that matter most sit on a navy band; one green band per page carries the highlight. */
+
+/* ---------- page column and sections ---------- */
+.arcai-wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 1.5rem); }
+.arcai-sect { padding-top: var(--arcai-sect); }
+.arcai-sect__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--arcai-s2) var(--arcai-s4); margin-bottom: var(--arcai-s5); }
+
+/* ---------- type ---------- */
+/* The page title is .arcai-title with .arcai-tick (arcai.css), at most 5.5rem. The rest of a long title
+   is set under it in Familjen Grotesk. */
+.arcai-title-sub {
+  display: block;
+  margin-top: 0.55em;
+  font-family: var(--arcai-font-text);
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.arcai-h2 { margin: 0; font-size: var(--arcai-t-h2); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.arcai-h3 { margin: 0; font-size: var(--arcai-t-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.arcai-lede { margin: 0; font-size: var(--arcai-t-lead); line-height: 1.4; text-wrap: pretty; }
+.arcai-note { font-size: var(--arcai-t-small); color: var(--arcai-text-quiet); }
+.arcai-quote {
+  margin: 0;
+  border-left: 3px solid var(--arcai-teal);
+  padding-left: var(--arcai-s3);
+  font-size: var(--arcai-t-lead);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* ---------- arrow link: the second action beside a button, and the link of a card or row ---------- */
+/* <a class="arcai-go" href="…">All events</a>. Inside a card that is itself the link, use a <span>. */
+.arcai-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding-bottom: 2px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 2px;
+  transition: background-size 300ms var(--arcai-ease-snap);
+}
+.arcai-go::after {
+  content: "";
+  flex: none;
+  width: 1.3em;
+  height: 0.61em;
+  background: currentColor;
+  clip-path: polygon(0 35%, 62.5% 35%, 62.5% 3.3%, 100% 50%, 62.5% 96.7%, 62.5% 65%, 0 65%);
+  transition: transform 300ms var(--arcai-ease-snap);
+}
+a.arcai-go:hover, a.arcai-go:focus-visible, a:hover > .arcai-go, a:hover .arcai-pane__foot .arcai-go, .arcai-gband .arcai-go { background-size: 100% 2px; }
+a.arcai-go:hover::after, a:hover .arcai-go::after { transform: translateX(0.25em); }
+.arcai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--arcai-s3) var(--arcai-s5); margin-top: var(--arcai-s5); }
+
+/* ---------- check-mark list on a web page ---------- */
+.arcai-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--arcai-s2); }
+.arcai-ticks > li { position: relative; padding-left: 2.1rem; }
+.arcai-ticks > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 1.31rem;
+  height: 1.4rem;
+  background: url("../assets/elements/check-mark.svg") no-repeat center / contain;
+}
+
+/* ---------- status labels as one series (the legend) ---------- */
+.arcai-status { font-size: var(--arcai-t-small); }
+.arcai-h2 .arcai-status { font-size: inherit; font-weight: inherit; gap: 0.4em; }
+.arcai-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--arcai-s3) var(--arcai-s4); }
+.arcai-legend > li { display: grid; gap: 0.35rem; align-content: start; }
+
+/* ---------- cards: white panes with a hairline; the gradient line draws in on top on hover ---------- */
+.arcai-cards { display: grid; gap: var(--arcai-s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.arcai-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--arcai-s4);
+  background: var(--arcai-white);
+  box-shadow: inset 0 0 0 1px var(--arcai-rule);
+  color: var(--arcai-navy);
+  text-decoration: none;
+}
+.arcai-pane::before, .arcai-rows > li > *::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--arcai-gradient-line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 500ms var(--arcai-ease-snap);
+}
+.arcai-pane:hover::before, .arcai-pane:focus-visible::before, .arcai-pane:has(:focus-visible)::before, .arcai-pane.is-hover::before,
+.arcai-rows > li > *:hover::before, .arcai-rows > li > *:focus-visible::before { transform: scaleX(1); }
+.arcai-pane > .arcai-status { margin-bottom: var(--arcai-s3); align-self: flex-start; }
+.arcai-pane p { margin: var(--arcai-s2) 0 0; color: var(--arcai-text-quiet); }
+.arcai-pane__top { display: flex; align-items: center; gap: var(--arcai-s3); }
+.arcai-pane__top > .arcai-date { margin-top: 0.5rem; margin-right: 0.6rem; font-size: 1rem; }
+.arcai-pane__foot { display: flex; flex-wrap: wrap; gap: var(--arcai-s2) var(--arcai-s4); margin-top: auto; padding-top: var(--arcai-s4); }
+
+/* ---------- open columns: two or three items side by side, divided by a line, no boxes ---------- */
+.arcai-cols { display: grid; }
+.arcai-cols > * { display: flex; flex-direction: column; padding-block: var(--arcai-s4); color: var(--arcai-navy); text-decoration: none; }
+.arcai-cols > * + * { border-top: 1px solid var(--arcai-rule-strong); }
+.arcai-cols h3 { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.arcai-cols .arcai-status { margin-bottom: var(--arcai-s3); align-self: flex-start; }
+.arcai-cols p { margin: var(--arcai-s3) 0 0; max-width: 30rem; }
+.arcai-cols .arcai-go { margin-top: var(--arcai-s4); align-self: flex-start; }
+@media (min-width: 48rem) {
+  .arcai-cols { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+  .arcai-cols > * { padding: var(--arcai-s1) var(--arcai-s6) var(--arcai-s1) 0; }
+  .arcai-cols > * + * { padding-left: var(--arcai-s6); border-top: 0; border-left: 1px solid var(--arcai-rule-strong); }
+  .arcai-cols > :last-child { padding-right: 0; }
+}
+
+/* ---------- rows: a list where each row is one item, often one link ---------- */
+.arcai-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--arcai-rule-strong); }
+.arcai-rows > li > * {
+  position: relative;
+  display: grid;
+  gap: var(--arcai-s1) var(--arcai-s5);
+  padding-block: var(--arcai-s4);
+  border-bottom: 1px solid var(--arcai-rule-strong);
+  color: var(--arcai-navy);
+  text-decoration: none;
+}
+.arcai-rows p { margin: 0; color: var(--arcai-text-quiet); }
+.arcai-rows .arcai-go { justify-self: start; }
+@media (min-width: 48rem) {
+  .arcai-rows > li > * { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 13rem; align-items: baseline; }
+}
+
+/* ---------- numbered steps ---------- */
+.arcai-steps { display: grid; gap: var(--arcai-s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); counter-reset: step; list-style: none; margin: 0; padding: 0; }
+.arcai-steps > li { counter-increment: step; font-weight: 500; text-wrap: pretty; }
+.arcai-steps > li::before {
+  content: counter(step);
+  display: grid;
+  place-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--arcai-s2);
+  border: 2px solid var(--arcai-navy);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- tables: thin navy rules, no filled cells ---------- */
+.arcai-tbl { width: 100%; border-collapse: collapse; text-align: left; }
+.arcai-tbl th, .arcai-tbl td { padding: 0.85rem var(--arcai-s3) 0.85rem 0; border-bottom: 1px solid var(--arcai-rule); vertical-align: top; text-wrap: pretty; }
+.arcai-tbl thead th { border-bottom: 2px solid var(--arcai-navy); font-weight: 700; vertical-align: bottom; }
+.arcai-tbl tbody th { font-weight: 600; }
+.arcai-tbl--facts tbody th { width: 11rem; color: var(--arcai-text-quiet); font-weight: 500; }
+.arcai-tbl .num { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- programme of an event ---------- */
+.arcai-sched { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--arcai-navy); }
+.arcai-sched > li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--arcai-s3); padding-block: var(--arcai-s3); border-bottom: 1px solid var(--arcai-rule); }
+.arcai-sched time { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- a timeline with a few points ---------- */
+.arcai-tline { display: grid; gap: var(--arcai-s4); list-style: none; margin: 0; padding: 0; }
+.arcai-tline > li { position: relative; padding-top: var(--arcai-s4); border-top: 2px solid var(--arcai-navy); }
+.arcai-tline > li::before { content: ""; position: absolute; left: 0; top: -0.5rem; width: 0.875rem; height: 0.875rem; background: var(--arcai-navy); }
+.arcai-tline b { display: block; font-size: var(--arcai-t-h3); font-weight: 700; }
+@media (min-width: 40rem) {
+  .arcai-tline { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0; }
+  .arcai-tline > li { padding-right: var(--arcai-s5); }
+}
+
+/* ---------- labels on blog posts ---------- */
+.arcai-tag { display: inline-block; padding: 0.2rem 0.55rem; background: var(--arcai-navy); color: var(--arcai-white); font-size: 0.8125rem; font-weight: 600; line-height: 1.3; }
+.arcai-tag--quiet { background: none; box-shadow: inset 0 0 0 1.5px var(--arcai-navy); color: var(--arcai-navy); }
+
+/* ---------- a person without a photo: initials in a facet-cut navy tile ---------- */
+.arcai-avatar {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  background: var(--arcai-gradient-navy);
+  color: var(--arcai-white);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  clip-path: polygon(0 0, 68% 0, 100% 38%, 100% 100%, 0 100%);
+}
+
+/* ---------- navy band as a section: a heading and text on one side, the ticked list on the other ---------- */
+/* Lists on navy are always the ticked list. Never white boxes on navy. */
+.arcai-navy { background: var(--arcai-gradient-navy); color: var(--arcai-white); padding-block: var(--arcai-sect); }
+.arcai-navy__in { display: grid; gap: var(--arcai-s6); }
+@media (min-width: 60rem) { .arcai-navy__in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: var(--arcai-s7); } }
+.arcai-navy p { margin: var(--arcai-s3) 0 0; max-width: 36rem; }
+.arcai-navy :focus-visible { outline-color: var(--arcai-flare); }
+.arcai-ticklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--arcai-s4); font-size: clamp(1.7rem, 4.4vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; }
+.arcai-ticklist--small { font-size: clamp(1.5rem, 3.2vw, 2.5rem); }
+.arcai-ticklist > li { display: flex; align-items: flex-start; gap: 0.7em; }
+/* The ticked box: a white outline and the check-mark that shoots out of its top-right corner. */
+.arcai-tickbox { position: relative; display: block; flex: none; width: 1.1215em; height: 1.17em; }
+.arcai-tickbox::before { content: ""; position: absolute; left: 0; bottom: 0; width: 73.6%; aspect-ratio: 1; border: 0.08em solid var(--arcai-white); }
+.arcai-tickbox::after { content: ""; position: absolute; left: 7.86%; top: 0; width: 92.14%; height: 94.5%; background: url("../assets/elements/check-mark-on-navy.svg") no-repeat center / contain; }
+
+/* ---------- green band as a section: the page's one highlight, with a slanted end ---------- */
+/* <div class="arcai-gband"><h2 class="arcai-h2">…</h2><div><p class="arcai-lede">…</p><a class="arcai-go" href="…">…</a></div></div>
+   It starts at the left edge of the window and never reaches the right edge. One per page. */
+.arcai-gband {
+  --cut: var(--h, 12rem);
+  width: min(96%, 68rem);
+  padding: var(--arcai-s6) 9rem var(--arcai-s6) clamp(1rem, 4vw, 1.5rem);
+  display: grid;
+  gap: var(--arcai-s4) var(--arcai-s6);
+  background: var(--arcai-gradient-cta);
+  color: var(--arcai-navy);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut) * 0.425) 100%, 0 100%);
+}
+.arcai-gband p { margin: 0 0 var(--arcai-s3); }
+.arcai-gband .arcai-go { font-weight: 700; }
+@media (min-width: 56rem) { .arcai-gband { grid-template-columns: 5fr 6fr; align-items: center; } }
+@media (max-width: 55.99rem) { .arcai-gband { --cut: 6rem; padding-right: var(--arcai-s5); } }
+
+/* ---------- the page's main email address, large on the gradient line, in a closing navy band ---------- */
+/* No buttons that only open an email. A "Copy address" button may sit under the address. */
+.arcai-mail {
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 0.2em;
+  background: linear-gradient(90deg, var(--arcai-blue), var(--arcai-teal), var(--arcai-flare)) no-repeat 0 100% / 100% 4px;
+  color: inherit;
+  font-size: clamp(1.75rem, 4.4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-size 300ms var(--arcai-ease-snap);
+}
+.arcai-mail:hover, .arcai-mail:focus-visible { background-size: 100% 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arcai-go, .arcai-go::after, .arcai-pane::before, .arcai-rows > li > *::before, .arcai-mail { transition-duration: 0.01ms !important; }
+}

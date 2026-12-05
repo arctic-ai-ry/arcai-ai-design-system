@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI — brochure: cover, a white page and the closing page (A4)</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<link rel="stylesheet" href="../../components/brochure.css">
+<style>
+/* A brochure, a media kit or a hand-out of several pages.
+   The cover and the closing page stand on the brochure cover background: the brand's one dark ground.
+   On it: the negative logo, white text, the on-navy check-mark; one short line may be flare green.
+   Every page between them is white and starts with the gradient line across the top of its content.
+   Text is in Finnish and English: Finnish shows by default, add ?lang=en (or --lang en) for English.
+   PDF: node tools/render-still.mjs templates/still/print-a4-brochure-cover.html --out brochure.pdf */
+</style>
+</head>
+<body>
+
+<!-- ============ cover ============ -->
+<main class="page page--cover">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo-negative.svg" alt="Arctic AI">
+  <div class="cover__body">
+    <p class="cover__kicker">Arctic AI Association ry</p>
+    <h1 class="arcai-title cover__title"><span lang="fi">Esitteen<br>nimi</span><span lang="en">Brochure<br>title</span><img class="arcai-tick" src="../../assets/elements/check-mark-on-navy.svg" alt=""></h1>
+    <p class="cover__lead"><span lang="fi">Yksi virke siitä, mitä esite sisältää ja kenelle se on tehty.</span><span lang="en">One sentence about what the brochure holds and whom it is for.</span></p>
+  </div>
+  <p class="cover__foot"><span>Arctic intelligence –<br>Connecting people and ideas.</span><span lang="fi" style="text-align:right">joulukuu 2026<br><b>arcai.fi</b></span><span lang="en" style="text-align:right">December 2026<br><b>arcai.fi</b></span></p>
+</main>
+
+<!-- ============ a white page ============ -->
+<section class="page">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <p class="page__kicker">01</p>
+  <h1><span lang="fi">Sivun otsikko</span><span lang="en">Page heading</span></h1>
+  <p class="lede"><span lang="fi">Kansien välissä sivut ovat valkoisia. Sivu alkaa liukuväriviivalla, joka on täsmälleen sisällön levyinen.</span><span lang="en">Between the covers the pages are white. A page starts with the gradient line, exactly as wide as the content.</span></p>
+
+  <h2><span lang="fi">Väliotsikko</span><span lang="en">A heading</span></h2>
+  <p><span lang="fi">Leipäteksti on Familjen Groteskia, 10,5 pt. Otsikot ovat tummansinisiä; sininen on linkkien väri.</span><span lang="en">Body text is Familjen Grotesk at 10.5 pt. Headings are navy; blue is for links.</span></p>
+  <ul class="arcai-checks">
+    <li><span lang="fi">Luettelon merkkinä on valintamerkki</span><span lang="en">Lists use the check-mark as their bullet</span></li>
+    <li><span lang="fi">Taulukoissa on ohuet tummansiniset viivat</span><span lang="en">Tables have thin navy rules</span></li>
+  </ul>
+
+  <h2><span lang="fi">Tilamerkintä</span><span lang="en">A status label</span></h2>
+  <p><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span></p>
+
+  <div class="arcai-band">
+    <ul class="arcai-checks arcai-checks--boxed">
+      <li><span lang="fi">Autamme toisiamme</span><span lang="en">We help each other</span></li>
+      <li><span lang="fi">Avoin kaikille</span><span lang="en">Open to everyone</span></li>
+      <li><span lang="fi">Puolueeton toimija</span><span lang="en">Neutral ground</span></li>
+    </ul>
+  </div>
+
+  <p class="page__foot"><span>Arctic AI Association ry · arcai.fi</span><span>2</span></p>
+</section>
+
+<!-- ============ closing page ============ -->
+<section class="page page--closing">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo-negative.svg" alt="Arctic AI">
+  <div class="closing__body">
+    <h1 class="closing__title"><span lang="fi">Ota yhteyttä</span><span lang="en">Contact us</span></h1>
+    <a class="closing__mail" href="mailto:info@arcai.fi" style="margin-top:0">info@arcai.fi</a>
+    <ul class="closing__lines">
+      <li><b>arcai.fi</b></li>
+      <li>Arctic AI Association ry</li>
+    </ul>
+  </div>
+  <p class="cover__foot"><span>Arctic intelligence –<br>Connecting people and ideas.</span><span style="text-align:right"><b>arcai.fi</b></span></p>
+</section>
+
+</body>
+</html>

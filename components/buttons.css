@@ -1,13 +1,13 @@
-/* Arctic AI Association ry — the button ("Rise", chosen 22 November 2026).
-   The gradient line sits under the button. On hover the line rises and floods the button green,
-   and the label flips to navy. Requires ../tokens/tokens.css and Familjen Grotesk.
+/* Arctic AI Association ry — the button ("Rise", chosen 22 November 2026; hover as on arcai.fi since December 2026).
+   The gradient line sits under the button. On hover a green flood sweeps in from the left, the way the
+   line of an arrow link draws, and the label flips to navy. Requires ../tokens/tokens.css and Familjen Grotesk.
 
    Buttons are only for things that can be clicked: web pages, email, apps.
    Never draw a button in print, in a social image or in a video.
 
    Markup:
      <button class="arcai-btn">
-       <span class="arcai-btn__label">Liity verkostoon</span>
+       <span class="arcai-btn__label">Liity jäseneksi</span>
        <span class="arcai-btn__icon" aria-hidden="true">
          <svg class="arcai-btn__arrow" viewBox="0 0 64 30"><path d="M0 10.5H40V1L64 15L40 29V19.5H0Z"/></svg>
          <svg class="arcai-btn__check" viewBox="11 6 129 138"><path d="M13 93L33 72L58 101L50 140Z" opacity=".72"/><path d="M58 101L136 10L50 140Z"/></svg>
@@ -53,11 +53,11 @@
 .arcai-btn::before,
 .arcai-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 
-/* the green flood, waiting below the bottom edge */
+/* the green flood, waiting at the left edge */
 .arcai-btn::before {
   background: linear-gradient(90deg, var(--arcai-teal), var(--arcai-flare));
-  transform: scaleY(0);
-  transform-origin: 50% 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
   transition: transform 0.34s var(--btn-ease);
 }
 /* the gradient line along the bottom edge */
@@ -67,9 +67,9 @@
   background: linear-gradient(90deg, var(--arcai-blue), var(--arcai-teal), var(--arcai-flare));
 }
 
-/* hover: the line rises, the label turns navy */
+/* hover: the green sweeps in from the left, the label turns navy */
 .arcai-btn:hover, .arcai-btn.is-hover { color: var(--arcai-navy); }
-.arcai-btn:hover::before, .arcai-btn.is-hover::before { transform: scaleY(1); }
+.arcai-btn:hover::before, .arcai-btn.is-hover::before { transform: scaleX(1); }
 
 /* pressed */
 .arcai-btn:active, .arcai-btn.is-active { transform: translateY(1px) scale(0.985); }

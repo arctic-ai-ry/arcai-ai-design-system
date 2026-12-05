@@ -35,12 +35,13 @@ Pitfalls:
 ## The title
 
 - Archivo 900, width 125%, uppercase, line-height **0.9**, letter-spacing **−0.012em**, navy.
-- 2–4 words on 1–3 lines. Break lines by meaning ("PUHEISTA / TUOTANTOON"), not by width. Never hyphenate or split a word.
-- Left-aligned. Never centred, never justified.
+- 2–4 words on 1–3 lines. Break lines by meaning ("LIITY / JÄSENEKSI"), not by width. Never hyphenate or split a word.
+- Left-aligned. Never justified. It is centred only in the social style, where the whole picture is centred (`12-social-media.md`).
 - It **ends with the check-mark** in place of a full stop: width 0.86em, height 0.92em, 0.04em after the last letter, its lower tip on the baseline (`vertical-align: -0.027em`).
 - At full size (11% of the canvas width) a line holds about 8 characters plus the check-mark; each letter is about 0.9 of the type size wide. For longer lines reduce the size, down to 7% of the width. If it still does not fit, choose other words.
-- **Finnish words are long.** A ten-letter word such as TUOTANTOON needs about 8.6% of the width (51 pt on A4), and that is normal. Use the same size for the Finnish and the English version of a piece, and for both sheets of a pair.
-- One title per piece. A call to action ("LIITY VERKOSTOON", "TULE MUKAAN") may use the same style one step smaller; it does not get a check-mark.
+- **Finnish words are long.** A ten-letter word such as JÄSENEKSI or KUMPPANIKSI needs about 8.6% of the width (51 pt on A4), and that is normal. Use the same size for the Finnish and the English version of a piece, and for both sheets of a pair.
+- One title per piece. A call to action ("LIITY JÄSENEKSI", "TULE MUKAAN") may use the same style one step smaller; it does not get a check-mark.
+- **A long title has two parts.** The first words are the Archivo title; the rest follows under it in Familjen Grotesk 500, sentence case, about 0.45 of the title size ("ARCTIC INTELLIGENCE ✓" and under it "Connecting people and ideas."; "ARCTIC AI NIGHT #1 ✓" and under it "First Light"). Class `.arcai-title-sub`.
 
 ## Scale for layouts (print and social)
 
@@ -66,18 +67,24 @@ CSS classes for all of these are in `components/arcai.css` (`.arcai-title`, `.ar
 
 ## Scale for the web
 
-Starting points for pages and components (rem):
+The sizes of arcai.fi (rem). One scale for every page:
 
 | Style | Typeface | Weight | Size | Line height |
 |---|---|---|---|---|
-| Page title (h1) | Archivo 125%, uppercase | 900 | `clamp(2.5rem, 8vw, 6rem)` | 0.9 |
-| Section heading (h2) | Familjen Grotesk | 600 | `clamp(1.75rem, 3.2vw, 2.5rem)` | 1.1 |
-| Sub-heading (h3) | Familjen Grotesk | 600 | 1.375rem | 1.2 |
-| Body | Familjen Grotesk | 400 | 1.125rem | 1.5 |
-| Small / caption | Familjen Grotesk | 500 | 0.9375rem | 1.4 |
-| Navigation, buttons | Familjen Grotesk | 500–600 | 1rem | 1.2 |
+| Page title (h1) | Archivo 125%, uppercase | 900 | up to 5.5rem; it shrinks so that its longest line always fits | 0.9 |
+| Rest of a long title | Familjen Grotesk | 500 | `clamp(1.5rem, 3.6vw, 2.5rem)` | 1.1 |
+| Section heading (h2) | Familjen Grotesk | 700 | `clamp(1.75rem, 3.2vw, 2.5rem)` | 1.08 |
+| Line of a ticked list on navy | Familjen Grotesk | 700 | `clamp(1.7rem, 4.4vw, 3.25rem)` | 1.08 |
+| Sub-heading (h3), card title | Familjen Grotesk | 600 | 1.375rem | 1.2 |
+| Lead | Familjen Grotesk | 400 | `clamp(1.1875rem, 1.6vw, 1.375rem)` | 1.4 |
+| Body | Familjen Grotesk | 400 | 1.0625rem | 1.5 |
+| Small: status labels, notes, footer | Familjen Grotesk | 500–600 | 0.9375rem | 1.4 |
+| Navigation | Familjen Grotesk | 500 | 1rem | 1.2 |
+| Buttons, arrow links | Familjen Grotesk | 600 | 1.0625rem | 1 |
 
-- Archivo is for the page title, and for chapter titles in a long document such as a guide. Section headings inside a page, cards, navigation and buttons are Familjen Grotesk.
+Tokens: `--arcai-t-small`, `--arcai-t-lead`, `--arcai-t-h3`, `--arcai-t-h2`. Classes: `components/web.css`.
+
+- Archivo is for the page title, and for chapter titles in a long document such as a guide. Section headings inside a page, cards, navigation and buttons are Familjen Grotesk. Section headings are navy on a web page; blue is for links.
 - Body line length: 45–75 characters.
 - Sentence case everywhere except the Archivo title.
 
@@ -86,5 +93,5 @@ Starting points for pages and components (rem):
 - Set body text, sub-headings or long sentences in Archivo.
 - Set the title in lower case, in a lighter weight, or at normal width.
 - Use all caps in Familjen Grotesk, letter-spaced labels, underlines for emphasis, or italics.
-- Centre text, or wrap it around graphics.
+- Centre text outside the social style, or wrap it around graphics.
 - Apply gradients, outlines or shadows to type.

@@ -14,8 +14,13 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 | `social-landscape-1200x630.html` | 1200 × 630 px (1.91:1) | Bands | Derived |
 | `social-photo-1080x1350.html` | 1080 × 1350 px (4:5) | Photo with the gradient line | Derived |
 | `print-a4-document.html` | A4 portrait, two pages | Document with the gradient line | Derived |
+| `social-post.html` | 1080 × 1350, 1080 × 1080, 1200 × 627 px | Social style | **Approved**, December 2026 |
+| `social-overlay.html` | The same three sizes, and 1200 × 1200 | Social style, layer for photographs | **Approved**, December 2026 |
+| `holvi-product-1200.html` | 1200 × 1200 px | Store card | **Approved**, December 2026 |
+| `holvi-banner-3840x700.html` | 3840 × 700 px | Aurora on white | Derived |
+| `print-a4-brochure-cover.html` | A4 portrait, cover and closing page | Brochure cover background | Derived; the background is approved |
 
-**Two languages.** Every template carries its text in Finnish and in English, side by side in the HTML (`<span lang="fi">`, `<span lang="en">`). Finnish shows by default. For English add `?lang=en` to the address or `--lang en` to the render command. Previews: `name.png` is Finnish, `name.en.png` is English. A finished piece is always in one language.
+**Two languages.** The print and story templates carry their text in Finnish and in English, side by side in the HTML (`<span lang="fi">`, `<span lang="en">`). Finnish shows by default. For English add `?lang=en` to the address or `--lang en` to the render command. Previews: `name.png` is Finnish, `name.en.png` is English. A finished piece is in one language. The exception is the social post, whose Finnish title has one English line under it (`12-social-media.md`).
 
 **The two A4 layouts** are the reference for every proportion in this system. When a rule here and an A4 layout disagree, the layout wins. They were first made for the 2026 volunteer fair; those originals are kept unchanged in `templates/still/campaign-examples/` as a layout reference and as an example of a campaign. Their wording is the campaign's own: do not reuse it. The generator scripts for the originals (`build.mjs`) are in the association's `volunteer_recruitment_A4_pamphlets/` folder.
 
@@ -23,8 +28,11 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 
 | Use | Size | Template to adapt |
 |---|---|---|
-| Instagram / Facebook / LinkedIn feed, square | 1080 × 1080 | square |
-| Instagram / LinkedIn feed, portrait (most screen space) | 1080 × 1350 | portrait |
+| **LinkedIn and Facebook feed** | 1080 × 1350 (also 1080 × 1080 and 1200 × 627) | **`social-post.html`, or `social-overlay.html` for a photograph: see `12-social-media.md`** |
+| **Holvi store** product image, banner | 1200 × 1200, 3840 × 700 | **`holvi-product-1200.html`, `holvi-banner-3840x700.html`: see `13-holvi-store.md`** |
+| **Brochure, media kit, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
+| Feed post that repeats a printed poster, square | 1080 × 1080 | square |
+| Feed post that repeats a printed poster, portrait | 1080 × 1350 | portrait |
 | Carousel slide | 1080 × 1350, same margins on every slide | portrait |
 | Story, Reel cover, TikTok, Shorts cover | 1080 × 1920 | story |
 | Link preview (Open Graph), LinkedIn link post, X | 1200 × 630 | landscape |
@@ -92,12 +100,15 @@ A dense version with label rows, sub-lists and small text was rejected. If the c
 
 ## Social images
 
+**LinkedIn and Facebook posts use the social style**: the social post for words and the photo overlay for photographs (`12-social-media.md`). The points below hold for every social image, and the four older templates (square, portrait, story, landscape) stay for stories and for campaigns that repeat a printed piece.
+
 - **Safe zones for 9:16:** keep logo and text between y = 250 px and y = 1580 px. The apps cover the top and bottom with their own interface. Facets may run into those zones.
 - **Feed crops:** the profile grid crops 4:5 posts to 3:4 or 1:1. Keep the title inside the central square.
 - **No QR codes** on social images (people are already on their phone). Use the link in the caption or bio and write `arcai.fi` on the image.
 - **No buttons** in print or in social images. A button is only for things that can be clicked. The action is the green band (bands look) or an Archivo call to action with the address below it (facets look).
 - **Carousels:** slide 1 is the title slide (title + check-mark). Following slides keep the logo small in the top-left, one idea per slide, and alternate the two looks rather than repeating one. Last slide: the call to action.
 - **Text in the image is not accessible.** Always write alt text that repeats the words in the image.
+- **Status labels** may stand in a picture with their word, at 4u or more (`05-graphic-elements.md`).
 - Export PNG, sRGB, at the exact pixel size (or 2× for sharper results: `--scale 2`).
 
 ## Print
@@ -111,6 +122,16 @@ The association's own materials are printed on a home or office printer and cut 
 - For a print shop: add 3 mm bleed and extend bands and facets into it, convert with the CMYK values in `03-colour.md`, and embed or outline the fonts.
 - The gradient line can be printed: on documents and on images, 1 mm high on A4 (`05-graphic-elements.md`). On a home or office printer keep it inside the margins; it cannot print at the very edge of the paper.
 - Replace every placeholder (QR code, links) before printing, and test the QR code at printed size.
+
+## Brochures and presentation material
+
+A brochure, a media kit or a deck has a **cover** and a **closing page** on the brochure cover background, and white pages between them. Template: `print-a4-brochure-cover.html`.
+
+- **Cover:** the negative logo top-left (27.6u wide), the Archivo title in white ending in the on-navy check-mark, one sentence in white, and at the foot the tagline and `arcai.fi`. Nothing else.
+- **Closing page:** the contact, set large: a name and a role, an email address, a phone number, `arcai.fi`. The negative logo.
+- **Inside pages:** white. A page starts with the gradient line across the top of its content, then a heading in Familjen Grotesk 700 and the content: text, check-mark lists, tables with thin navy rules, status labels, at most one navy band. Page number and the name of the piece in a 9 pt footer.
+- On a 16:9 deck the first and the last slide use `assets/backgrounds/brochure-cover-16x9.png`; every slide between them is white.
+- The cover background is not for posters, flyers or social pictures.
 
 ## Documents
 
@@ -131,15 +152,16 @@ Template: `social-photo-1080x1350.html`.
 
 - Real people and real events, natural light. No stock imagery, no AI-generated people.
 - The photo is a rectangle with square corners, placed on the white page like any other block. Text does not sit on top of it, and the logo goes on white, not on the photo.
-- No colour overlays, duotones or filters.
+- No colour overlays, duotones or filters. (The photo overlay of the social style is not a filter: it leaves the photo untouched and adds the veil and the logo at its foot.)
 - **The gradient line sits flush on the photo's top edge**, exactly as wide as the photo (`.arcai-image`). That is what makes a photo ours.
 - A piece built around a photo uses no facets and no bands: photo, title with check-mark, one sentence, the address.
+- A photo posted on LinkedIn or Facebook, or shown as a product in the store, gets the photo overlay instead of the white page around it (`12-social-media.md`).
 - One line per page. Several photos in a row share one line across the whole row.
 
 ## Slides
 
 16:9, white background. Use the landscape proportions (u = 0.75% of the width).
 
-- Title slide: logo top-left, Archivo title with check-mark, gradient line across the very top.
+- Title slide: logo top-left, Archivo title with check-mark, gradient line across the very top. A deck that is handed out like a brochure may instead open and close on the brochure cover background.
 - Content slides: a Familjen Grotesk 600 heading in navy, body in 400, check-mark bullets, one idea per slide. Archivo is for the title slide and section openers only.
 - No slide-template chrome: no footers on every slide, no page-number boxes, no decorative shapes.

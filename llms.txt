@@ -1,24 +1,27 @@
 # Arctic AI design system
 
-> Brand and design rules, voice, assets, templates and render tools for Arctic AI Association ry (arcai.fi), the independent association building the AI network of Northern Finland, based in Oulu. Main language Finnish; English second. Use it to make on-brand marketing, social media, print and animated material. Start with AGENTS.md. Never redraw the logo or check-mark: use the files.
+> Brand and design rules, wording, assets, templates and render tools for Arctic AI Association ry (arcai.fi): an independent, non-profit association founded in Oulu in October 2026, which helps people learn AI and use it responsibly, starting from Northern Finland. Finnish and English. Use it to make on-brand web pages, social media, store images, print, brochures and animated material. Start with AGENTS.md. Never redraw the logo or check-mark: use the files. Take facts only from arcai.fi.
 
 ## Start here
 
-- [AGENTS.md](AGENTS.md): the look, the ten hard rules, which template to start from, file map
+- [AGENTS.md](AGENTS.md): the look, the hard rules, which template to start from, file map
 - [design-system.full.md](design-system.full.md): every guideline in one file
 
 ## Guidelines
 
-- [01 Brand core](guidelines/01-brand-core.md): who we are, what we do and for whom, voice, headlines and calls to action in Finnish and English
+- [01 Brand core](guidelines/01-brand-core.md): who we are in the website's words, mission, tagline, vision, names, voice, headlines and calls to action in Finnish and English
 - [02 Logo](guidelines/02-logo.md): versions, placement, clear space, minimum size
 - [03 Colour](guidelines/03-colour.md): the five colours, contrast pairs, gradients, print notes
 - [04 Typography](guidelines/04-typography.md): Archivo 900 / 125% titles, Familjen Grotesk, type scales
-- [05 Graphic elements](guidelines/05-graphic-elements.md): check-mark, facets, bands, arrow, QR tile, gradient line, aurora
+- [05 Graphic elements](guidelines/05-graphic-elements.md): check-mark, facets, bands, arrow, QR tile, gradient line, aurora, status label, date box, name band, brochure cover background
 - [06 Still media](guidelines/06-still-media.md): print and social formats, layout proportions, text limits
 - [07 Motion](guidelines/07-motion.md): drift and snap, timings, presets, the aurora specification, video delivery
-- [08 Buttons](guidelines/08-buttons.md): the one button style ("Rise"), states, code, still form, links
+- [08 Buttons](guidelines/08-buttons.md): the one button style ("Rise"), the arrow link, states, code, links
 - [09 Working with AI tools](guidelines/09-working-with-ai-tools.md): prompts for coding agents, image and video generators
 - [10 Checklist](guidelines/10-checklist.md): checks before publishing
+- [11 Web pages](guidelines/11-web-pages.md): the look of arcai.fi: page anatomy, building blocks, rules
+- [12 Social media](guidelines/12-social-media.md): the social post and the photo overlay for LinkedIn and Facebook
+- [13 Holvi store](guidelines/13-holvi-store.md): how a product image is built, the banner, the words of a product
 
 ## Tokens
 
@@ -28,14 +31,21 @@
 
 ## Components
 
-- [arcai.css](components/arcai.css): canvas, title, check lists, bands, QR tile, facet placement
-- [buttons.css](components/buttons.css): the button: navy block, gradient line, floods green on hover
+- [arcai.css](components/arcai.css): canvas, title, check lists, bands, QR tile, facet placement, status label, date box, name band, brochure cover
+- [web.css](components/web.css): web pages: arrow link, cards, open columns, rows, steps, tables, navy and green bands as sections
+- [social.js](components/social.js): the foot of the social post and of the photo overlay
+- [buttons.css](components/buttons.css): the button: navy block, gradient line, a green flood sweeps in on hover
 - [aurora.js](components/aurora.js): the animated aurora veils from arcai.fi
 - [motion.js](components/motion.js): timeline and animation presets (rise, strike, bandIn, slideIn, crystallise …)
-- [lang.js](components/lang.js): templates carry Finnish and English text; Finnish by default, ?lang=en for English
+- [lang.js](components/lang.js): print and story templates carry Finnish and English text; Finnish by default, ?lang=en for English
 
 ## Templates
 
+- [Social post for LinkedIn and Facebook, 1080 × 1350 / 1080 × 1080 / 1200 × 627](templates/still/social-post.html)
+- [Photo overlay for social media, the same sizes and 1200 × 1200](templates/still/social-overlay.html)
+- [Holvi store product image 1200 × 1200](templates/still/holvi-product-1200.html)
+- [Holvi store banner 3840 × 700](templates/still/holvi-banner-3840x700.html)
+- [Brochure cover and closing page, A4](templates/still/print-a4-brochure-cover.html)
 - [Square post 1080 × 1080](templates/still/social-square-1080.html)
 - [Portrait post 1080 × 1350](templates/still/social-portrait-1080x1350.html)
 - [Story 1080 × 1920](templates/still/social-story-1080x1920.html)
@@ -54,9 +64,14 @@
 - [Logo, default](assets/logo/arctic-ai-logo.svg), [negative](assets/logo/arctic-ai-logo-negative.svg), [navy](assets/logo/arctic-ai-logo-navy.svg), [white](assets/logo/arctic-ai-logo-white.svg), [symbol only](assets/logo/arctic-ai-symbol.svg)
 - [Check-mark](assets/elements/check-mark.svg), [on navy](assets/elements/check-mark-on-navy.svg), [boxed](assets/elements/check-mark-boxed.svg), [boxed on navy](assets/elements/check-mark-boxed-on-navy.svg)
 - [Arrow](assets/elements/arrow.svg), [arrow white](assets/elements/arrow-white.svg), [gradient line](assets/elements/gradient-line.svg) ([PNG](assets/elements/gradient-line.png)), [QR placeholder](assets/elements/qr-placeholder.svg)
+- Status meters: [Running](assets/elements/status-5-running.svg), [Starting](assets/elements/status-4-starting.svg), [In preparation](assets/elements/status-3-in-preparation.svg), [Planned](assets/elements/status-2-planned.svg), [Blueprint](assets/elements/status-1-blueprint.svg); each also as `-on-navy.svg`
+- Social post base: [1080 × 1350](assets/social/post-base-1080x1350.png), [1080 × 1080](assets/social/post-base-1080x1080.png), [1200 × 627](assets/social/post-base-1200x627.png)
+- Photo overlay: [1080 × 1350](assets/social/overlay-1080x1350.png), [1080 × 1080](assets/social/overlay-1080x1080.png), [1200 × 627](assets/social/overlay-1200x627.png), [1200 × 1200](assets/social/overlay-1200x1200.png)
+- Brochure cover background: [A4](assets/backgrounds/brochure-cover-a4.png), [A4 landscape](assets/backgrounds/brochure-cover-a4-landscape.png), [16:9](assets/backgrounds/brochure-cover-16x9.png)
 - [Facets top-right](assets/facets/facets-top-right.svg), [bottom-right](assets/facets/facets-bottom-right.svg), [right edge](assets/facets/facets-right-edge.svg), [A4 full](assets/facets/facets-a4-full.svg)
 
 ## Tools
 
 - [render-still.mjs](tools/render-still.mjs): HTML to PNG or PDF
 - [render-video.mjs](tools/render-video.mjs): animated HTML to MP4, WebM, GIF or a PNG sequence
+- [build-status.mjs](tools/build-status.mjs): writes the status meters as SVG files

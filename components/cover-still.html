@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arctic AI — brochure cover background</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+/* The brochure cover background at any size: the one dark ground of the brand.
+   Covers and closing pages of brochures and presentation material only.
+   Address parameters: ?w=1240&h=1754
+   node tools/render-still.mjs "components/cover-still.html?w=1240&h=1754" --scale 2 --out assets/backgrounds/brochure-cover-a4.png */
+html, body { margin: 0; }
+.arcai-canvas { position: relative; overflow: hidden; background: var(--arcai-cover-ground); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas"></main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const box = document.querySelector('.arcai-canvas');
+  box.style.width = Number(q.get('w') || 1240) + 'px';
+  box.style.height = Number(q.get('h') || 1754) + 'px';
+</script>
+</body>
+</html>

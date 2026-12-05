@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<title>Arctic AI — social post (social style)</title>
+<style>
+/* The social post, for LinkedIn and Facebook. One message in the middle of the picture: an invitation, an event, news.
+   - Head: the name band. The official name between two gradient lines; the upper one is the line of arcai.fi.
+   - Middle: the title in Finnish, one to three Archivo lines ending in the check-mark, and under it one English
+     line in blue. Leave the English line out if it adds nothing. The two stand in the middle of the white.
+   - Foot: an aurora veil rising from the bottom edge into white, and the logo on that white in the bottom-right
+     corner. It is the same foot as the photo overlay (social-overlay.html).
+   Nothing is smaller than 4u (43 px on a 1080 px picture). No facets, no bands, no button, no QR code.
+
+   Sizes: 1080 × 1350 (default), ?w=1080&h=1080, ?w=1200&h=627.
+   Words in the address (| starts a new line):  ?title=Liity|jäseneksi&sub=Become a member · arcai.fi
+   &blank leaves the words out: the bare base, for adding text in another tool (ready-made in assets/social/).
+   Render: node tools/render-still.mjs templates/still/social-post.html --scale 2 --out post.png */
+html, body { margin: 0; background: #cfd6da; }
+.stack { position: absolute; left: 0; right: 0; top: var(--top, 13%); bottom: var(--bottom, 13%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.arcai-title { font-size: calc(var(--u) * var(--title, 13.5)); }
+.arcai-subtitle { margin-top: calc(var(--u) * 4); line-height: 1.2; }
+[data-shape="square"] { --title: 12; --top: 15%; --bottom: 15%; }
+[data-shape="landscape"] { --title: 9.6; --top: 20%; --bottom: 20%; }
+[data-shape="landscape"] .arcai-subtitle { margin-top: calc(var(--u) * 2.6); font-size: calc(var(--u) * 3.8); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" id="canvas">
+  <div class="arcai-nameband"><span>Arctic AI Association ry</span></div>
+
+  <div class="stack">
+    <h1 class="arcai-title" lang="fi"><span id="title">Liity<br>jäseneksi</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></h1>
+    <p class="arcai-subtitle" id="sub" lang="en">Become a member · arcai.fi</p>
+  </div>
+</main>
+<script src="../../components/aurora.js"></script>
+<script src="../../components/social.js"></script>
+<script>
+  const canvas = document.getElementById('canvas');
+  const { w } = ArcaiSocial.size(canvas);
+  ArcaiSocial.text('title', document.getElementById('title'));
+  if (ArcaiSocial.text('sub', document.getElementById('sub')) && !ArcaiSocial.param('sub')) document.getElementById('sub').remove();
+  if (ArcaiSocial.param('blank') !== null) document.querySelector('.stack').remove();
+  ArcaiSocial.foot(canvas, '../../assets/logo/arctic-ai-logo.svg');
+  window.arcaiReady = document.fonts.ready.then(() => { const t = document.querySelector('.arcai-title'); if (t) ArcaiSocial.fit(t, w * 0.88); });
+</script>
+</body>
+</html>

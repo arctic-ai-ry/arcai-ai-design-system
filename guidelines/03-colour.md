@@ -1,6 +1,6 @@
 # 03 · Colour
 
-Five colours. Nothing else, ever: no black, no grey, no extra accents.
+Five colours. Nothing else: no black, no grey, no extra accents.
 
 | Name | HEX | RGB | CMYK | Job |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Tokens: `tokens/tokens.json`, `tokens/tokens.css` (`--arcai-navy`, `--arcai-blue
 
 Measured from the approved sheets:
 
-- **White: 60–75%** of the surface. It is the background, always.
+- **White: 60–75%** of the surface. It is the background. (The one exception is the brochure cover background, below.)
 - **Navy: 15–25%.** Type, and at most one band.
 - **Gradients and green: 10–15%.** Facets, the check-mark, one call-to-action band.
 
@@ -46,27 +46,49 @@ Gradients are how the aurora shows up. They always run between neighbouring colo
 
 | Gradient | CSS | Where |
 |---|---|---|
-| **Gradient line** | `linear-gradient(90deg, #06547F, #17B588, #1EFD6E)` | A thin line on the top edge of a screen, of a document's content or of an image; also the base of the button |
+| **Gradient line** | `linear-gradient(90deg, #06547F, #17B588, #1EFD6E)` | A thin line on the top edge of a screen, of a document's content or of an image; the base of the button; the lit steps of a status label |
 | **Call-to-action band** | `linear-gradient(90deg, #1EFD6E 35%, #17B588 125%)` | The green band: flare, drifting toward teal at the right |
 | **Navy band** | `linear-gradient(115deg, #013047 55%, #06547F 135%)` | Navy with a hint of blue in the lower-right corner |
 | **Facet ramp** | Navy 0 · Blue 0.34 · Teal 0.70 · Flare 1.0 | Each facet takes a slice of this ramp along its longest edge |
 | **Check-mark** | Short arm Blue → Teal; long arm Teal → Flare (flare reached at 80%) | See `05-graphic-elements.md` |
+| **Brochure cover background** | Three layers, see below | The cover and closing page of a brochure or a presentation. Nowhere else |
 
 Rules:
 
-- Linear gradients only. No radial glows, no mesh gradients, no rainbow or multi-hue blends.
+- Linear gradients only. No radial glows, no mesh gradients, no rainbow or multi-hue blends. (The brochure cover background is one fixed drawing and is used as it is.)
 - A gradient never runs from navy straight to flare green without passing through blue and teal.
 - No gradient on text.
 - On the website the gradient line is interpolated in OKLab (`linear-gradient(to right in oklab, …)`), which keeps the middle bright. Use that where CSS supports it.
 
-## Screens only: two tints
+## Tints of navy
 
-For interfaces you may need a hairline and a quieter text colour. Derive them from navy with opacity, never as new hex values:
+Interfaces and documents need a hairline and a quieter text colour. They are navy with opacity, never new colours:
 
-- Hairline: navy at 12% (`rgb(1 48 71 / 0.12)`)
-- Secondary text: navy at 72% (`rgb(1 48 71 / 0.72)`), still 7:1 on white
+| Tint | Value | Where |
+|---|---|---|
+| Hairline | navy at 12%, `rgb(1 48 71 / 0.12)` | The outline of a card, the rules of a table |
+| Divider | navy at 25%, `rgb(1 48 71 / 0.25)` | The line between open columns and between rows |
+| Secondary text | navy at 72%, `rgb(1 48 71 / 0.72)`, still 7:1 on white | Text inside cards, notes, captions |
+| Status step, off | navy at 14% on white (`#DBE1E4`); white at 25% on navy (`#406475`) | The steps of a status label that are not lit |
 
-Do not use these in print or social graphics.
+Tokens: `--arcai-rule`, `--arcai-rule-strong`, `--arcai-text-quiet`, `--arcai-status-off`, `--arcai-status-off-on-navy`. Do not use the tints as fills or backgrounds.
+
+## The one dark ground: the brochure cover background
+
+A dark navy ground with two soft veils of teal and flare green rising to the right. It comes from the cover of the first media kit and was taken into the brand in December 2026, for one job: **the cover and the closing page of a brochure or of presentation material.** Everything between those two pages is white.
+
+```css
+background:
+  linear-gradient(115deg, transparent 30%, rgb(30 253 110 / 0.18) 42%, transparent 55%),
+  linear-gradient(100deg, transparent 45%, rgb(23 181 136 / 0.22) 58%, transparent 70%),
+  radial-gradient(120% 70% at 85% 0%, #0A4F6F 0%, #013047 55%, #001C2B 100%);
+```
+
+- Token `--arcai-cover-ground`, class `.arcai-cover`, files `assets/backgrounds/brochure-cover-*.png`.
+- Its two extra tones, `#0A4F6F` and `#001C2B`, exist only inside this background. They are never used for text, lines or fills.
+- On it: white text, the negative logo, the on-navy check-mark. Flare green may mark one short line (10:1 on navy). No facets, no bands, no gradient line.
+- Use the drawing as it is. Do not recolour it, add stars or photographs, or build other dark backgrounds from it.
+- How to lay out a cover: `06-still-media.md`.
 
 ## Print
 
@@ -79,5 +101,5 @@ Do not use these in print or social graphics.
 - Use pure black `#000000` or greys for text, lines or shadows.
 - Add colours for categories, states or decoration. Vary weight, size and position instead.
 - Tint the white background (no cream, no light blue, no mist).
-- Fill a whole page or post with navy or green.
-- Put the aurora, facets or logo on a dark background.
+- Fill a whole page or post with navy or green. A dark page is always the brochure cover background, and only on a cover or a closing page.
+- Put the aurora veils, the facets or the full-colour logo on a dark background. On navy and on the cover background the logo is the negative version.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<title>Arctic AI — photo overlay (social style)</title>
+<style>
+/* The Arctic AI layer for photos: an aurora veil rising from the bottom edge into white, with the logo on the white.
+   Everything else is transparent, so the layer can be laid on top of any photo of the same proportions.
+   A photo gets this layer and nothing else: no title on top of the photo, no facets, no bands.
+   Keep faces and anything important out of the bottom fifth of the photo.
+
+   Address parameters:
+     ?w=1080&h=1350       size of the picture (default 1080 × 1350; also 1080 × 1080 and 1200 × 627)
+     &photo=my-photo.jpg  a photo to put under the layer (path relative to this file, or a full file:/// address)
+     &pos=50%2030%        which part of the photo to keep when it is cropped (CSS object-position, default centre)
+     &photo=placeholder   a grey stand-in, to see the layer at work
+
+   Bare layer, transparent PNG (ready-made in assets/social/):
+     node tools/render-still.mjs "templates/still/social-overlay.html?w=1080&h=1350" --transparent --scale 2 --out overlay.png
+   Finished picture with a photo under it:
+     node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out my-post.png */
+html, body { margin: 0; background: transparent; }
+.arcai-canvas { background: transparent; }
+#photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.placeholder { position: absolute; inset: 0; display: none; background: linear-gradient(165deg, #dfe6ea 0%, #9fb3bf 38%, #5d7786 70%, #2c4656 100%); }
+.placeholder span { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-weight: 600; font-size: calc(var(--u) * 4.5); color: #fefefe; }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" id="canvas">
+  <div class="placeholder" id="placeholder"><span>Valokuva · Photo</span></div>
+  <img id="photo" alt="">
+</main>
+<script src="../../components/aurora.js"></script>
+<script src="../../components/social.js"></script>
+<script>
+  const canvas = document.getElementById('canvas');
+  ArcaiSocial.size(canvas);
+  const photo = ArcaiSocial.param('photo');
+  if (photo === 'placeholder') document.getElementById('placeholder').style.display = 'block';
+  else if (photo) {
+    const img = document.getElementById('photo');
+    img.src = photo;
+    img.style.display = 'block';
+    img.style.objectPosition = ArcaiSocial.param('pos') || '50% 50%';
+  }
+  ArcaiSocial.foot(canvas, '../../assets/logo/arctic-ai-logo.svg');
+</script>
+</body>
+</html>

@@ -6,22 +6,24 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 
 - [ ] **Logo** is the original file, top-left, unstretched, with clear space around it; the right version for its background.
 - [ ] **Colours** are only navy `#013047`, blue `#06547F`, teal `#17B588`, flare green `#1EFD6E`, white `#FEFEFE`. No black, no grey.
-- [ ] **Background is white.** Navy and green appear only as bands.
+- [ ] **Background is white.** Navy and green appear only as bands. The one dark ground is the brochure cover background, on a cover or a closing page.
 - [ ] **Title** is Archivo 900 at width 125%, uppercase, left-aligned, 2–4 words, and ends with the check-mark on the baseline.
 - [ ] **All other text** is Familjen Grotesk (400–700). No third font, no italics.
 - [ ] **Text colours** pass: navy or blue on white, white on navy, navy on green. No green or teal text on white.
 - [ ] **Nothing is rounded, shadowed, glowing or 3D.**
 - [ ] **Graphics are the real files:** check-mark, arrow, facets. Not redrawn, recoloured, mirrored or rotated.
 - [ ] **Facets are in the corners**, never under text, at least one margin away from any letter.
-- [ ] **One look:** facets or bands, not both.
+- [ ] **One look:** facets or bands, not both. Social pictures use the social style; the store's product images are quiet cards.
 - [ ] **Gradient line**, if used: horizontal, blue on the left, on the top edge of the content or of an image, full width, one per page, and not on a piece that has facets or bands.
 - [ ] **One call to action:** the green band, or an Archivo call to action with a QR code or the address. Not two of them.
 - [ ] **No buttons** in print, social images or video. Buttons are only for things that can be clicked.
 - [ ] **Word count:** title, one or two sentences, at most five short bullets per list, one call to action.
 - [ ] **Smallest text** is at least 4u (24 pt on A4, 43 px on a 1080 px image).
 - [ ] **Name** is "Arctic AI Association ry" on first mention, then "Arctic AI"; the address is `arcai.fi`.
-- [ ] **One language** per piece. Finnish by default; the English version is its own file.
-- [ ] **Voice:** plain, concrete, peer to peer. No superlatives, no exclamation marks, no buzzwords, no sales talk.
+- [ ] **One language** per piece; the Finnish and the English version are separate files. Only the social post carries a Finnish title with one English line under it.
+- [ ] **Voice:** warm, plain and concrete. No superlatives, no buzzwords, no sales talk; at most one exclamation mark, in an invitation.
+- [ ] **Wording is the website's:** names, descriptions and calls to action as in `01-brand-core.md`. Nothing from material older than the December 2026 website. No "ecosystem": it is the Arctic AI Alliance.
+- [ ] **Status is honest:** an activity that is not running carries its status label, with the word written out, and is told as a plan.
 - [ ] **Every fact is confirmed:** dates, places, names, partners, numbers. Nothing invented.
 - [ ] **No placeholders left:** QR code, links, dates, `[DRAFT …]` notes.
 - [ ] **Three-second test:** someone who has never seen it understands who it is from and what to do.
@@ -39,6 +41,20 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 - [ ] Vertical formats: logo and text between y = 250 and y = 1580.
 - [ ] Alt text written, repeating the words in the image.
 - [ ] No QR code.
+- [ ] LinkedIn and Facebook: the social post (name band, Finnish title with the check-mark, one English line, the veil and the logo at the foot) or the photo overlay. No title on a photograph.
+- [ ] Smallest text 4u; the veil appears once, at the foot.
+
+## Store product image
+
+- [ ] 1200 × 1200 px; white pane, hairline, gradient line on the top edge.
+- [ ] A fee: ticked box, name, the years in blue. An event: the wide date box, name, the theme in blue.
+- [ ] Nothing smaller than 12u; no logo, no aurora, no price, no small print.
+- [ ] Looked at in 220 px: every word can be read.
+
+## Brochure cover
+
+- [ ] The brochure cover background only on the cover and the closing page; inside pages are white.
+- [ ] Negative logo, white text, on-navy check-mark. No facets, bands or gradient line on it.
 
 ## Animation and video
 
@@ -54,10 +70,12 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 ## Web
 
 - [ ] Text contrast at least 4.5:1; focus is visible on every interactive element.
-- [ ] Buttons are the `.arcai-btn` component, unmodified; one primary per view; touch targets at least 44 × 44 px.
+- [ ] Buttons are the `.arcai-btn` component, unmodified; one primary per view; touch targets at least 44 × 44 px. Other actions are arrow links. No button that only opens an email.
+- [ ] Cards have the hairline; no boxes in section after section; no white boxes on navy; green once per page.
+- [ ] No dropdown menus.
 - [ ] `prefers-reduced-motion` respected: no animation, aurora as a still.
 - [ ] Works at 360 px width; the title scales down rather than wrapping mid-word.
-- [ ] The aurora sits behind content on white and does not reduce legibility.
+- [ ] The aurora is fixed behind the window, on white, and does not reduce legibility.
 
 ## Hand-over note
 

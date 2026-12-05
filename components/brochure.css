@@ -1,0 +1,70 @@
+/* Arctic AI Association ry — A4 brochure pages: brochures, media kits, hand-outs of several pages.
+   The cover and the closing page stand on the brochure cover background (.arcai-cover); every page between
+   them is white. Requires ../tokens/tokens.css, arcai.css and the two Google Fonts.
+   Guideline: ../guidelines/06-still-media.md. Template: ../templates/still/print-a4-brochure-cover.html.
+
+   <main class="page page--cover arcai-cover"> … </main>
+   <section class="page"> … </section>
+   <section class="page page--closing arcai-cover"> … </section>
+   PDF: node tools/render-still.mjs <file>.html --out <file>.pdf */
+@page { size: A4 portrait; margin: 0; }
+html, body { margin: 0; background: #cfd6da; }
+.page {
+  --u: 2.1mm;                                    /* 1% of the A4 width */
+  --m: 18mm;                                     /* side margin of the white pages */
+  box-sizing: border-box; position: relative; width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 0 var(--m); overflow: hidden;
+  background: var(--arcai-white); color: var(--arcai-navy);
+  font: 400 10.5pt/1.5 var(--arcai-font-text);
+  break-after: page;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+@media print { html, body { background: none; } .page { margin: 0; } }
+
+/* ---------- cover and closing page ---------- */
+.page--cover, .page--closing { --m: 14mm; background: var(--arcai-cover-ground); color: var(--arcai-white); }
+.page--cover .arcai-logo, .page--closing .arcai-logo { position: absolute; left: var(--m); top: 11mm; width: 58mm; }
+.page .cover__body { position: absolute; left: var(--m); right: var(--m); top: 128mm; }
+.page .cover__kicker { margin: 0 0 5mm; font-weight: 600; font-size: 13pt; line-height: 1.2; color: var(--arcai-flare); }
+.page .cover__title { margin: 0 0 0 -0.8mm; font-size: 23mm; white-space: nowrap; }
+.page .cover__lead { margin: 9mm 0 0; max-width: 150mm; font-size: 15pt; line-height: 1.35; }
+.page .cover__foot { position: absolute; left: var(--m); right: var(--m); bottom: 15mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; margin: 0; font-size: 12pt; line-height: 1.3; }
+.page .cover__foot b { font-weight: 700; font-size: 15pt; }
+.page--cover a, .page--closing a { color: inherit; }
+
+.page .closing__body { position: absolute; left: var(--m); right: var(--m); top: 96mm; }
+.page .closing__title { margin: 0 0 9mm; font-weight: 700; font-size: 26pt; line-height: 1.08; letter-spacing: -0.02em; }
+.page .closing__name { margin: 0; font-weight: 700; font-size: 17pt; line-height: 1.2; }
+.page .closing__role { margin: 1mm 0 0; font-size: 12pt; color: rgb(254 254 254 / 0.85); }
+/* the main address, large on the gradient line: the same piece as in the closing navy band of a web page */
+.page .closing__mail { display: inline-block; margin: 10mm 0 0; padding-bottom: 1.6mm; background: linear-gradient(90deg, var(--arcai-blue), var(--arcai-teal), var(--arcai-flare)) no-repeat 0 100% / 100% 1.1mm; color: inherit; font-weight: 700; font-size: 24pt; line-height: 1.1; letter-spacing: -0.02em; text-decoration: none; }
+.page .closing__lines { margin: 9mm 0 0; padding: 0; list-style: none; font-size: 13pt; line-height: 1.6; }
+.page .closing__lines b { font-weight: 700; }
+
+/* ---------- white pages ---------- */
+.page > .arcai-gradient-line { margin-top: 18mm; height: 1mm; }
+.page__kicker { margin: 8mm 0 0; font-weight: 600; font-size: 11pt; line-height: 1.2; color: var(--arcai-blue); }
+.page h1 { margin: 1.5mm 0 6mm; font-weight: 700; font-size: 26pt; line-height: 1.08; letter-spacing: -0.02em; }
+.page h2 { margin: 7mm 0 2mm; font-weight: 700; font-size: 14pt; line-height: 1.2; letter-spacing: -0.01em; }
+.page p { margin: 0 0 3mm; }
+.page .lede { margin: 0 0 5mm; max-width: 160mm; font-size: 14pt; line-height: 1.35; }
+.page a { color: var(--arcai-blue); font-weight: 600; text-decoration: none; }
+.page .note { font-size: 9.5pt; line-height: 1.4; color: var(--arcai-text-quiet); }
+.page .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
+.page .arcai-checks { margin: 0 0 3mm; font-size: 10.5pt; font-weight: 400; line-height: 1.5; }
+.page .arcai-checks > li { padding-left: 1.5em; margin: 0.8mm 0; }
+.page .arcai-checks > li::before { left: 0; top: 0.18em; }
+.page .arcai-status { font-size: 10pt; }
+.page table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 10pt; line-height: 1.35; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 1.9mm 5mm 1.9mm 0; border-bottom: 0.3pt solid rgb(1 48 71 / 0.35); }
+.page thead th { border-bottom: 0.9pt solid var(--arcai-navy); font-weight: 700; }
+.page tbody th { width: 42mm; font-weight: 500; color: var(--arcai-text-quiet); }
+.page td:last-child, .page th:last-child { padding-right: 0; }
+/* a navy band inside a white page: edge to edge, with the ticked list */
+.page .arcai-band { margin: 6mm calc(var(--m) * -1); padding: 8mm var(--m) 9mm; }
+.page .arcai-band h2 { margin-top: 0; color: var(--arcai-white); }
+.page .arcai-band .arcai-checks--boxed { font-size: 17pt; line-height: 1.3; font-weight: 700; }
+.page .arcai-band .arcai-checks--boxed > li { padding-left: 1.6em; margin: 1.6mm 0; }
+.page .arcai-band .arcai-checks--boxed > li::before { top: -0.03em; }
+.page .arcai-band .arcai-checks--boxed small { display: block; font-size: 10.5pt; font-weight: 400; line-height: 1.4; color: rgb(254 254 254 / 0.85); }
+.page__foot { position: absolute; left: var(--m); right: var(--m); bottom: 11mm; display: flex; justify-content: space-between; margin: 0; font-weight: 500; font-size: 9pt; line-height: 1; }

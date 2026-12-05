@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<title>Arctic AI — Holvi store product image, 1200 × 1200</title>
+<style>
+/* Product image for the Holvi store (holvi.com/shop/arcticai): 1200 × 1200 px, square.
+   Holvi shows it at 220 px in the product list and up to 1100 px on the product page, never cropped.
+
+   The store page is already branded (the banner, the logo tile), so the product image is quiet: it is one of
+   the cards of arcai.fi. A white pane with a hairline and the gradient line along its top edge.
+   No logo, no aurora, no price (Holvi shows it), no web address, no button.
+
+   Everything in it can be read at 220 px: there is no small print. Two kinds of picture.
+
+   A fee, or any product that is not an event:
+     1. the ticked box, top left
+     2. the name: one or two lines, what the product is in the buyer's words
+     3. one line in blue in the same size: the years the fee covers ("2026–2027")
+
+   An event (give ?date=):
+     1. the date box, top left, widened so that the whole date stands in it on one line ("27.1.2027"),
+        with the check-mark on its corner once the date is confirmed (&open leaves it out)
+     2. the event's name: one or two lines
+     3. one line in blue: the event's theme ("First Light")
+
+   The name is set like a card title of arcai.fi, Familjen Grotesk 700 in sentence case: at a given width its letters
+   are almost twice as tall as the Archivo title's. Sizes: name 15u (33 px in the 220 px list), date 13.5u,
+   theme 12u; nothing is smaller. Everything hangs on the left margin. A line that is too long is shortened, not shrunk.
+   What does not fit in these lines belongs in the product's name and description.
+
+   A product that is shown by a photograph gets no words: the photo fills the square and carries the photo overlay
+   (templates/still/social-overlay.html?w=1200&h=1200&photo=…).
+
+   Words in the address (| starts a new line):
+     ?title=Henkilöjäsen&sub=2026–2027
+     ?title=Arctic AI|Night %231&sub=First Light&date=27.1.2027      (%23 is the # sign)
+   Render: node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Pienyritys&sub=2026–2027" --out pienyritys.png */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-canvas { --m: calc(var(--u) * 7); }
+/* the pane's hairline and the gradient line on its top edge, in the proportions of a card on arcai.fi */
+.arcai-canvas::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 calc(var(--u) * 0.5) var(--arcai-rule); pointer-events: none; }
+.arcai-canvas > .arcai-gradient-line { height: calc(var(--u) * 1.4); z-index: 1; }
+.stack { position: absolute; left: var(--m); right: var(--m); top: calc(var(--u) * 1.4); bottom: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.emblem { display: block; width: calc(var(--u) * 20); height: auto; margin: 0 0 calc(var(--u) * 5) calc(var(--u) * -0.2); }
+.title, .sub { margin: 0 0 0 calc(var(--u) * -0.5); font-weight: 700; font-size: calc(var(--u) * 15); line-height: 1.02; letter-spacing: -0.03em; white-space: nowrap; }
+.sub { margin-top: calc(var(--u) * 1.6); color: var(--arcai-blue); }
+.arcai-date { display: none; margin: 0 0 calc(var(--u) * 6) calc(var(--u) * -0.2); font-size: calc(var(--u) * 13.5); }
+.has-date .arcai-date { display: inline-block; }
+.has-date .emblem { display: none; }
+.has-date .sub { margin-top: calc(var(--u) * 2.6); font-size: calc(var(--u) * 12); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" id="canvas" data-w="1200" data-h="1200">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+
+  <div class="stack">
+    <img class="emblem" src="../../assets/elements/check-mark-boxed.svg" alt="">
+    <time class="arcai-date arcai-date--wide" id="date"><span id="date-text">27.1.2027</span><img src="../../assets/elements/check-mark.svg" alt=""></time>
+    <h1 class="title" id="title">Henkilöjäsen</h1>
+    <p class="sub" id="sub">2026–2027</p>
+  </div>
+</main>
+<script src="../../components/aurora.js"></script>
+<script src="../../components/social.js"></script>
+<script>
+  const canvas = document.getElementById('canvas');
+  const { w } = ArcaiSocial.size(canvas);
+  ArcaiSocial.text('title', document.getElementById('title'));
+  if (ArcaiSocial.text('sub', document.getElementById('sub')) && !ArcaiSocial.param('sub')) document.getElementById('sub').remove();
+  if (ArcaiSocial.text('date', document.getElementById('date-text'))) {
+    canvas.classList.add('has-date');
+    if (ArcaiSocial.param('open') !== null) document.querySelector('#date img').remove();   // &open: the date is not confirmed yet
+  }
+  // A line wider than the card is a line to shorten: the page says so instead of shrinking it quietly.
+  window.arcaiReady = document.fonts.ready.then(() => {
+    const wide = Math.max(...[...document.querySelectorAll('.title, .sub')].map((el) => el.scrollWidth));
+    document.documentElement.dataset.fit = wide > w * 0.87 ? 'too-long: ' + Math.round(wide / w * 100) + '% of the width, 86% fits' : 'ok';
+  });
+</script>
+</body>
+</html>

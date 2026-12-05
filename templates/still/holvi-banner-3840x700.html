@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<title>Arctic AI — Holvi store banner, 3840 × 700</title>
+<style>
+/* The banner at the top of the Holvi store: 3840 × 700 px, the size Holvi crops an uploaded banner to.
+   Holvi shows it behind the store's logo tile and cuts it differently on every screen: a wide screen shows
+   almost all of it, a phone only the middle third, and the logo tile covers part of it. So the banner carries
+   no text and no logo: it is the aurora on white, as behind the top of arcai.fi, and it works at any crop.
+   The veils hang from the top edge and fade into the white of the store page.
+   Render: node tools/render-still.mjs templates/still/holvi-banner-3840x700.html --out holvi-banner.png */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-canvas { --u: 38.4px; }
+.band { position: absolute; left: -4%; width: 108%; top: -30%; height: 178%; transform: rotate(-1.1deg); filter: saturate(1.35) brightness(1.1); }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" id="canvas" style="--w:3840; --h:700">
+  <div class="band" id="band"></div>
+</main>
+<script src="../../components/aurora.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const n = (k, d) => Number(q.get(k) ?? d);
+  const a = n('a', 1);
+  ArcaiAurora.mount('#band', {
+    curtains: [
+      { hue: 146, y: 0.05, speed: 0.22, alpha: 0.74 * a, depth: 0.34 },
+      { hue: 163, y: 0.14, speed: 0.16, alpha: 0.58 * a, depth: 0.30 },
+      { hue: 198, y: 0.09, speed: 0.13, alpha: 0.46 * a, depth: 0.34 }
+    ],
+    time: n('t', 1.4), blur: n('blur', 16), interactive: false
+  });
+</script>
+</body>
+</html>

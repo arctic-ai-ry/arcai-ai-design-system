@@ -4,67 +4,72 @@
 
 # Arctic AI design system: start here
 
-You are making something for **Arctic AI Association ry** (Arctic AI, arcai.fi): the independent, non-profit association that is building the AI network of Northern Finland. It brings the region's companies, practitioners, research and public sector together so that AI moves from talk into use. Its home is Oulu, and its main language is Finnish. This package holds everything you need to make marketing, social media, print and animated material that looks like Arctic AI. Read this page first. It is enough for most jobs; the `guidelines/` files go deeper.
+You are making something for **Arctic AI Association ry** (Arctic AI, arcai.fi): an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, it helps the Nordics learn AI and use it responsibly, at work and in everyday life. It is an association for people, open to everyone. This package holds everything you need to make web pages, social media, store images, print, brochures and animated material that looks and reads like Arctic AI. Read this page first. It is enough for most jobs; the `guidelines/` files go deeper.
 
-Version 1.1, 22 November 2026.
+Version 1.2, 5 December 2026. It carries the look and the wording of the website as rebuilt for its launch on 8 December 2026.
 
 ## The look in one paragraph
 
-A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a green **check-mark** instead of a full stop. Sharp **facets** (gradient triangles in navy, blue, teal and flare green, like the logo) break in from the top-right and bottom-right corners, or flat **bands** (a navy band and a green band with a slanted end) carry the message. Few words, large type, lots of white. Online, soft **aurora veils** drift slowly behind the content, and everything sharp snaps into place.
+A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a green **check-mark** instead of a full stop. In print, sharp **facets** (gradient triangles in navy, blue, teal and flare green, like the logo) break in from the top-right and bottom-right corners, or flat **bands** (a navy band and a green band with a slanted end) carry the message. On screens, soft **aurora veils** drift behind the page and the **gradient line** marks its top edge. A five-step **status label** says honestly how far along each activity is. Few words, large type, lots of white.
 
 ## Hard rules
 
-1. **Use the files, never redraw.** Logo, check-mark, arrow and facets come from `assets/`. Do not regenerate, trace, restyle or "improve" them, and never let an image model draw the logo or any text.
-2. **Five colours, nothing else.** Navy `#013047`, Blue `#06547F`, Teal `#17B588`, Flare green `#1EFD6E`, White `#FEFEFE`. No black, no grey, no purple, no new accents.
-3. **White ground.** Backgrounds are white. Navy and green appear as bands, never as a full-page fill. The aurora is always drawn **on white**: never a night sky, never a dark background, never a photo of northern lights.
+1. **Use the files, never redraw.** Logo, check-mark, arrow, facets, status meters and backgrounds come from `assets/`. Do not regenerate, trace, restyle or "improve" them, and never let an image model draw the logo or any text.
+2. **Five colours, nothing else.** Navy `#013047`, Blue `#06547F`, Teal `#17B588`, Flare green `#1EFD6E`, White `#FEFEFE`. No black, no grey, no purple, no new accents. Hairlines and quiet text are navy with opacity.
+3. **White ground.** Backgrounds are white. Navy and green appear as bands. The aurora veils are drawn **on white**: never a night sky, never a photo of northern lights. The one dark ground is the **brochure cover background**, supplied as a file, for the cover and the closing page of a brochure or of presentation material only.
 4. **Two typefaces.** Titles: Archivo, weight 900, width 125%, uppercase. Everything else: Familjen Grotesk, 400–700. No third font. Not "Archivo Black" (a different family).
-5. **Text colours.** Navy on white. Blue for sub-headings, links and URLs. White on navy. Navy on green. Flare green and teal are never text on white.
+5. **Text colours.** Navy on white. Blue for links and addresses, and for sub-headings in print. White on navy. Navy on green. Flare green and teal are never text on white.
 6. **Sharp, not soft.** Corners are square. No rounded cards, pills, drop shadows, glows, outlines-only triangle patterns, or 3D effects. The only soft thing in the brand is the aurora.
-7. **One button, and only where it can be clicked.** Web pages, email, apps: a navy block with the gradient line along its bottom edge; on hover the line rises and floods it green (`components/buttons.css`). Never draw a button in print, in a social image or in a video; those use the green band or a plain call to action. Do not design other buttons.
-8. **One check-mark ends the title.** Its lower tip sits on the baseline. Check-marks are also the list bullets. Never use an emoji or a font glyph in its place.
-9. **Up and to the right.** Facets, the check-mark and motion all point from lower-left to upper-right (about 40° above horizontal).
+7. **One button, and only where it can be clicked.** Web pages, email, apps: a navy block with the gradient line along its bottom edge; on hover a green flood sweeps in from the left (`components/buttons.css`). A second action is an arrow link. Never draw a button in print, in a social image or in a video. Do not design other buttons.
+8. **One check-mark ends the title.** Its lower tip sits on the baseline. Check-marks are also the list bullets, and one sits on the corner of a confirmed date. Never use an emoji or a font glyph in its place.
+9. **Up and to the right.** Facets, the check-mark, the veils and motion all rise from lower-left to upper-right.
 10. **Few words.** One title (2–3 lines), one or two sentences, at most five short bullets per list, one call to action.
-11. **Our own voice, Finnish first.** Plain, concrete, peer to peer, a little dry. No hype, no sales talk, nothing that has not been confirmed. Text is Finnish by default with English as a separate version; never both in one layout (`guidelines/01-brand-core.md`).
-12. **Do not invent a new look.** If the brief does not fit the two looks below, propose a small sketch first and say what you changed.
+11. **The website's words.** Names, descriptions, calls to action and facts are those of arcai.fi, collected in `guidelines/01-brand-core.md`. Warm, plain, concrete; no hype; nothing that is not confirmed. Nothing from material older than the December 2026 website: no "from talk to production", no "ecosystem" (it is the Arctic AI Alliance).
+12. **Honest status.** An activity that is not simply running carries its status label, with the word written out: Running, Starting, In preparation, Planned, Blueprint (Käynnissä, Alkamassa, Valmisteilla, Suunnitteilla, Luonnos). Plans are told as plans.
+13. **Two languages, apart.** Finnish and English are separate versions; never both in one layout. The one exception is the social post: a Finnish title with one English line under it.
+14. **Do not invent a new look.** If the brief does not fit what is here, propose a small sketch first and say what you changed.
 
 ## What are you making?
 
 | Job | Start from | Read |
 |---|---|---|
-| Social post (square, portrait, landscape) | `templates/still/social-*.html` | `guidelines/06-still-media.md` |
-| Story, Reel cover, vertical image | `templates/still/social-story-1080x1920.html` | `guidelines/06-still-media.md` |
+| LinkedIn or Facebook picture made of words | `templates/still/social-post.html`, or the bare base in `assets/social/post-base-*.png` | `guidelines/12-social-media.md` |
+| LinkedIn or Facebook picture that is a photograph | `templates/still/social-overlay.html`, or `assets/social/overlay-*.png` | `guidelines/12-social-media.md` |
+| Product image or banner for the Holvi store | `templates/still/holvi-product-1200.html`, `templates/still/holvi-banner-3840x700.html` | `guidelines/13-holvi-store.md` |
+| Web page or web component | `tokens/tokens.css`, `components/web.css`, `components/arcai.css`, `components/buttons.css`, `components/aurora.js` | `guidelines/11-web-pages.md`, `guidelines/08-buttons.md` |
+| Status label | `.arcai-status` in `components/arcai.css`, `assets/elements/status-*.svg` | `guidelines/05-graphic-elements.md` |
+| Brochure, media kit, presentation | `templates/still/print-a4-brochure-cover.html` for the cover and closing page, white pages between | `guidelines/06-still-media.md` |
 | A4 poster, flyer, handout | `templates/still/print-a4-facets.html`, `templates/still/print-a4-bands.html` (the two approved layouts) | `guidelines/06-still-media.md` |
 | Letter, minutes, report, invoice, press release | `templates/still/print-a4-document.html` | `guidelines/06-still-media.md` |
-| Post or leaflet built around a photo | `templates/still/social-photo-1080x1350.html` | `guidelines/06-still-media.md` |
+| Story, Reel cover, vertical image | `templates/still/social-story-1080x1920.html` | `guidelines/06-still-media.md` |
 | Animated post, story, screen loop, video opener | `templates/motion/*.html` | `guidelines/07-motion.md` |
-| Web page or web component | `tokens/tokens.css`, `components/arcai.css`, `components/buttons.css`, `components/aurora.js` | `guidelines/04-typography.md`, `guidelines/07-motion.md`, `guidelines/08-buttons.md` |
 | Slides | Landscape rules in `06`, same type and colours | `guidelines/06-still-media.md` |
 | Image for an AI image or video generator | Background art only; text and logo are added afterwards | `guidelines/09-working-with-ai-tools.md` |
-| Copy (captions, headlines, posts, emails) | The description, headlines and calls to action in `guidelines/01-brand-core.md` | `guidelines/01-brand-core.md` |
+| Copy (captions, headlines, posts, emails, product descriptions) | The descriptions, names, headlines and calls to action in `guidelines/01-brand-core.md`, and the facts on arcai.fi | `guidelines/01-brand-core.md` |
 
-Every template is plain HTML and CSS, with the text in Finnish and English (Finnish shows by default; `--lang en` or `?lang=en` gives English). Change the words, keep the positions, then render:
+Every template is plain HTML and CSS. Change the words, keep the positions, then render:
 
 ```
-node tools/render-still.mjs templates/still/social-square-1080.html --out post.png
-node tools/render-still.mjs templates/still/social-square-1080.html --lang en --out post-en.png
-node tools/render-still.mjs templates/still/print-a4-bands.html --out sheet.pdf
+node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post.png
+node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out photo-post.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out product.png
+node tools/render-still.mjs templates/still/print-a4-bands.html --lang en --out sheet.pdf
 node tools/render-video.mjs templates/motion/story-1080x1920.html --out story.mp4
 ```
 
-The tools need Node 22+ and Chrome, Chromium or Edge; video also needs ffmpeg. No `npm install`.
+The print and story templates carry Finnish and English side by side (Finnish shows by default; `--lang en` or `?lang=en` gives English). The tools need Node 22+ and Chrome, Chromium or Edge; video also needs ffmpeg. No `npm install`.
 
-## The two looks
+## The looks
 
-| | Facets look | Bands look |
-|---|---|---|
-| Reference | `templates/still/print-a4-facets.png` | `templates/still/print-a4-bands.png` |
-| Graphic device | Facet clusters in the top-right and bottom-right corners | Navy band with ticked boxes, green call-to-action band with a slanted end |
-| Feels | Energetic, the aurora itself | Calm, clear, direct |
-| Use for | Calls to action, announcements, covers | Explaining who we are, lists, anything read from far away |
+| | Facets look | Bands look | Social style | Web |
+|---|---|---|---|---|
+| Reference | `templates/still/print-a4-facets.png` | `templates/still/print-a4-bands.png` | `examples/social/social-post-1080x1350.png` | arcai.fi |
+| Graphic device | Facet clusters in the top-right and bottom-right corners | Navy band with ticked boxes, green call-to-action band with a slanted end | The name band at the top, one veil and the logo at the foot | Gradient line on top, aurora behind the window, navy and green bands as sections |
+| Use for | Posters and flyers: calls to action, announcements | Posters and handouts: who we are, lists, anything read from far away | LinkedIn and Facebook pictures | Pages and components |
 
-Use **one look per piece**. When two pieces sit side by side (two posters, a carousel), use one of each rather than repeating the same device.
+Use **one look per piece**. When two printed pieces sit side by side, use one of each rather than repeating the same device.
 
-**Quiet pieces** (documents, and anything built around a photo) use neither look. They carry the brand with the logo, the type and the **gradient line**: a thin blue → teal → flare line on the top edge of the document's content or of the photo, full width, one per page (`guidelines/05-graphic-elements.md`). Never add the gradient line to a piece that has facets or bands, and never use it as a divider.
+**Quiet pieces** (documents, the store's product images, anything built around a photo on a page) use none of these devices. They carry the brand with the type and the **gradient line**: a thin blue → teal → flare line on the top edge of the document's content, of the photo or of the card (`guidelines/05-graphic-elements.md`). Never add the gradient line to a piece that has facets or bands, and never use it as a divider.
 
 ## File map
 
@@ -73,173 +78,177 @@ AGENTS.md                  this page
 design-system.full.md      every guideline in one file, to paste or attach to a prompt
 guidelines/                01 brand core · 02 logo · 03 colour · 04 typography · 05 graphic elements
                            06 still media · 07 motion · 08 buttons · 09 working with AI tools · 10 checklist
+                           11 web pages · 12 social media · 13 Holvi store
 tokens/                    tokens.json · tokens.css · tailwind-theme.css
 assets/logo/               the logo: 4 versions as SVG, PNG in png/ · symbol only
-assets/elements/           check-marks, arrow, gradient line, QR placeholder
+assets/elements/           check-marks, arrow, gradient line, status meters, QR placeholder
 assets/facets/             the approved facet clusters (SVG)
 assets/aurora/             still frames of the aurora veils (PNG, transparent)
-components/                arcai.css (layout blocks) · buttons.css (the button) · aurora.js (the veils) · motion.js (timeline + signature moves)
-                           lang.js (Finnish / English switch)
-templates/still/           the 2 approved A4 layouts, an A4 document, 5 social formats; Finnish + English; PNG previews
+assets/social/             the bare base of the social post, and the photo overlay (PNG, 3 sizes; overlay also 1200 × 1200)
+assets/backgrounds/        the brochure cover background (PNG: A4, A4 landscape, 16:9)
+components/                arcai.css (layout blocks, status label, date box, name band, cover) · web.css (web pages) · brochure.css (A4 brochure pages)
+                           buttons.css (the button) · aurora.js (the veils) · social.js (social post and overlay)
+                           motion.js (timeline + signature moves) · lang.js (Finnish / English switch)
+                           aurora-still.html · cover-still.html (one frame at any size)
+templates/still/           social post · photo overlay · Holvi product image and banner · brochure cover
+                           the 2 approved A4 layouts · A4 document · 5 older social formats; PNG previews
                            campaign-examples/ holds the volunteer-fair originals (layout reference, not a copy source)
 templates/motion/          3 animated formats
-tools/                     render-still.mjs · render-video.mjs
-examples/                  rendered sample videos
+tools/                     render-still.mjs · render-video.mjs · build-bundle.mjs · build-status.mjs
+examples/                  rendered samples: social, holvi, videos
 ```
 
 ## Before you hand anything over
 
-Run through `guidelines/10-checklist.md`. The six checks that catch most mistakes:
+Run through `guidelines/10-checklist.md`. The seven checks that catch most mistakes:
 
 1. Is the logo the original file, unstretched, on white (or the negative version on navy)?
 2. Is every colour one of the five?
 3. Is the title in Archivo 900 at width 125%, uppercase, ending in the check-mark?
-4. Is anything rounded, shadowed, glowing or dark-skied? Remove it.
-5. Can you read the whole message in three seconds?
-6. Does the text sound like a capable colleague from Oulu, and is every fact in it confirmed?
+4. Is anything rounded, shadowed, glowing or night-skied? Remove it.
+5. Can you read the whole message in three seconds, and the smallest text at the size it will be shown?
+6. Is every fact, name and date as it stands on arcai.fi, and is every plan told as a plan?
+7. Does it sound warm, plain and concrete, with no hype?
 
 ---
 
 # 01 · Brand core
 
+The wording here is the wording of arcai.fi (December 2026). The website is the source: when a page there changes, this file follows it.
+
 ## Who we are
 
-The standard description. Use it as it is, or shorten it; do not embroider it.
+The standard descriptions. Use them as they are; do not embroider them.
 
-> **FI** Arctic AI Association ry rakentaa pohjoisen tekoälyverkostoa. Tuomme saman pöydän ääreen Pohjois-Suomen yritykset, osaajat, tutkimuksen ja julkisen sektorin, jotta tekoäly siirtyy puheista käyttöön. Olemme riippumaton yhdistys: emme myy mitään emmekä aja kenenkään tuotetta. Tavoitteemme: Oulusta Pohjolan tekoälykeskus.
+**One line**
 
-> **EN** Arctic AI Association ry is building the AI network of Northern Finland. We bring the region's companies, practitioners, researchers and public sector to the same table, so that AI moves from talk into use. We are an independent association: we sell nothing and promote no one's product. Our goal: Oulu as the AI centre of the North.
+> **FI** Riippumaton, voittoa tavoittelematon yhdistys Pohjois-Suomesta. Autamme ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti. Avoin kaikille.
+
+> **EN** An independent, non-profit association from Northern Finland. We help people learn AI and use it responsibly. Open to everyone.
+
+**Short**
+
+> **FI** Arctic AI Association ry on riippumaton, voittoa tavoittelematon yhdistys, joka on perustettu Oulussa lokakuussa 2026. Alkaen Pohjois-Suomesta autamme Pohjoismaiden ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti niin työssä kuin arjessa. Olemme avoimia kaikille.
+
+> **EN** Arctic AI Association ry is an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, we help the Nordics learn AI and use it responsibly, at work and in everyday life. We are open to everyone.
 
 | | Finnish | English |
 |---|---|---|
-| **Promise** | Viemme tekoälyn puheista tuotantoon. | We take AI from talk to production. |
-| **Vision** | Oulusta Pohjolan tekoälykeskus. | Oulu as the AI centre of the North. |
-| **In two words** | Pohjoisen tekoälyverkosto | The northern AI network |
-| **Tagline** (optional sign-off) | Pohjoisen älyä – arjessa ja maailmalla. | Use the Finnish line, or leave it out |
+| **Mission** | Alkaen Pohjois-Suomesta autamme Pohjoismaiden ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti niin työssä kuin arjessa. | Starting from Northern Finland, we help the Nordics learn AI and use it responsibly, at work and in everyday life. |
+| **Tagline** | Arctic intelligence – Connecting people and ideas. (in English on Finnish material too) | Arctic intelligence – Connecting people and ideas. |
+| **Vision** | Revontulten alla kaikki tekoälyihmiset kokoontuvat oppimaan, kasvamaan ja viihtymään. | Under the Northern Lights, all AI people come together to learn, grow and enjoy. |
+| **Why we exist** | Tekoälyn perustaitojen tulisi olla jokaisen kansalaistaito. Kukaan ei huolehdi siitä nykyään. Me haluamme täyttää tämän aukon. | Everyone should get basic AI skills as a civic skill. No one is taking care of that today. We aim to fill this gap. |
 
-Facts: a registered, independent, non-profit association. Home: Oulu. Founded 2026. Website: arcai.fi.
+Facts: a registered, independent, non-profit association. Founded in Oulu on 14 October 2026, registered on 20 October 2026. Business ID 3663885-8. Website: arcai.fi.
 
-## What we stand on
+"Arctic intelligence" with a small i is the tagline. "Arctic Intelligence" with a capital I is the training programme (in Finnish: Arktista Älyä).
 
-Three things set Arctic AI apart. They are the content of the ticked list on the bands layouts.
+## What we teach: AI literacy in three parts
 
 | Finnish | English | What it means |
 |---|---|---|
-| **Tekeminen edellä** | Doing comes first | Pilots, prototypes and things taken into use. Not talk for its own sake |
-| **Neutraali alusta** | Neutral ground | We serve the whole region. We are nobody's sales channel, and we recommend no vendor |
-| **Teemme, mitä opetamme** | We do what we teach | We use AI in our own work, including the association's routine administration, and show members how |
+| **Ymmärrä, mitä tekoäly on ja mitä se ei ole** | Understand what AI is and is not | Know roughly how it works, what it can do and what it cannot |
+| **Käytä sitä hyvin** | Use it well | Choose the right tool for the task and know how to get a useful result |
+| **Säilytä kriittisyys sitä kohtaan** | Stay critical of it | AI can be wrong and still sound sure. Check what it gives you, and make the decision yourself |
 
-## What we do, and for whom
+## How we work
 
-Use these as the source for copy. The network comes first; the other three take shape with the members.
+These are the content of the ticked list on the bands layouts.
 
-| | Finnish | English |
+| Finnish | English | What it means |
 |---|---|---|
-| **Network** | Tapahtumia ja kohtaamisia, joissa yritykset, osaajat, tutkimus ja julkinen sektori löytävät toisensa | Events and meetups where companies, practitioners, research and the public sector find each other |
-| **Skills** | Käytännön koulutuksia ja työpajoja, myös tekoälylukutaidon tueksi | Hands-on training and workshops, including AI literacy |
-| **Experiments** | Kokeiluja, pilotteja ja hackathoneja: tekoäly kokeilusta käyttöön | Experiments, pilots and hackathons: AI from trial into use |
-| **Regulation** | Riippumatonta opastusta tekoälyasetukseen, tekijänoikeuksiin ja datasuvereniteettiin | Independent guidance on the EU AI Act, copyright and data sovereignty |
+| **Autamme toisiamme** | We help each other | Come with a question, share what you have learned |
+| **Avoin kaikille** | Open to everyone | Beginners and professionals are equally welcome |
+| **Puolueeton toimija** | Neutral ground | Partners get visibility, never our endorsement |
+| **Teemme, mitä opetamme** | We do what we teach | We use AI in our own work and share how |
+| **Teemme yhteistyötä muiden kanssa** | We work with others | We strive to build connections with the other AI networks and stakeholders in the region |
 
-The main audience is **organisations and the people who work in them**, because the largest effect comes through work and business. Everyone interested in AI is welcome.
+What we do not do: we do not consult or recommend a commercial vendor; we never hand contact details to a partner; we do not currently promise jobs, study credits or funding.
 
-| Audience | What they get |
-|---|---|
-| Companies | Training, regulatory guidance, funding advice, and what other companies have learned |
-| Startups | Visibility, contacts, and chances to show their own solutions |
-| AI professionals and developers | Hands-on workshops, peers, a professional network |
-| Researchers, students, schools | Hackathons, thesis and internship contacts, a way to companies |
-| Public sector | A neutral expert partner |
-| Employees and individuals | Skills, and ways to use AI in their own work |
+## For whom
 
-The region's strengths, where they are relevant: health technology, intelligent industry, Arctic logistics, tourism, defence and dual-use technology. The association works alongside the University of Oulu, Oamk, FAIR EDIH and the LUMI AI Factory as an agile grassroots network; name them only where the connection is real and agreed.
+We are an association for people, not a cluster of large companies. When people gain, their companies gain. We are here for everyone who is interested in AI: companies, older people, professionals, students, the public sector and even children. No AI experience is needed.
 
-**Only say what is confirmed.** Dates, venues, speakers, partners, member numbers, funding and results appear in copy only when someone at the association has confirmed them. Otherwise leave a visible placeholder in square brackets.
+## What we do, and how far along it is
 
-## The name
+Every activity carries a **status label** (`05-graphic-elements.md`). Tell Running and Starting as things that happen. Tell In preparation, Planned and Blueprint as plans, with their conditions.
 
-| Write | When |
-|---|---|
-| **Arctic AI Association ry** | First mention in any piece, and in formal contexts |
-| **Arctic AI** | Every mention after the first; headlines; social media |
-| **arcai.fi** | The website, always lower case, no `https://` or `www` in layouts |
+| Label | Finnish | It means |
+|---|---|---|
+| Running | Käynnissä | You can take part now |
+| Starting | Alkamassa | About to begin |
+| In preparation | Valmisteilla | We are working on it |
+| Planned | Suunnitteilla | We intend to do it in 2027 |
+| Blueprint | Luonnos | An idea on paper, not decided yet |
+
+Which activity has which label changes over time: read it from the What we do page of arcai.fi, never from memory.
+
+## Names
+
+| Write | Finnish | What it is |
+|---|---|---|
+| **Arctic AI Association ry** | the same | First mention in any piece, and in formal contexts. "ry" is lower case and has no full stop |
+| **Arctic AI** | the same | Every mention after the first; headlines; social media |
+| **arcai.fi** | the same | The website, always lower case, no `https://` or `www` in layouts |
+| AI-Lounge | AI-Lounge | The open evening once a month |
+| AI lunch | AI-lounas | Lunch meetups |
+| Arctic AI Night | Arctic AI Night | The series of open events. Each gets a number and a theme: "Arctic AI Night #1 – First Light" |
+| Arctic Intelligence | Arktista Älyä | The training programme for those who teach and guide others |
+| Arctic AI Week 2028 | Arctic AI Week 2028 | The blueprint for a week of events in spring 2028 |
+| Arctic AI Alliance | Arctic AI Alliance; in running text also Allianssi | Organisations, communities and networks linked with us and with each other |
+| Alliance associate | allianssijäsen | An organisation, community or network in the Alliance |
+| Arctic AI Pulse | Arctic AI Pulse | The anonymous survey for everyone |
+| Founding Member | Perustajajäsen | The title for members who apply by 31 March 2027 |
+| Founding Contributor | Founding Contributor (in English) | The title for a meaningful contribution by 31 December 2027 |
+| Community, Node, Hub, Core partner | Yhteisökumppani, Node-, Hub-, Core-kumppani | The four partner levels |
+| Arctic AI Aurora Crew | Arctic AI Aurora Crew | The yearly group of hard-working volunteers (planned) |
 
 - Do not write "ARCAI" or "ArcAI" as the name. It is only the web address.
-- "ry" is lower case and has no full stop.
 - In the logo the wordmark reads ARCTIC AI. That is lettering, not a font: never retype it.
-
-## Personality
-
-Three words: **doing-first, independent, northern** (tekevä, riippumaton, pohjoinen).
-
-- **Doing-first.** We talk about what has been built, tried and learned. The check-mark means *done*.
-- **Independent.** A peer and a neutral host. Never a vendor, never a lobby for one tool.
-- **Northern.** Plain-spoken and practical. The North is where the work happens, not a postcard.
+- Older material spoke of an "ecosystem". That word is retired: what it meant is the **Arctic AI Alliance**.
 
 ## Voice
 
-Arctic AI sounds like a capable colleague from Oulu telling you what works: plain, concrete, a little dry, and never selling.
+Warm, plain and concrete. Open to everyone, and honest about what is ready.
 
-The sentences in the tables below show the style. They are not facts: do not reuse their companies, numbers or events.
+**1. People first.** Speak to a person, about what they can do or come to. The association is for people, not a cluster of large companies.
 
-**1. Done before planned.** Lead with something that exists or happens: a demo, a date, a result, a question. Verbs and nouns, few adjectives.
+**2. Plain and concrete.** Say what, when, where and what it costs. Short sentences, verbs and nouns, few adjectives. Write so that someone who is not an AI specialist understands.
 
-| Instead of | Write |
-|---|---|
-| Tekoäly mullistaa pohjoisen liiketoiminnan. | Kolme oululaista yritystä näyttää, mitä ne saivat tekoälyllä käyttöön. |
-| AI is transforming business in the North. | Three Oulu companies show what they got into use with AI. |
+**3. Honest about what is ready.** Use the status labels. A plan is told as a plan, with its condition: "The first pilot workshops in spring 2027, if we are able to secure enough funding to organise them." Never present Arctic AI Week 2028 as decided.
 
-**2. Straight.** Short sentences. No superlatives, no exclamation marks, no consultant vocabulary.
+**4. Open and warm.** Invite. "You do not need AI experience." "Beginners and professionals are equally welcome." An invitation may end in an exclamation mark, as on the website ("Arctic AI Association kicks off! Join us!"); one is enough for a piece.
 
-| Instead of | Write |
-|---|---|
-| Ainutlaatuinen tilaisuus verkostoitua alan huippuosaajien kanssa! | Paikalla on ihmisiä, jotka painivat saman asian kanssa. |
-| A unique opportunity to network with top experts! | Someone in the room is wrestling with the same thing. |
+**5. Neutral.** We recommend no vendor. Partners get visibility, never our endorsement. Talks at our events are content, not sales pitches.
 
-**3. A peer, not a vendor.** We invite and connect. We sell nothing and recommend no one's product. We credit others by name.
-
-| Instead of | Write |
-|---|---|
-| Tarjoamme yrityksellesi räätälöityjä tekoälyratkaisuja. | Tuo oma kysymys. Katsotaan yhdessä, kuka on ratkonut samaa. |
-| We offer tailored AI solutions for your business. | Bring your question. We will find who has solved the same thing. |
-
-**4. Honest about what exists.** We are new, and say so. "Suunnitteilla" and "ensimmäinen" where true. No promised outcomes.
-
-| Instead of | Write |
-|---|---|
-| Kattava koulutusohjelmamme vastaa kaikkiin tarpeisiin. | Ensimmäinen työpaja on [päivämäärä]. Seuraavien aiheet päätetään osallistujien kanssa. |
-| Our comprehensive training programme meets every need. | The first workshop is on [date]. The next topics are decided with the participants. |
-
-**5. From the North, without the postcard.** The North is its industries, distances and people. The aurora stays in the visuals, not in the words.
-
-| Instead of | Write |
-|---|---|
-| Revontulten alla syntyy tulevaisuuden innovaatioita. | Oulusta Rovaniemelle on noin 200 kilometriä. Siksi työpajaan voi osallistua myös etänä. |
-| Under the northern lights, the innovations of the future are born. | It is about 200 kilometres from Oulu to Rovaniemi. That is why you can join the workshop remotely. |
+**Only say what is confirmed.** Dates, venues, speakers, partners, member numbers, funding and results appear only when they are on arcai.fi or someone at the association has confirmed them. Otherwise leave a visible placeholder in square brackets.
 
 ### Words
 
 | | Use | Avoid |
 |---|---|---|
-| **Finnish** | tekoäly, käyttöön, kokeilu, pilotti, demo, työpaja, verkosto, osaaja, tekijä, käyttäjä, pohjoinen | mullistava, ainutlaatuinen, huippu-, innovaatioekosysteemi, synergia, murros, disruptio, tulevaisuuden, matka, ratkaisutoimittaja |
-| **English** | AI, in use, trial, pilot, demo, workshop, network, practitioner, the North | revolutionary, cutting-edge, unlock, empower, leverage, ecosystem, synergy, journey, game-changer, thought leader |
+| **Finnish** | tekoäly, tekoälylukutaito, oppia, käyttää vastuullisesti, tapaaminen, avoin ilta, yhteisö, verkosto, jäsen, kumppani | mullistava, ainutlaatuinen, huippu-, ekosysteemi, synergia, murros, disruptio, ratkaisutoimittaja |
+| **English** | AI, AI literacy, learn, use responsibly, meetup, open evening, community, network, member, partner | revolutionary, cutting-edge, unlock, empower, leverage, ecosystem, synergy, game-changer, thought leader |
 
-- In Finnish text write **tekoäly**. "AI" appears only in names: Arctic AI, AI Act, AI Forum.
-- Explain a term the first time: "EU:n tekoälyasetus (AI Act)".
-- Finnish addresses the reader as **sinä**, never the formal Te. "Me" and "we" for the association.
-- No exclamation marks. No emoji in headlines or on images; sparingly, if at all, in social captions.
-- Dry humour is welcome when it is true: "Ei kalvosulkeisia."
+- In Finnish running text write **tekoäly**. "AI" stays in names: Arctic AI, AI-Lounge, AI-lounas, Arctic AI Night.
+- Finnish speaks to a person as **sinä** and to an organisation as **te** ("Ottakaa yhteyttä"). "Me" and "we" for the association.
+- English uses British spelling: organisation, programme.
+- No emoji in headlines or on images; sparingly, if at all, in social captions.
 
 ### Headlines
 
-Two to four words. A plain fact or an invitation. No questions, no puns, no exclamation marks. (A question is fine as the first line of a social post, not as a title.)
+Two to four words: a plain fact or an invitation. They are the page titles of arcai.fi.
 
 | Finnish | English |
 |---|---|
-| Puheista tuotantoon ✓ | From talk to production ✓ |
-| Tekoäly käyttöön ✓ | Put AI to work ✓ |
-| Tuo oma kysymys ✓ | Bring your question ✓ |
-| Tekoälyilta Oulussa ✓ | AI evening in Oulu ✓ |
-| Tehty pohjoisessa ✓ | Made in the North ✓ |
+| Arctic intelligence ✓ (the tagline, in English) | Arctic intelligence ✓ |
+| Liity jäseneksi ✓ | Become a member ✓ |
+| Ryhdy kumppaniksi ✓ | Become a partner ✓ |
+| Tule vapaaehtoiseksi ✓ | Volunteer with us ✓ |
+| Tapahtumat ✓ | Events ✓ |
+| Mitä teemme ✓ | What we do ✓ |
+| Arctic AI Night #1 ✓ | Arctic AI Night #1 ✓ |
+| Arctic AI Alliance ✓ | Arctic AI Alliance ✓ |
 
 Type them normally; the typeface sets the capitals. Finnish words are long: see `04-typography.md` for sizing.
 
@@ -247,33 +256,42 @@ Type them normally; the typeface sets the capitals. Finnish words are long: see 
 
 | Finnish | English | Where |
 |---|---|---|
-| Liity verkostoon | Join the network | General |
-| Tule mukaan | Join us | General, events |
-| Hae jäsenyyttä | Apply for membership | Membership |
-| Ilmoittaudu | Sign up | Events |
-| Tuo oma kysymys | Bring your question | Events, workshops |
-| Liity Discordiin | Join the Discord | Community |
+| Liity jäseneksi | Join as a member | General, membership |
+| Tule mukaan | Join us | General |
+| Hae jäsenyyttä | Apply for membership | The membership form |
+| Ryhdy perustajajäseneksi | Become a Founding Member | Until 31 March 2027 |
+| Ryhdy kumppaniksi | Become a partner | Partners |
+| Ilmoittaudu vapaaehtoiseksi | Sign up as a volunteer | Volunteers |
+| Hanki lippusi | Get your ticket | Events with tickets |
+| Ohjelma ja liput | Programme and tickets | Events |
+| Vastaa kyselyyn | Answer the survey | Arctic AI Pulse |
 | Lue lisää: arcai.fi | Read more at arcai.fi | Print |
+
+The same action keeps the same words everywhere.
 
 ### A longer text: an event post
 
-> **FI** **Tekoälyilta Oulussa [päivämäärä]**
-> Toimivia demoja, käytännön koulutus ja sauna. Ei kalvosulkeisia.
-> Kerromme, mitä Arctic AI tekee, ja näytämme tekoälyratkaisuja, jotka ovat oikeasti käytössä. Tuo oma kysymys tai keskeneräinen kokeilu: paikalla on ihmisiä, jotka painivat saman asian kanssa.
-> [Paikka], Oulu. Ilmoittaudu: arcai.fi
+Built only from the event's page on arcai.fi.
 
-> **EN** **AI evening in Oulu, [date]**
-> Working demos, hands-on training and a sauna. No slide marathons.
-> We'll tell you what Arctic AI does and show AI solutions that are really in use. Bring your own question or a half-finished experiment: someone in the room is wrestling with the same thing.
-> [Venue], Oulu. Sign up at arcai.fi
+> **FI** **Arctic AI Night #1 – First Light**
+> Ensimmäinen avoin tapahtumamme: ilta täynnä puheenvuoroja ja verkostoitumista.
+> Ke 27. tammikuuta 2027 klo 17.30–21.00, The56Lounge, Isokatu 56, Oulu. Jäsenille maksuton, muille 10 €. Jokainen tarvitsee lipun, myös jäsenet.
+> Ohjelma ja liput: arcai.fi
+
+> **EN** **Arctic AI Night #1 – First Light**
+> Our first open event: an evening of talks and networking.
+> Wed 27 January 2027, 17:30–21:00, The56Lounge, Isokatu 56, Oulu. Free for members, €10 for others. Everyone needs a ticket, members too.
+> Programme and tickets: arcai.fi
+
+In material for the press, partners are not named, not even as a venue: there the place is "Isokatu 56, Oulu".
 
 ## Language
 
-- **Finnish is the main language.** English is the second, for international practitioners, students and partners.
-- The two are **separate versions**. Never mix two languages in one layout.
-- Every template carries both: Finnish shows by default, English with `?lang=en` (`components/lang.js`).
+- The website and all material exist in **Finnish and English**.
+- In print, documents, web pages and video the two are **separate versions**. Never mix two languages in one layout. Every template carries both: Finnish shows by default, English with `?lang=en` (`components/lang.js`).
+- **Social pictures are the exception:** the title is Finnish and one English line sits under it as a subtitle (`12-social-media.md`).
+- The tagline, "Founding Contributor" and the names of events and programmes stay as they are in both languages (see Names).
 - Write each version in its own right. Do not translate word for word.
-- Write so that someone who is not an AI specialist understands.
 
 ## Campaigns
 
@@ -283,28 +301,29 @@ Campaign wording belongs to that campaign. It never becomes the association's de
 
 ## The look
 
-A white page, navy type, one huge wide uppercase title ending in a green check-mark, and the aurora drawn as sharp gradient facets or carried by flat bands. Few words, large type, lots of white. Online, soft aurora veils drift behind the content and everything sharp snaps into place.
+A white page, navy type, one huge wide uppercase title ending in a green check-mark. In print the aurora is drawn as sharp gradient facets or carried by flat bands. On screens soft aurora veils drift behind the page, and in social pictures they reach in from the edges. Few words, large type, lots of white.
 
 What makes it Arctic AI, in order of importance:
 
 1. **White ground with navy type.** Calm and legible first.
 2. **The title.** Archivo at its heaviest and widest. It does most of the visual work.
 3. **The check-mark.** Two gradient facets. It ends the title and ticks the lists. It means *done*.
-4. **The aurora, drawn sharp.** Facets in the logo's colours, pointing up and to the right.
+4. **The aurora.** Sharp facets in print, soft veils on screens, always in the logo's colours and rising to the right.
 5. **Green for action.** The flare-green band with its slanted end is where you are asked to do something.
+6. **Honest labels.** The five-step status label says how far along a thing is.
 
 ## Never
 
-- A dark or night-sky background, a starry sky, or a photographic aurora.
-- The aurora as a horizontal strip or ribbon across the layout.
+- A night sky, a starry sky or a photographic aurora. The one dark ground is the brochure cover background (`05-graphic-elements.md`), on covers and closing pages only.
+- The aurora as a horizontal strip or ribbon across the middle of a layout.
 - Rounded corners, pills, drop shadows, glows, glass effects, 3D.
 - Outline-only triangle patterns or wireframe meshes.
 - The gradient line laid across the middle of a layout as a divider, or added to a piece that already has facets or bands.
-- Tables, boxed panels and form-like grids that make a layout stiff.
-- Stock AI imagery: robots, brains, circuit boards, glowing networks, blue holograms.
+- Boxed panels in section after section, and white boxes on navy.
+- Stock AI imagery: robots, brains, circuit boards, glowing networks, blue holograms. No stock photos of people.
 - More than two typefaces, or any colour outside the palette.
 - Hype, sales talk, or claims that nobody has confirmed.
-- Copy borrowed from a campaign as if it were the association's own message.
+- Copy borrowed from a campaign, or from material older than the December 2026 website, as if it were the association's message.
 
 ---
 
@@ -384,7 +403,7 @@ The brightest green in the symbol is outside what printers can reproduce. On pap
 
 # 03 · Colour
 
-Five colours. Nothing else, ever: no black, no grey, no extra accents.
+Five colours. Nothing else: no black, no grey, no extra accents.
 
 | Name | HEX | RGB | CMYK | Job |
 |---|---|---|---|---|
@@ -400,7 +419,7 @@ Tokens: `tokens/tokens.json`, `tokens/tokens.css` (`--arcai-navy`, `--arcai-blue
 
 Measured from the approved sheets:
 
-- **White: 60–75%** of the surface. It is the background, always.
+- **White: 60–75%** of the surface. It is the background. (The one exception is the brochure cover background, below.)
 - **Navy: 15–25%.** Type, and at most one band.
 - **Gradients and green: 10–15%.** Facets, the check-mark, one call-to-action band.
 
@@ -430,27 +449,49 @@ Gradients are how the aurora shows up. They always run between neighbouring colo
 
 | Gradient | CSS | Where |
 |---|---|---|
-| **Gradient line** | `linear-gradient(90deg, #06547F, #17B588, #1EFD6E)` | A thin line on the top edge of a screen, of a document's content or of an image; also the base of the button |
+| **Gradient line** | `linear-gradient(90deg, #06547F, #17B588, #1EFD6E)` | A thin line on the top edge of a screen, of a document's content or of an image; the base of the button; the lit steps of a status label |
 | **Call-to-action band** | `linear-gradient(90deg, #1EFD6E 35%, #17B588 125%)` | The green band: flare, drifting toward teal at the right |
 | **Navy band** | `linear-gradient(115deg, #013047 55%, #06547F 135%)` | Navy with a hint of blue in the lower-right corner |
 | **Facet ramp** | Navy 0 · Blue 0.34 · Teal 0.70 · Flare 1.0 | Each facet takes a slice of this ramp along its longest edge |
 | **Check-mark** | Short arm Blue → Teal; long arm Teal → Flare (flare reached at 80%) | See `05-graphic-elements.md` |
+| **Brochure cover background** | Three layers, see below | The cover and closing page of a brochure or a presentation. Nowhere else |
 
 Rules:
 
-- Linear gradients only. No radial glows, no mesh gradients, no rainbow or multi-hue blends.
+- Linear gradients only. No radial glows, no mesh gradients, no rainbow or multi-hue blends. (The brochure cover background is one fixed drawing and is used as it is.)
 - A gradient never runs from navy straight to flare green without passing through blue and teal.
 - No gradient on text.
 - On the website the gradient line is interpolated in OKLab (`linear-gradient(to right in oklab, …)`), which keeps the middle bright. Use that where CSS supports it.
 
-## Screens only: two tints
+## Tints of navy
 
-For interfaces you may need a hairline and a quieter text colour. Derive them from navy with opacity, never as new hex values:
+Interfaces and documents need a hairline and a quieter text colour. They are navy with opacity, never new colours:
 
-- Hairline: navy at 12% (`rgb(1 48 71 / 0.12)`)
-- Secondary text: navy at 72% (`rgb(1 48 71 / 0.72)`), still 7:1 on white
+| Tint | Value | Where |
+|---|---|---|
+| Hairline | navy at 12%, `rgb(1 48 71 / 0.12)` | The outline of a card, the rules of a table |
+| Divider | navy at 25%, `rgb(1 48 71 / 0.25)` | The line between open columns and between rows |
+| Secondary text | navy at 72%, `rgb(1 48 71 / 0.72)`, still 7:1 on white | Text inside cards, notes, captions |
+| Status step, off | navy at 14% on white (`#DBE1E4`); white at 25% on navy (`#406475`) | The steps of a status label that are not lit |
 
-Do not use these in print or social graphics.
+Tokens: `--arcai-rule`, `--arcai-rule-strong`, `--arcai-text-quiet`, `--arcai-status-off`, `--arcai-status-off-on-navy`. Do not use the tints as fills or backgrounds.
+
+## The one dark ground: the brochure cover background
+
+A dark navy ground with two soft veils of teal and flare green rising to the right. It comes from the cover of the first media kit and was taken into the brand in December 2026, for one job: **the cover and the closing page of a brochure or of presentation material.** Everything between those two pages is white.
+
+```css
+background:
+  linear-gradient(115deg, transparent 30%, rgb(30 253 110 / 0.18) 42%, transparent 55%),
+  linear-gradient(100deg, transparent 45%, rgb(23 181 136 / 0.22) 58%, transparent 70%),
+  radial-gradient(120% 70% at 85% 0%, #0A4F6F 0%, #013047 55%, #001C2B 100%);
+```
+
+- Token `--arcai-cover-ground`, class `.arcai-cover`, files `assets/backgrounds/brochure-cover-*.png`.
+- Its two extra tones, `#0A4F6F` and `#001C2B`, exist only inside this background. They are never used for text, lines or fills.
+- On it: white text, the negative logo, the on-navy check-mark. Flare green may mark one short line (10:1 on navy). No facets, no bands, no gradient line.
+- Use the drawing as it is. Do not recolour it, add stars or photographs, or build other dark backgrounds from it.
+- How to lay out a cover: `06-still-media.md`.
 
 ## Print
 
@@ -463,8 +504,8 @@ Do not use these in print or social graphics.
 - Use pure black `#000000` or greys for text, lines or shadows.
 - Add colours for categories, states or decoration. Vary weight, size and position instead.
 - Tint the white background (no cream, no light blue, no mist).
-- Fill a whole page or post with navy or green.
-- Put the aurora, facets or logo on a dark background.
+- Fill a whole page or post with navy or green. A dark page is always the brochure cover background, and only on a cover or a closing page.
+- Put the aurora veils, the facets or the full-colour logo on a dark background. On navy and on the cover background the logo is the negative version.
 
 ---
 
@@ -505,12 +546,13 @@ Pitfalls:
 ## The title
 
 - Archivo 900, width 125%, uppercase, line-height **0.9**, letter-spacing **−0.012em**, navy.
-- 2–4 words on 1–3 lines. Break lines by meaning ("PUHEISTA / TUOTANTOON"), not by width. Never hyphenate or split a word.
-- Left-aligned. Never centred, never justified.
+- 2–4 words on 1–3 lines. Break lines by meaning ("LIITY / JÄSENEKSI"), not by width. Never hyphenate or split a word.
+- Left-aligned. Never justified. It is centred only in the social style, where the whole picture is centred (`12-social-media.md`).
 - It **ends with the check-mark** in place of a full stop: width 0.86em, height 0.92em, 0.04em after the last letter, its lower tip on the baseline (`vertical-align: -0.027em`).
 - At full size (11% of the canvas width) a line holds about 8 characters plus the check-mark; each letter is about 0.9 of the type size wide. For longer lines reduce the size, down to 7% of the width. If it still does not fit, choose other words.
-- **Finnish words are long.** A ten-letter word such as TUOTANTOON needs about 8.6% of the width (51 pt on A4), and that is normal. Use the same size for the Finnish and the English version of a piece, and for both sheets of a pair.
-- One title per piece. A call to action ("LIITY VERKOSTOON", "TULE MUKAAN") may use the same style one step smaller; it does not get a check-mark.
+- **Finnish words are long.** A ten-letter word such as JÄSENEKSI or KUMPPANIKSI needs about 8.6% of the width (51 pt on A4), and that is normal. Use the same size for the Finnish and the English version of a piece, and for both sheets of a pair.
+- One title per piece. A call to action ("LIITY JÄSENEKSI", "TULE MUKAAN") may use the same style one step smaller; it does not get a check-mark.
+- **A long title has two parts.** The first words are the Archivo title; the rest follows under it in Familjen Grotesk 500, sentence case, about 0.45 of the title size ("ARCTIC INTELLIGENCE ✓" and under it "Connecting people and ideas."; "ARCTIC AI NIGHT #1 ✓" and under it "First Light"). Class `.arcai-title-sub`.
 
 ## Scale for layouts (print and social)
 
@@ -536,18 +578,24 @@ CSS classes for all of these are in `components/arcai.css` (`.arcai-title`, `.ar
 
 ## Scale for the web
 
-Starting points for pages and components (rem):
+The sizes of arcai.fi (rem). One scale for every page:
 
 | Style | Typeface | Weight | Size | Line height |
 |---|---|---|---|---|
-| Page title (h1) | Archivo 125%, uppercase | 900 | `clamp(2.5rem, 8vw, 6rem)` | 0.9 |
-| Section heading (h2) | Familjen Grotesk | 600 | `clamp(1.75rem, 3.2vw, 2.5rem)` | 1.1 |
-| Sub-heading (h3) | Familjen Grotesk | 600 | 1.375rem | 1.2 |
-| Body | Familjen Grotesk | 400 | 1.125rem | 1.5 |
-| Small / caption | Familjen Grotesk | 500 | 0.9375rem | 1.4 |
-| Navigation, buttons | Familjen Grotesk | 500–600 | 1rem | 1.2 |
+| Page title (h1) | Archivo 125%, uppercase | 900 | up to 5.5rem; it shrinks so that its longest line always fits | 0.9 |
+| Rest of a long title | Familjen Grotesk | 500 | `clamp(1.5rem, 3.6vw, 2.5rem)` | 1.1 |
+| Section heading (h2) | Familjen Grotesk | 700 | `clamp(1.75rem, 3.2vw, 2.5rem)` | 1.08 |
+| Line of a ticked list on navy | Familjen Grotesk | 700 | `clamp(1.7rem, 4.4vw, 3.25rem)` | 1.08 |
+| Sub-heading (h3), card title | Familjen Grotesk | 600 | 1.375rem | 1.2 |
+| Lead | Familjen Grotesk | 400 | `clamp(1.1875rem, 1.6vw, 1.375rem)` | 1.4 |
+| Body | Familjen Grotesk | 400 | 1.0625rem | 1.5 |
+| Small: status labels, notes, footer | Familjen Grotesk | 500–600 | 0.9375rem | 1.4 |
+| Navigation | Familjen Grotesk | 500 | 1rem | 1.2 |
+| Buttons, arrow links | Familjen Grotesk | 600 | 1.0625rem | 1 |
 
-- Archivo is for the page title, and for chapter titles in a long document such as a guide. Section headings inside a page, cards, navigation and buttons are Familjen Grotesk.
+Tokens: `--arcai-t-small`, `--arcai-t-lead`, `--arcai-t-h3`, `--arcai-t-h2`. Classes: `components/web.css`.
+
+- Archivo is for the page title, and for chapter titles in a long document such as a guide. Section headings inside a page, cards, navigation and buttons are Familjen Grotesk. Section headings are navy on a web page; blue is for links.
 - Body line length: 45–75 characters.
 - Sentence case everywhere except the Archivo title.
 
@@ -556,14 +604,14 @@ Starting points for pages and components (rem):
 - Set body text, sub-headings or long sentences in Archivo.
 - Set the title in lower case, in a lighter weight, or at normal width.
 - Use all caps in Familjen Grotesk, letter-spaced labels, underlines for emphasis, or italics.
-- Centre text, or wrap it around graphics.
+- Centre text outside the social style, or wrap it around graphics.
 - Apply gradients, outlines or shadows to type.
 
 ---
 
 # 05 · Graphic elements
 
-Eight elements make up everything Arctic AI draws. All of them are sharp-edged and coloured from the palette's gradients. Use the files; do not redraw them.
+Twelve elements make up everything Arctic AI draws. They are sharp-edged and coloured from the palette's gradients; the aurora is the one soft thing. Use the files; do not redraw them.
 
 | Element | File | Still | Motion |
 |---|---|---|---|
@@ -575,10 +623,14 @@ Eight elements make up everything Arctic AI draws. All of them are sharp-edged a
 | Button | CSS `.arcai-btn` (`components/buttons.css`) | ✘ never | clickable screens only |
 | Gradient line | CSS `.arcai-gradient-line`, `assets/elements/gradient-line.svg` and `.png` | ✔ documents and images | ✔ wipes across |
 | Aurora veils | `components/aurora.js`, `assets/aurora/*.png` | screens only | ✔ drifts |
+| Status label | CSS `.arcai-status`, `assets/elements/status-*.svg` | ✔ | appears with its text |
+| Date box | CSS `.arcai-date` | ✔ | appears with its text |
+| Name band | CSS `.arcai-nameband` | ✔ social pictures | — |
+| Brochure cover background | CSS `.arcai-cover`, `assets/backgrounds/*.png` | ✔ covers only | — |
 
 ## Check-mark
 
-Two gradient facets: a short arm (blue → teal) and a long arm (teal → flare green) that shoots up to the right. It means **done**: decided, working, in use. That is why it ends a title such as PUHEISTA TUOTANTOON.
+Two gradient facets: a short arm (blue → teal) and a long arm (teal → flare green) that shoots up to the right. It means **done**: decided, working, in use. That is why it ends a title such as LIITY JÄSENEKSI.
 
 | File | For |
 |---|---|
@@ -587,11 +639,12 @@ Two gradient facets: a short arm (blue → teal) and a long arm (teal → flare 
 | `check-mark-boxed.svg` | Ticked box, navy outline, on white |
 | `check-mark-boxed-on-navy.svg` | Ticked box, white outline, on navy |
 
-Three uses, and only these:
+Four uses, and only these:
 
 1. **Ending the title**, in place of a full stop. Width 0.86em, height 0.92em of the title size; lower tip on the baseline. One per piece.
 2. **List bullets.** 0.78em wide, in front of each line of a list.
-3. **Ticked boxes** in the large list on a navy band. The check-mark is bigger than its box and shoots out of the top-right corner: that overshoot is the point, do not shrink the mark to fit inside.
+3. **Ticked boxes** in the large list on a navy band. The check-mark is bigger than its box and shoots out of the top-right corner: that overshoot is the point, do not shrink the mark to fit inside. The ticked box alone also marks a product image in the store (`13-holvi-store.md`).
+4. **On the corner of a date box**, where it says the date is confirmed.
 
 Do not: recolour it, flatten it to one colour, rotate or mirror it, use an emoji (✅ ✔️) or a font glyph instead, put it in a circle, or scatter it as decoration.
 
@@ -626,6 +679,7 @@ A flat band from edge to edge of the canvas, navy with a hint of blue in its low
 - One band per piece, 25–30% of the height.
 - Full width, square ends, no rounding, no shadow.
 - Contents: a list of at most three or four short lines, or one sentence. Not the title, not the logo.
+- On a web page the navy band is a whole section: a heading and text on one side, the ticked list on the other (`11-web-pages.md`). A list on navy is always the ticked list, never white boxes.
 
 ## Call-to-action band and arrow
 
@@ -636,6 +690,7 @@ A flare-green band that starts at the left edge and ends in a **slanted cut**: t
 - Sits directly under the navy band, or alone near the bottom.
 - The arrow (`arrow.svg`) is 1.7em wide and 0.8em high, 0.3em after the last word, navy. Use `arrow-white.svg` on navy.
 - One per piece. This is the only large area of flare green.
+- On a web page the green band is the page's one highlight: a heading, a line or two and an arrow link instead of the Archivo call to action (`11-web-pages.md`).
 
 ## QR tile (print)
 
@@ -647,7 +702,7 @@ A white square with a navy outline, holding a QR code with navy modules.
 
 ## Button
 
-A navy block with the gradient line along its bottom edge; on hover the line rises and floods the button green. **Buttons exist only where they can be clicked** (web pages, email, apps). They are never drawn in print, social images or video. Full specification: `08-buttons.md`.
+A navy block with the gradient line along its bottom edge; on hover a green flood sweeps in from the left. **Buttons exist only where they can be clicked** (web pages, email, apps). They are never drawn in print, social images or video. Full specification: `08-buttons.md`.
 
 ## Gradient line
 
@@ -660,14 +715,16 @@ A thin horizontal line, blue → teal → flare. **It marks the top edge of some
 | **Image** (a photo in a post, on a slide, in a leaflet) | Flush on the image's top edge, exactly as wide as the image |
 | **Small printed pieces** (name badge, certificate, membership card) | Along the top edge of the piece |
 | **Table**, only on a page that has no other line (a schedule, a price list) | On top of the table, in place of a filled header row |
+| **Card** (a web card on hover; a product image in the store) | Along the top edge of the card |
+| **Name band** of a social picture | Twice: on the top edge, and again under the name |
 
 Drawing it:
 
 - **Direction:** always horizontal, blue on the left, flare green on the right. Never vertical, never reversed.
 - **Width:** the full width of the thing it sits on (the text column, the image, the card). Never a short stub.
 - **Thickness:** 4 px on web pages. In print: 1 mm on A4 and smaller, 1.5 mm on A3, 0.5% of the width on anything larger. On an image in a social layout: 0.5% of the canvas width.
-- **Ground:** on white, or on the top edge of an image. Never on navy: the blue end disappears.
-- **One per page.** A header line takes priority: images and tables further down that page go without their own. Several images in a row share one line across the whole row.
+- **Ground:** on white, or on the top edge of an image. Not on navy, where the blue end disappears; the one exception is under the large email address in a closing navy band of a web page.
+- **One per page** in print and documents. A header line takes priority: images and tables further down that page go without their own. Several images in a row share one line across the whole row. (A web page has the line on its top edge and lets it answer the pointer on cards and rows: `11-web-pages.md`.)
 - **Space:** in a document, leave twice the logo's clear space between the logo and the line, and about 9 mm between the line and the first text.
 
 Files: CSS `.arcai-gradient-line` (add `.arcai-gradient-line--print` in print layouts) and `.arcai-image` for an image with the line on top; `assets/elements/gradient-line.svg`; `assets/elements/gradient-line.png` for tools that cannot place SVG or draw gradients (3640 × 20 px: exactly 1 mm high when placed 182 mm wide).
@@ -688,8 +745,76 @@ Print note: the flare end prints a little duller than on screen. At this size th
 Three soft, blurred veils of green, teal and blue light that drift slowly on white. This is the animated background of arcai.fi and the brand's ambient motion. Full specification in `07-motion.md`; component in `components/aurora.js`.
 
 - Always on white, always behind content, always soft. It is the one soft element in a sharp system.
-- It belongs to screens. In print and static social images use facets or bands instead. A still frame of the veils (`assets/aurora/`) may be used as a quiet backdrop for a slide or a video poster frame.
+- It belongs to screens. In print use facets or bands instead. A still frame of the veils (`assets/aurora/`) may be used as a quiet backdrop for a slide or a video poster frame.
+- **In a social picture** one veil rises from the bottom edge into white, with the logo on that white: the foot of the social post and of the photo overlay (`12-social-media.md`). It appears once in a picture, at the foot, never repeated at the top.
 - Do not combine veils and facets in one layout unless the facets are only the logo itself.
+
+## Status label
+
+A five-step meter and a word. It says honestly how far along an activity is, so that a plan is never read as a promise. Class `.arcai-status`; the meter alone as files `assets/elements/status-*.svg`.
+
+| Level | English | Finnish | It means | Lit steps |
+|---|---|---|---|---|
+| 5 | **Running** | **Käynnissä** | You can take part now | ▰▰▰▰▰ |
+| 4 | **Starting** | **Alkamassa** | About to begin | ▰▰▰▰▱ |
+| 3 | **In preparation** | **Valmisteilla** | We are working on it | ▰▰▰▱▱ |
+| 2 | **Planned** | **Suunnitteilla** | We intend to do it in 2027 | ▰▰▱▱▱ |
+| 1 | **Blueprint** | **Luonnos** | An idea on paper, not decided yet | ▰▱▱▱▱ |
+
+Drawing it:
+
+- **The meter:** five slanted steps in a row, leaning 23° to the right. Each step is 7 wide and 12 high with a gap of 2, so the meter is 43 wide before it leans. Sized in em it follows its text: 2.87em wide and 0.8em high.
+- **Colour:** the gradient line's colours run across the whole meter, blue on the left to flare on the right; a step shows the colour of its place. The steps that are off are navy at 14% (`#DBE1E4`).
+- **On navy:** the lit steps run from teal to flare, and the steps that are off are white at 25% (`#406475`).
+- **The word:** Familjen Grotesk 600, after the meter, 0.6em away, in the colour of the text around it. 0.9375rem on a web page; at least 4u in a picture. Beside a heading it takes the heading's size.
+- The word is always written out. The meter never stands alone: on its own it means nothing to a reader, and colour alone is not a message.
+
+```html
+<span class="arcai-status" style="--v:4"><i aria-hidden="true"></i>Alkamassa</span>
+```
+
+Where it goes:
+
+- Above the title of a card, a column or a page whose activity is not simply running.
+- Once beside a heading, when it holds for everything under that heading.
+- As a legend of all five where a page uses several of them. The five always appear in the order Running, Starting, In preparation, Planned, Blueprint.
+- In documents, slides and pictures the same way, with the meter from the SVG files.
+
+Do not: invent a sixth level or other words; recolour the steps; use the meter as a progress bar for anything else; show a percentage; use traffic-light colours.
+
+In copy, the label decides the tense. Running and Starting are told as things that happen. In preparation, Planned and Blueprint are told as plans, with their conditions.
+
+## Date box
+
+An outlined navy square with the day in large figures and the month and year under it. The check-mark on its top-right corner says that the date is confirmed; leave it out until it is. Class `.arcai-date`.
+
+| Variant | Class | Use |
+|---|---|---|
+| Regular | `.arcai-date` | In an event card: 4.5em square, 2 px navy outline, the day in Familjen Grotesk 700, the month and year in 500 |
+| Large | `.arcai-date--big` | In the opening of the event's own page: 6em square |
+| Wide | `.arcai-date--wide` | Where the stacked box could not be read, such as a store image: the whole date on one line ("27.1.2027") |
+
+- The month is short and in the language of the piece: "Jan 2027", "tammi 2027".
+- One date box per event. It stands to the left of the event's name, or above it.
+- On navy and on the brochure cover the outline and the figures are white.
+
+## Name band
+
+The official name, "Arctic AI Association ry", between two gradient lines along the top edge of a social picture. The upper line is the line of arcai.fi; the same line closes the band under the name. Measures and use: `12-social-media.md`. Class `.arcai-nameband`.
+
+- Only on social pictures made of words. Not on photographs, not in print, not on web pages (they have the header), not in the store's product images.
+- The name is written in full, in Familjen Grotesk 600, navy, centred. Never the logo in its place: the logo stands at the foot of the same picture.
+
+## Brochure cover background
+
+The brand's one dark ground: deep navy with two soft veils of teal and flare green rising to the right. It is for **the cover and the closing page of a brochure or of presentation material**, and nowhere else. Class `.arcai-cover`; files `assets/backgrounds/brochure-cover-a4.png` (2480 × 3508), `brochure-cover-a4-landscape.png` and `brochure-cover-16x9.png` (3840 × 2160); any other size from `components/cover-still.html?w=…&h=…`. Colour values: `03-colour.md`.
+
+- On it: the negative logo, white text, the on-navy check-mark. One short line may be flare green.
+- The Archivo title is white and ends in `check-mark-on-navy.svg`.
+- No facets, no bands, no gradient line and no aurora veils on it. It is already the aurora.
+- Every page between the cover and the closing page is white.
+- Not for posters, flyers, social pictures, the store, slides other than the first and the last, or web pages.
+- Use the drawing as it is. Do not recolour it, crop a detail out of it, or add stars, photographs or other layers.
 
 ## Combining elements
 
@@ -703,7 +828,9 @@ Three soft, blurred veils of green, teal and blue light that drift slowly on whi
 | QR tile | ✔ | — | ✘ |
 | Gradient line | ✘ | ✘ | ✔ landscape screens |
 
-**Quiet pieces** (documents, anything built around a photo, badges, certificates) use neither look and none of the devices above except the title, the check-mark and its lists. There the **gradient line** carries the brand.
+**Quiet pieces** (documents, anything built around a photo, badges, certificates, the store's product images) use neither look and none of the devices above except the title, the check-mark and its lists. There the **gradient line** carries the brand.
+
+The **status label** and the **date box** go with any look: they belong to the text they stand in. The **social post** and the **photo overlay** are a look of their own (`12-social-media.md`), and so is the **brochure cover**.
 
 ---
 
@@ -723,8 +850,13 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 | `social-landscape-1200x630.html` | 1200 × 630 px (1.91:1) | Bands | Derived |
 | `social-photo-1080x1350.html` | 1080 × 1350 px (4:5) | Photo with the gradient line | Derived |
 | `print-a4-document.html` | A4 portrait, two pages | Document with the gradient line | Derived |
+| `social-post.html` | 1080 × 1350, 1080 × 1080, 1200 × 627 px | Social style | **Approved**, December 2026 |
+| `social-overlay.html` | The same three sizes, and 1200 × 1200 | Social style, layer for photographs | **Approved**, December 2026 |
+| `holvi-product-1200.html` | 1200 × 1200 px | Store card | **Approved**, December 2026 |
+| `holvi-banner-3840x700.html` | 3840 × 700 px | Aurora on white | Derived |
+| `print-a4-brochure-cover.html` | A4 portrait, cover and closing page | Brochure cover background | Derived; the background is approved |
 
-**Two languages.** Every template carries its text in Finnish and in English, side by side in the HTML (`<span lang="fi">`, `<span lang="en">`). Finnish shows by default. For English add `?lang=en` to the address or `--lang en` to the render command. Previews: `name.png` is Finnish, `name.en.png` is English. A finished piece is always in one language.
+**Two languages.** The print and story templates carry their text in Finnish and in English, side by side in the HTML (`<span lang="fi">`, `<span lang="en">`). Finnish shows by default. For English add `?lang=en` to the address or `--lang en` to the render command. Previews: `name.png` is Finnish, `name.en.png` is English. A finished piece is in one language. The exception is the social post, whose Finnish title has one English line under it (`12-social-media.md`).
 
 **The two A4 layouts** are the reference for every proportion in this system. When a rule here and an A4 layout disagree, the layout wins. They were first made for the 2026 volunteer fair; those originals are kept unchanged in `templates/still/campaign-examples/` as a layout reference and as an example of a campaign. Their wording is the campaign's own: do not reuse it. The generator scripts for the originals (`build.mjs`) are in the association's `volunteer_recruitment_A4_pamphlets/` folder.
 
@@ -732,8 +864,11 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 
 | Use | Size | Template to adapt |
 |---|---|---|
-| Instagram / Facebook / LinkedIn feed, square | 1080 × 1080 | square |
-| Instagram / LinkedIn feed, portrait (most screen space) | 1080 × 1350 | portrait |
+| **LinkedIn and Facebook feed** | 1080 × 1350 (also 1080 × 1080 and 1200 × 627) | **`social-post.html`, or `social-overlay.html` for a photograph: see `12-social-media.md`** |
+| **Holvi store** product image, banner | 1200 × 1200, 3840 × 700 | **`holvi-product-1200.html`, `holvi-banner-3840x700.html`: see `13-holvi-store.md`** |
+| **Brochure, media kit, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
+| Feed post that repeats a printed poster, square | 1080 × 1080 | square |
+| Feed post that repeats a printed poster, portrait | 1080 × 1350 | portrait |
 | Carousel slide | 1080 × 1350, same margins on every slide | portrait |
 | Story, Reel cover, TikTok, Shorts cover | 1080 × 1920 | story |
 | Link preview (Open Graph), LinkedIn link post, X | 1200 × 630 | landscape |
@@ -801,12 +936,15 @@ A dense version with label rows, sub-lists and small text was rejected. If the c
 
 ## Social images
 
+**LinkedIn and Facebook posts use the social style**: the social post for words and the photo overlay for photographs (`12-social-media.md`). The points below hold for every social image, and the four older templates (square, portrait, story, landscape) stay for stories and for campaigns that repeat a printed piece.
+
 - **Safe zones for 9:16:** keep logo and text between y = 250 px and y = 1580 px. The apps cover the top and bottom with their own interface. Facets may run into those zones.
 - **Feed crops:** the profile grid crops 4:5 posts to 3:4 or 1:1. Keep the title inside the central square.
 - **No QR codes** on social images (people are already on their phone). Use the link in the caption or bio and write `arcai.fi` on the image.
 - **No buttons** in print or in social images. A button is only for things that can be clicked. The action is the green band (bands look) or an Archivo call to action with the address below it (facets look).
 - **Carousels:** slide 1 is the title slide (title + check-mark). Following slides keep the logo small in the top-left, one idea per slide, and alternate the two looks rather than repeating one. Last slide: the call to action.
 - **Text in the image is not accessible.** Always write alt text that repeats the words in the image.
+- **Status labels** may stand in a picture with their word, at 4u or more (`05-graphic-elements.md`).
 - Export PNG, sRGB, at the exact pixel size (or 2× for sharper results: `--scale 2`).
 
 ## Print
@@ -820,6 +958,16 @@ The association's own materials are printed on a home or office printer and cut 
 - For a print shop: add 3 mm bleed and extend bands and facets into it, convert with the CMYK values in `03-colour.md`, and embed or outline the fonts.
 - The gradient line can be printed: on documents and on images, 1 mm high on A4 (`05-graphic-elements.md`). On a home or office printer keep it inside the margins; it cannot print at the very edge of the paper.
 - Replace every placeholder (QR code, links) before printing, and test the QR code at printed size.
+
+## Brochures and presentation material
+
+A brochure, a media kit or a deck has a **cover** and a **closing page** on the brochure cover background, and white pages between them. Template: `print-a4-brochure-cover.html`.
+
+- **Cover:** the negative logo top-left (27.6u wide), the Archivo title in white ending in the on-navy check-mark, one sentence in white, and at the foot the tagline and `arcai.fi`. Nothing else.
+- **Closing page:** the contact, set large: a name and a role, an email address, a phone number, `arcai.fi`. The negative logo.
+- **Inside pages:** white. A page starts with the gradient line across the top of its content, then a heading in Familjen Grotesk 700 and the content: text, check-mark lists, tables with thin navy rules, status labels, at most one navy band. Page number and the name of the piece in a 9 pt footer.
+- On a 16:9 deck the first and the last slide use `assets/backgrounds/brochure-cover-16x9.png`; every slide between them is white.
+- The cover background is not for posters, flyers or social pictures.
 
 ## Documents
 
@@ -840,16 +988,17 @@ Template: `social-photo-1080x1350.html`.
 
 - Real people and real events, natural light. No stock imagery, no AI-generated people.
 - The photo is a rectangle with square corners, placed on the white page like any other block. Text does not sit on top of it, and the logo goes on white, not on the photo.
-- No colour overlays, duotones or filters.
+- No colour overlays, duotones or filters. (The photo overlay of the social style is not a filter: it leaves the photo untouched and adds the veil and the logo at its foot.)
 - **The gradient line sits flush on the photo's top edge**, exactly as wide as the photo (`.arcai-image`). That is what makes a photo ours.
 - A piece built around a photo uses no facets and no bands: photo, title with check-mark, one sentence, the address.
+- A photo posted on LinkedIn or Facebook, or shown as a product in the store, gets the photo overlay instead of the white page around it (`12-social-media.md`).
 - One line per page. Several photos in a row share one line across the whole row.
 
 ## Slides
 
 16:9, white background. Use the landscape proportions (u = 0.75% of the width).
 
-- Title slide: logo top-left, Archivo title with check-mark, gradient line across the very top.
+- Title slide: logo top-left, Archivo title with check-mark, gradient line across the very top. A deck that is handed out like a brochure may instead open and close on the brochure cover background.
 - Content slides: a Familjen Grotesk 600 heading in navy, body in 400, check-mark bullets, one idea per slide. Archivo is for the title slide and section openers only.
 - No slide-template chrome: no footers on every slide, no page-number boxes, no decorative shapes.
 
@@ -1049,7 +1198,7 @@ Text-to-video models (Veo, Runway, Kling, Luma, Sora and similar) cannot hold th
 
 # 08 · Buttons and links
 
-One button style, called **Rise** (chosen 22 November 2026). Component: `components/buttons.css`.
+One button style, called **Rise** (chosen 22 November 2026; its hover follows arcai.fi since December 2026). Component: `components/buttons.css`. Beside it stands the **arrow link**, for the second action.
 
 ## Where buttons belong
 
@@ -1069,7 +1218,7 @@ See `05-graphic-elements.md` for the band, the arrow and the QR tile.
 
 ## The idea
 
-The website's gradient line sits under the button. On hover **the line rises and floods the button green, and the label flips to navy**. Green is where Arctic AI asks you to act; the button turns green the moment you reach for it.
+The website's gradient line sits under the button. On hover **a green flood sweeps in from the left and the label flips to navy**, the same move as the line that draws under an arrow link. Green is where Arctic AI asks you to act; the button turns green the moment you reach for it.
 
 ## Anatomy
 
@@ -1080,7 +1229,7 @@ The website's gradient line sits under the button. On hover **the line rises and
 | Padding | 1.5rem left and right |
 | Label | Familjen Grotesk **600**, 1.0625rem (17 px), letter-spacing 0.005em, sentence case |
 | Gradient line | 4 px along the bottom edge: `linear-gradient(90deg, #06547F, #17B588, #1EFD6E)` |
-| Flood (hover fill) | `linear-gradient(90deg, #17B588, #1EFD6E)`, grows from the bottom edge |
+| Flood (hover fill) | `linear-gradient(90deg, #17B588, #1EFD6E)`, sweeps in from the left edge |
 | Icon (optional) | The arrow after the label, 1.3em wide, 0.7em gap; it steps 0.22em right on hover |
 
 ## Variants
@@ -1099,7 +1248,7 @@ All four carry the gradient line and flood green on hover with a navy label.
 | State | What changes | Timing |
 |---|---|---|
 | Rest | Navy (or white) block with the gradient line | — |
-| **Hover** | Green flood rises from the line to the top; label turns navy; arrow steps right | Flood 340 ms, colour 280 ms, `cubic-bezier(0.2, 0.7, 0.2, 1)` |
+| **Hover** | Green flood sweeps in from the left; label turns navy; arrow steps right | Flood 340 ms, colour 280 ms, `cubic-bezier(0.2, 0.7, 0.2, 1)` |
 | **Pressed** | Sinks 1 px and scales to 98.5%; the flood brightens toward flare | 180 ms |
 | **Keyboard focus** | 3 px blue outline, 3 px away (flare green outline on navy) | instant |
 | **Done** (`.is-done`) | The arrow slides out and the check-mark is struck in its place | 450 ms |
@@ -1113,16 +1262,16 @@ All four carry the gradient line and flood green on hover with a navy label.
 <link rel="stylesheet" href="components/buttons.css">
 
 <button class="arcai-btn">
-  <span class="arcai-btn__label">Liity verkostoon</span>
+  <span class="arcai-btn__label">Liity jäseneksi</span>
 </button>
 
-<a class="arcai-btn arcai-btn--quiet" href="/fi#toiminta">
+<a class="arcai-btn arcai-btn--quiet" href="/fi/mita-teemme/">
   <span class="arcai-btn__label">Mitä teemme</span>
 </a>
 
 <!-- with the arrow, and a check-mark that replaces it when the action succeeds -->
 <button class="arcai-btn">
-  <span class="arcai-btn__label">Ilmoittaudu</span>
+  <span class="arcai-btn__label">Hanki lippusi</span>
   <span class="arcai-btn__icon" aria-hidden="true">
     <svg class="arcai-btn__arrow" viewBox="0 0 64 30"><path d="M0 10.5H40V1L64 15L40 29V19.5H0Z"/></svg>
     <svg class="arcai-btn__check" viewBox="11 6 129 138"><path d="M13 93L33 72L58 101L50 140Z" opacity=".72"/><path d="M58 101L136 10L50 140Z"/></svg>
@@ -1137,9 +1286,31 @@ All four carry the gradient line and flood green on hover with a navy label.
 
 ## Wording
 
-- Say what happens: "Liity verkostoon" (Join the network), "Hae jäsenyyttä" (Apply for membership), "Ilmoittaudu" (Sign up), "Lue säännöt" (Read the rules). Not "Lähetä", "Klikkaa tästä", "Submit", "Click here".
-- 1–3 words, sentence case, no full stop, no exclamation mark. Finnish first; the English page gets its own label.
+- Say what happens: "Liity jäseneksi" (Join as a member), "Hae jäsenyyttä" (Apply for membership), "Hanki lippusi" (Get your ticket), "Ilmoittaudu vapaaehtoiseksi" (Sign up as a volunteer). Not "Lähetä", "Klikkaa tästä", "Submit", "Click here".
+- 1–3 words, sentence case, no full stop, no exclamation mark. The Finnish and the English page each get their own label.
 - The same action keeps the same words everywhere.
+
+## The arrow link
+
+The second action beside a button, and the link of a card, a column or a row: a label followed by the brand arrow. Class `.arcai-go` (`components/web.css`).
+
+| Part | Value |
+|---|---|
+| Label | Familjen Grotesk 600, the colour of the text around it (navy on white and on the green band, white on navy) |
+| Arrow | The brand arrow after the label, 1.3em wide, 0.55em gap |
+| Hover and focus | A 2 px line in the label's colour draws under it from the left in 300 ms; the arrow steps 0.25em to the right |
+| On the green band | The line is already drawn; the arrow nudges gently |
+
+```html
+<div class="arcai-actions">
+  <a class="arcai-btn" href="/en/membership/"><span class="arcai-btn__label">Join as a member</span></a>
+  <a class="arcai-go" href="/en/partners/">Become a partner</a>
+</div>
+```
+
+- One button per view; every further action is an arrow link.
+- A card or row that is one link is clickable as a whole, and shows the arrow link at its foot as the sign of it.
+- **No button that only opens an email.** Where an email address is the page's main contact, set the address itself large on the gradient line in the closing navy band (`.arcai-mail`), with a "Copy address" button under it. In running text an address is a plain link.
 
 ## Text links
 
@@ -1162,6 +1333,7 @@ All four carry the gradient line and flood green on hover with a navy label.
 - Set the label in Archivo, in uppercase, or in a colour other than white or navy.
 - Change the gradient, move the line to another edge, or thicken it beyond 4 px.
 - Fill the button green at rest: green is the answer to hover.
+- Make a button whose only job is to open an email (mailto).
 - Use more than one primary button in a view, or a row of three or more buttons.
 - Invent other button styles: outline-only buttons, icon-only circles, gradient-filled buttons.
 
@@ -1176,7 +1348,7 @@ How to get on-brand results from different kinds of AI. The short version: **AI 
 | Tool type | Good for | How to use this system |
 |---|---|---|
 | **Coding agents** (Claude Code, Cursor, Codex, ChatGPT with a code sandbox) | Posts, posters, stories, animations, web pages: anything built from the HTML templates | Give it this folder (or its URL). It reads `AGENTS.md`, edits a template, renders with `tools/` |
-| **Chat assistants without file access** | Copy, captions, content plans, layout descriptions | Paste `design-system.full.md`, or just `01-brand-core.md` for copy |
+| **Chat assistants without file access** | Copy, captions, content plans, layout descriptions | Paste `design-system.full.md`, or just `01-brand-core.md` for copy. Give it the facts from arcai.fi as well: it must not supply its own |
 | **Image generators** (Midjourney, GPT Image, Firefly, Flux, Ideogram, Imagen / "Nano Banana") | Photos-like imagery, abstract backgrounds | Background art only. Never logo, never text. Compose afterwards in a template |
 | **Video generators** (Veo, Runway, Kling, Luma, Sora) | B-roll footage | Footage only. Titles, logo and graphics are added from the motion templates |
 | **Design tools** (Canva, Figma, Google Slides) | Manual layouts by people | Set up colours, fonts and logo files once (values below) |
@@ -1188,11 +1360,28 @@ Point the agent at the folder and say what you need. It needs very little else.
 **A social post**
 
 ```
-Read AGENTS.md in the Arctic AI design system at <path or URL> and follow it exactly.
-Make a square Instagram post (1080 × 1080) announcing: <what, when, where>. Finnish, with an English version.
-Start from templates/still/social-square-1080.html. Title: at most three words. Use only the facts I gave you.
-Render a PNG with tools/render-still.mjs and show it to me. Do not change the look;
+Read AGENTS.md and guidelines/12-social-media.md in the Arctic AI design system at <path or URL> and follow them exactly.
+Make a LinkedIn and Facebook picture (1080 × 1350) announcing: <what, when, where>.
+Start from templates/still/social-post.html. Finnish title of at most three words, one English line under it.
+Use only the facts I gave you. Render a PNG with tools/render-still.mjs and show it to me. Do not change the look;
 if the text does not fit, propose shorter text instead of smaller type.
+```
+
+**A photo for social media**
+
+```
+Read guidelines/12-social-media.md in the Arctic AI design system at <path or URL>.
+Put the photo overlay on this photo: <path>. Size 1080 × 1350. Keep faces out of the bottom fifth;
+tell me if the crop cuts something important. Render with templates/still/social-overlay.html and show it to me.
+```
+
+**A product image for the Holvi store**
+
+```
+Read guidelines/13-holvi-store.md in the Arctic AI design system at <path or URL>.
+Make the product image for: <product name; for an event also its date and theme>.
+Use templates/still/holvi-product-1200.html. Show it to me at full size and at 220 px.
+If a line is too long, propose a shorter one instead of smaller type.
 ```
 
 **An animated story**
@@ -1215,8 +1404,8 @@ and show me a preview before doing variations. Tell me which look (facets or ban
 **A web component**
 
 ```
-Read AGENTS.md, guidelines/04-typography.md, 07-motion.md and 08-buttons.md in the Arctic AI design system.
-Build <component> using tokens/tokens.css (or tokens/tailwind-theme.css), components/buttons.css and components/aurora.js.
+Read AGENTS.md, guidelines/11-web-pages.md, 04-typography.md, 07-motion.md and 08-buttons.md in the Arctic AI design system.
+Build <component> using tokens/tokens.css (or tokens/tailwind-theme.css), components/web.css, components/buttons.css and components/aurora.js.
 Respect prefers-reduced-motion and keyboard focus.
 ```
 
@@ -1225,36 +1414,47 @@ Respect prefers-reduced-motion and keyboard focus.
 A compact version of the rules for tools that cannot read files:
 
 ```
-BRAND: Arctic AI Association ry ("Arctic AI", arcai.fi): an independent, non-profit association building the AI network of
-Northern Finland. It brings the region's companies, practitioners, research and public sector together so that AI moves
-from talk into use. Home: Oulu. Promise: "Viemme tekoälyn puheista tuotantoon" / "We take AI from talk to production".
-Three pillars: doing comes first; neutral ground (we sell nothing, recommend no vendor); we do what we teach.
-Does: events and meetups, hands-on training, experiments and pilots, guidance on regulation (EU AI Act).
-Main audience: organisations and the people who work in them; everyone interested in AI is welcome.
+BRAND: Arctic AI Association ry ("Arctic AI", arcai.fi): an independent, non-profit association founded in Oulu,
+Finland, in October 2026. Mission: "Starting from Northern Finland, we help the Nordics learn AI and use it
+responsibly, at work and in everyday life." Tagline (in English everywhere): "Arctic intelligence – Connecting people
+and ideas." It is an association for people, open to everyone; no AI experience needed. It teaches AI literacy in
+three parts: understand what AI is and is not, use it well, stay critical of it.
+How it works: we help each other; open to everyone; neutral ground (partners get visibility, never endorsement);
+we do what we teach; we work with others.
+Activities and their dates, prices and status are on arcai.fi. Use only what stands there; never invent any.
 LOOK: white background; navy text; one huge, wide, heavy uppercase title that ends with a green check-mark instead
-of a full stop; sharp gradient triangles ("facets", like a low-poly aurora) entering from the top-right and
-bottom-right corners, OR a flat navy band plus a flare-green band with a slanted right end. Lots of white space, few words.
+of a full stop. In print: sharp gradient triangles ("facets", like a low-poly aurora) entering from the top-right and
+bottom-right corners, OR a flat navy band plus a flare-green band with a slanted right end. On screens: soft aurora
+veils on white. Lots of white space, few words.
 COLOURS (only these): navy #013047, blue #06547F, teal #17B588, flare green #1EFD6E, white #FEFEFE.
-Text is navy on white, white on navy, navy on green. Blue for sub-headings and links. Never green text on white.
+Text is navy on white, white on navy, navy on green. Blue for links and for sub-headings in print. Never green text on white.
 FONTS: titles in Archivo, weight 900, width 125% (Archivo Expanded Black), uppercase, line-height 0.9.
 Everything else in Familjen Grotesk, 400–700. No other fonts.
 SHAPES: sharp and square. No rounded corners, pills, drop shadows, glows or 3D.
 BUTTON (web, email and apps only; never in print, social images or video): a navy rectangle with a thin
-blue-to-teal-to-green gradient line along its bottom edge, white label in Familjen Grotesk 600. On hover the line
-rises and floods the button green; the label turns navy.
+blue-to-teal-to-green gradient line along its bottom edge, white label in Familjen Grotesk 600. On hover a green flood
+sweeps in from the left; the label turns navy. A second action is an arrow link: a label followed by an arrow.
 GRADIENT LINE: a thin horizontal line, blue on the left to flare green on the right, on the top edge of a screen,
-of a document's content (under the logo) or of a photo. Full width of that thing, one per page, about 0.5% of the
-width thick (1 mm on A4). Only on pieces without facets or bands. Never a divider, never under headings.
+of a document's content (under the logo), of a photo or of a card. Never a divider, never under headings.
+STATUS LABEL: a five-step slanted meter in the gradient line's colours plus a word, saying how far along an activity
+is: Running (5 steps lit), Starting (4), In preparation (3), Planned (2), Blueprint (1). In Finnish: Käynnissä,
+Alkamassa, Valmisteilla, Suunnitteilla, Luonnos. Always with the word. Plans are told as plans.
+SOCIAL POST (LinkedIn, Facebook): white picture, 1080 × 1350. Top: the name "Arctic AI Association ry" between two
+gradient lines. Middle: a Finnish Archivo title ending in the check-mark, one English line in blue under it. Bottom:
+one aurora veil rising to the right, and the logo on white in the bottom-right corner. A photograph gets only that
+bottom part as a transparent overlay, and no text.
 DIRECTION: graphics and motion point from lower-left to upper-right.
-NEVER: dark or night-sky backgrounds, photographic northern lights, black, grey, purple, robots, brains,
-circuit boards, holograms, stock "AI" imagery, more than two fonts.
-VOICE: like a capable colleague from Oulu telling you what works. Plain, concrete, a little dry, never selling.
-Lead with something that exists or happens (a demo, a date, a result, a question). Short sentences, verbs and nouns.
-No superlatives, no exclamation marks, no buzzwords (revolutionary, cutting-edge, ecosystem, synergy, journey, unlock).
-Honest about being new: plans are called plans. Never invent dates, partners, numbers or results; use [placeholders].
-LANGUAGE: Finnish first, English as a separate version, never mixed. In Finnish write "tekoäly" ("AI" only in names),
-address the reader as "sinä". Headlines: 2–4 words, a fact or an invitation, e.g. "Puheista tuotantoon", "Tuo oma kysymys".
-LOGO AND CHECK-MARK: supplied as files. Never draw or generate them; leave space top-left for the logo.
+NEVER: night-sky backgrounds, photographic northern lights, black, grey, purple, robots, brains, circuit boards,
+holograms, stock "AI" imagery, stock photos of people, more than two fonts. The only dark ground is the brochure
+cover background, supplied as a file, for the cover and closing page of a brochure.
+VOICE: warm, plain and concrete; open to everyone; honest about what is ready. Say what, when, where and what it
+costs. Short sentences, verbs and nouns. No superlatives, no buzzwords (revolutionary, cutting-edge, ecosystem,
+synergy, unlock); at most one exclamation mark, in an invitation. Never invent dates, partners, numbers or results;
+use [placeholders]. British spelling in English.
+LANGUAGE: Finnish and English as separate versions, never mixed in one layout (except the social post above).
+In Finnish write "tekoäly" ("AI" only in names such as Arctic AI, AI-Lounge), address a person as "sinä".
+Headlines: 2–4 words, a fact or an invitation, e.g. "Liity jäseneksi", "Tule mukaan".
+LOGO AND CHECK-MARK: supplied as files. Never draw or generate them; leave space for the logo.
 ```
 
 ## Image generators
@@ -1311,7 +1511,9 @@ Use generated footage only as a clip inside a brand frame, never as the whole pi
 - Colours: add the five HEX values as the brand palette, in this order: `#013047`, `#06547F`, `#17B588`, `#1EFD6E`, `#FEFEFE`.
 - Fonts: **Archivo Expanded Black** for titles (upload the static font if the tool does not list it; "Archivo Black" is not the same) and **Familjen Grotesk** for everything else.
 - Logos: upload the SVGs from `assets/logo/` (or the PNGs from `assets/logo/png/` where SVG is not accepted).
-- Elements: upload `check-mark.svg`, `check-mark-on-navy.svg`, both boxed versions, `arrow.svg`, and the facet clusters.
+- Elements: upload `check-mark.svg`, `check-mark-on-navy.svg`, both boxed versions, `arrow.svg`, the facet clusters and the ten `status-*.svg` meters.
+- Social media: upload `assets/social/post-base-*.png` (the base of a social post, to add words to) and `assets/social/overlay-*.png` (the transparent layer for photos).
+- Brochures: upload `assets/backgrounds/brochure-cover-*.png` for covers and closing pages.
 - Gradients: recreate the three in `03-colour.md` as saved styles.
 - Title text style: uppercase, line spacing 0.9, letter spacing −1.2%.
 - If the tool cannot set Archivo at width 125%, render the title from an HTML template and place it as an image.
@@ -1320,9 +1522,14 @@ Use generated footage only as a clip inside a brand frame, never as the whole pi
 
 | Mistake | Fix |
 |---|---|
-| Dark background with glowing aurora | White ground. Aurora is facets or soft veils on white |
+| Dark background with glowing aurora | White ground. Aurora is facets or soft veils on white. The one dark ground is the brochure cover file, on a cover |
+| A plan told as a fact ("Arctic AI Week 2028 will be…") | Keep the status label and tell it as a plan with its condition |
+| The old message ("from talk to production", "AI network of Northern Finland", "ecosystem") | The wording of arcai.fi in `01-brand-core.md` |
+| A title or the name band on a photograph | A photograph gets the overlay only |
+| Small text in a store product image | One large size; shorten the words |
 | Rounded cards, pill buttons, soft shadows | Square corners, no shadows |
-| A made-up button (outline, gradient-filled, rounded) | The one button in `components/buttons.css` |
+| A made-up button (outline, gradient-filled, rounded) | The one button in `components/buttons.css`; an arrow link for the second action |
+| Card after card after card, or white boxes on navy | Alternate cards, open columns and rows; the ticked list on navy |
 | A button drawn on a poster, flyer, social image or video | No buttons where nothing can be clicked: green band or plain call to action |
 | "Archivo Black" or a generic bold sans for the title | Archivo, weight 900, width 125% |
 | Title centred | Left-aligned on the margin |
@@ -1332,9 +1539,9 @@ Use generated footage only as a clip inside a brand frame, never as the whole pi
 | Too much text, small type | Cut text. Nothing under 4u |
 | Facets under text, or mirrored | Corners only; never rotate or mirror |
 | Gradient lines as dividers, under headings, or on a poster that has facets or bands | One line, on the top edge of a document's content or of an image, on quiet pieces only |
-| Hype and sales talk ("revolutionary", "unlock the future", exclamation marks) | Plain facts and invitations in the voice of `01-brand-core.md` |
+| Hype and sales talk ("revolutionary", "unlock the future", rows of exclamation marks) | Plain facts and invitations in the voice of `01-brand-core.md` |
 | Invented facts: dates, partner names, member numbers, results | Only confirmed facts; `[placeholders]` for the rest |
-| English only, or two languages in one layout | Finnish by default, English as its own version |
+| English only, or two languages in one layout | Finnish and English as separate versions; only the social post has an English line under the Finnish title |
 | Volunteer-fair wording ("Open to everyone", "Volunteers wanted") used as the brand message | That was one campaign. Use the association's own message |
 | Everything animating at once, bouncy easing | One thing at a time, `snap` easing, then hold |
 
@@ -1348,22 +1555,24 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 
 - [ ] **Logo** is the original file, top-left, unstretched, with clear space around it; the right version for its background.
 - [ ] **Colours** are only navy `#013047`, blue `#06547F`, teal `#17B588`, flare green `#1EFD6E`, white `#FEFEFE`. No black, no grey.
-- [ ] **Background is white.** Navy and green appear only as bands.
+- [ ] **Background is white.** Navy and green appear only as bands. The one dark ground is the brochure cover background, on a cover or a closing page.
 - [ ] **Title** is Archivo 900 at width 125%, uppercase, left-aligned, 2–4 words, and ends with the check-mark on the baseline.
 - [ ] **All other text** is Familjen Grotesk (400–700). No third font, no italics.
 - [ ] **Text colours** pass: navy or blue on white, white on navy, navy on green. No green or teal text on white.
 - [ ] **Nothing is rounded, shadowed, glowing or 3D.**
 - [ ] **Graphics are the real files:** check-mark, arrow, facets. Not redrawn, recoloured, mirrored or rotated.
 - [ ] **Facets are in the corners**, never under text, at least one margin away from any letter.
-- [ ] **One look:** facets or bands, not both.
+- [ ] **One look:** facets or bands, not both. Social pictures use the social style; the store's product images are quiet cards.
 - [ ] **Gradient line**, if used: horizontal, blue on the left, on the top edge of the content or of an image, full width, one per page, and not on a piece that has facets or bands.
 - [ ] **One call to action:** the green band, or an Archivo call to action with a QR code or the address. Not two of them.
 - [ ] **No buttons** in print, social images or video. Buttons are only for things that can be clicked.
 - [ ] **Word count:** title, one or two sentences, at most five short bullets per list, one call to action.
 - [ ] **Smallest text** is at least 4u (24 pt on A4, 43 px on a 1080 px image).
 - [ ] **Name** is "Arctic AI Association ry" on first mention, then "Arctic AI"; the address is `arcai.fi`.
-- [ ] **One language** per piece. Finnish by default; the English version is its own file.
-- [ ] **Voice:** plain, concrete, peer to peer. No superlatives, no exclamation marks, no buzzwords, no sales talk.
+- [ ] **One language** per piece; the Finnish and the English version are separate files. Only the social post carries a Finnish title with one English line under it.
+- [ ] **Voice:** warm, plain and concrete. No superlatives, no buzzwords, no sales talk; at most one exclamation mark, in an invitation.
+- [ ] **Wording is the website's:** names, descriptions and calls to action as in `01-brand-core.md`. Nothing from material older than the December 2026 website. No "ecosystem": it is the Arctic AI Alliance.
+- [ ] **Status is honest:** an activity that is not running carries its status label, with the word written out, and is told as a plan.
 - [ ] **Every fact is confirmed:** dates, places, names, partners, numbers. Nothing invented.
 - [ ] **No placeholders left:** QR code, links, dates, `[DRAFT …]` notes.
 - [ ] **Three-second test:** someone who has never seen it understands who it is from and what to do.
@@ -1381,6 +1590,20 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 - [ ] Vertical formats: logo and text between y = 250 and y = 1580.
 - [ ] Alt text written, repeating the words in the image.
 - [ ] No QR code.
+- [ ] LinkedIn and Facebook: the social post (name band, Finnish title with the check-mark, one English line, the veil and the logo at the foot) or the photo overlay. No title on a photograph.
+- [ ] Smallest text 4u; the veil appears once, at the foot.
+
+## Store product image
+
+- [ ] 1200 × 1200 px; white pane, hairline, gradient line on the top edge.
+- [ ] A fee: ticked box, name, the years in blue. An event: the wide date box, name, the theme in blue.
+- [ ] Nothing smaller than 12u; no logo, no aurora, no price, no small print.
+- [ ] Looked at in 220 px: every word can be read.
+
+## Brochure cover
+
+- [ ] The brochure cover background only on the cover and the closing page; inside pages are white.
+- [ ] Negative logo, white text, on-navy check-mark. No facets, bands or gradient line on it.
 
 ## Animation and video
 
@@ -1396,10 +1619,12 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 ## Web
 
 - [ ] Text contrast at least 4.5:1; focus is visible on every interactive element.
-- [ ] Buttons are the `.arcai-btn` component, unmodified; one primary per view; touch targets at least 44 × 44 px.
+- [ ] Buttons are the `.arcai-btn` component, unmodified; one primary per view; touch targets at least 44 × 44 px. Other actions are arrow links. No button that only opens an email.
+- [ ] Cards have the hairline; no boxes in section after section; no white boxes on navy; green once per page.
+- [ ] No dropdown menus.
 - [ ] `prefers-reduced-motion` respected: no animation, aurora as a still.
 - [ ] Works at 360 px width; the title scales down rather than wrapping mid-word.
-- [ ] The aurora sits behind content on white and does not reduce legibility.
+- [ ] The aurora is fixed behind the window, on white, and does not reduce legibility.
 
 ## Hand-over note
 
@@ -1408,6 +1633,320 @@ When you deliver, say in two or three lines:
 1. Which template and which look you used.
 2. Anything you changed from the system, and why.
 3. Anything that is still a placeholder or needs a human decision.
+
+---
+
+# 11 · Web pages
+
+The look of arcai.fi since December 2026. Components: `components/web.css`, with `tokens/tokens.css`, `components/arcai.css`, `components/buttons.css` and `components/aurora.js`. The website's own code is the reference: when a rule here and the site disagree, the site wins and this file is corrected.
+
+What we are after: calm and clear, people first, short sections with room around them, and one look on every page.
+
+## The page from top to bottom
+
+| Part | How it looks |
+|---|---|
+| **Ground** | White. The aurora veils are fixed behind the window, behind the top of the page (`ArcaiAurora.mount('#aurora', { fixed: true })`). They do not scroll with the content and never sit inside a section or a card |
+| **Header** | White, with the gradient line on its top edge. Logo on the left, the menu, and the one button ("Join as a member") on the right |
+| **Menu** | Every top item is a plain link. No dropdowns. Inside a section that has sub-pages, a second row under the header lists that section's pages |
+| **Page opening** | The Archivo title ending in the check-mark, up to 5.5rem, shrinking so its longest line always fits. A long title continues under it in Familjen Grotesk (`.arcai-title-sub`). Then, where the page has them: a status label, one lead sentence, a date box with the facts of an event, one button and arrow links |
+| **Sections** | A heading in Familjen Grotesk 700, one to three short lines, a link. Space above a section: `clamp(3.5rem, 8vw, 6.5rem)` |
+| **Navy band** | The sections that matter most sit on a navy band: a heading and text on one side, the ticked list on the other |
+| **Green band** | One per page: the page's highlight, with a heading, a line or two and an arrow link. It starts at the left edge of the window, ends in the slanted cut and never reaches the right edge |
+| **Closing band** | Navy. The invitation and the button, or the page's main email address in large type on the gradient line |
+| **Footer** | White with a hairline above it. Name, business ID and tagline; contact; channels with their icons; links |
+
+## Building blocks
+
+| Block | Class | Use |
+|---|---|---|
+| Status label | `.arcai-status` | How far along an activity is (`05-graphic-elements.md`) |
+| Button | `.arcai-btn` | The one main action of a view (`08-buttons.md`) |
+| Arrow link | `.arcai-go` | Every other action; the link of a card, column or row |
+| Card | `.arcai-pane` in `.arcai-cards` | A white pane with a hairline. On hover and focus the gradient line draws in along its top edge |
+| Date box | `.arcai-date` | The date of an event, in a card or in the page opening |
+| Open columns | `.arcai-cols` | Two or three items side by side, divided by a line, no boxes |
+| Rows | `.arcai-rows` | A list where each row is one item, often one link |
+| Numbered steps | `.arcai-steps` | How something works, in three to five steps. Outlined number boxes |
+| Table | `.arcai-tbl` | Fees, levels, facts. Thin navy rules, no filled cells |
+| Programme | `.arcai-sched` | The timetable of an event |
+| Timeline | `.arcai-tline` | A few points in time |
+| Ticked list on navy | `.arcai-ticklist` with `.arcai-tickbox` | The large list of a navy band |
+| Check-mark list | `.arcai-ticks` | Lists on white |
+| Tag | `.arcai-tag`, `.arcai-tag--quiet` | The labels of blog posts |
+| Quote | `.arcai-quote` | One sentence set apart, with a teal line on its left |
+| Initials tile | `.arcai-avatar` | A person without a photo: initials on a navy tile with one facet-cut corner |
+| Large address | `.arcai-mail` | The page's main email address in the closing navy band |
+
+## Rules
+
+1. **Cards always carry a hairline** (navy at 12%). No shadows.
+2. **No boxes in section after section.** A page alternates: cards in one section, open columns in the next, rows in the third. Three groups of boxes in a row is one too many.
+3. **On navy, a list is the ticked list.** Never white boxes on navy.
+4. **Green once per page.** The green band is the only large area of flare green; the closing band is navy.
+5. **One button per view.** Further actions are arrow links.
+6. **No button that only opens an email.** A main contact address is set large on the gradient line, with a "Copy address" button.
+7. **Status labels are honest.** Every activity that is not simply running says how far along it is.
+8. **The aurora stays behind the window.** No veils behind single cards or sections.
+9. **Logos in the menu of channels:** Discord, WhatsApp, LinkedIn, Facebook and GitHub links carry their own icons.
+10. **A missing address shows.** A button whose address is not known yet is drawn switched off, never hidden and never linked to nowhere.
+
+## The gradient line on a web page
+
+It still marks the top edge of things. On a web page it also answers the pointer:
+
+| Where | How |
+|---|---|
+| Top of the page | 4 px across the header's top edge. It wipes in from the left when the page opens |
+| Card, row | 4 px along the top edge, drawn in from the left in 500 ms on hover and keyboard focus |
+| Button | 4 px along the bottom edge, always |
+| Large email address | 4 px under the address in the closing navy band; 8 px on hover |
+
+Not as a divider between sections, and not under headings.
+
+## Figures
+
+Diagrams are drawn with navy hairlines and dots in the gradient line's colours, around the logo where the association is the hub (the Alliance figure). Dashed links turn solid for the group that comes forward. Labels in Familjen Grotesk 600. No icons of robots or brains, no boxes with drop shadows, nothing on a strict circle or grid.
+
+## Motion
+
+The rules of `07-motion.md` hold. On the website: the title's lines rise and the check-mark strikes; the navy band wipes in and its boxes are ticked one by one; the green band slides in from the left, slanted end leading; the arrow of its link keeps nudging. Everything else is simply there. With `prefers-reduced-motion` nothing travels.
+
+## Do not
+
+- Add dropdown menus, carousels, pop-ups or cookie walls that cover the page.
+- Round a corner, or lift a card with a shadow.
+- Put text on the aurora without the white ground under it, or tint the page.
+- Use Archivo for section headings, cards, the menu or buttons.
+- Fill the page with stock photos of people, or with decoration between the short sections. The white is meant.
+
+---
+
+# 12 · Social media: LinkedIn and Facebook
+
+The social style, approved by the chair in December 2026. Two pieces: the **social post**, when the picture is made of words, and the **photo overlay**, when it is a photograph.
+
+| | Social post | Photo overlay |
+|---|---|---|
+| Template | `templates/still/social-post.html` | `templates/still/social-overlay.html` |
+| Ready-made | `assets/social/post-base-*.png` (the bare base, without words) | `assets/social/overlay-*.png` (transparent) |
+| Example | `examples/social/social-post-1080x1350.png` | `examples/social/overlay-on-photo-example.png` |
+
+## Sizes
+
+| Size | Use |
+|---|---|
+| **1080 × 1350** (4:5) | The default for a single picture on LinkedIn and Facebook: it takes the most room on a phone |
+| 1080 × 1080 | Square, when a channel or a tool needs it |
+| 1200 × 627 | A picture that travels with a link |
+
+Give the size in the address: `?w=1080&h=1080`, `?w=1200&h=627`. Export PNG, sRGB; `--scale 2` gives a sharper file.
+
+## The social post
+
+One message in the middle of a white picture.
+
+```
+┌──────────────────────────────┐
+│══════════════════════════════│  gradient line
+│   Arctic AI Association ry   │  the name band
+│══════════════════════════════│  gradient line
+│                              │
+│            LIITY             │  title: Finnish, Archivo,
+│         JÄSENEKSI ✓          │  ends in the check-mark
+│                              │
+│  Become a member · arcai.fi  │  one English line, blue
+│                              │
+│~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~│  aurora veil rising to the right
+│                       [logo] │  logo on white, bottom right
+└──────────────────────────────┘
+```
+
+**Head: the name band.** The association's official name, written in full, between two gradient lines. The upper line is the line on the top edge of arcai.fi; the same line closes the band under the name. Class `.arcai-nameband`.
+
+| Measure | Value | On a 1080 px picture |
+|---|---|---|
+| Each gradient line | 0.6u | 6.5 px |
+| Name | Familjen Grotesk 600, navy, 6u, centred | 65 px |
+| Space between the two lines | 11.4u | 123 px |
+
+**Middle: the message.** The title is Finnish: one to three Archivo lines that end in the check-mark, 13.5u on the portrait size (12u square, 9.6u landscape), shrunk if a line is too long. Under it stands one English line in blue, Familjen Grotesk 600, 4.5u (`.arcai-subtitle`). Title and subtitle stand in the middle of the white between the name band and the veil. Everything is centred.
+
+**Foot.** An aurora veil rises from the bottom edge into white, lower on the left and higher on the right, and the logo stands on that white in the bottom-right corner. It is the same foot as the photo overlay.
+
+Rules:
+
+- **One message.** A title of two to four words, and at most one more line. What does not fit goes in the caption of the post.
+- **Finnish is the title, English the subtitle.** This is the one place where two languages share a layout. Leave the English line out when it adds nothing. A picture for an English-only channel may carry an English title and no subtitle.
+- **Nothing smaller than 4u** (43 px on a 1080 px picture), so it reads on a phone.
+- **No facets, no bands, no buttons, no QR codes.** The address is `arcai.fi`, in the subtitle or in the caption.
+- **The veil appears once**, at the foot. Do not add a second one at the top: the top belongs to the name band.
+- Write alt text that repeats the words in the picture.
+
+Make one with words from the address, or edit the template:
+
+```
+node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post.png
+node tools/render-still.mjs "templates/still/social-post.html?w=1080&h=1080&title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post-square.png
+```
+
+**Without the tools:** open `assets/social/post-base-1080x1350.png` (or the square or the link size) in Canva, Google Slides or any image editor and add the words yourself: the title in Archivo Expanded Black, capitals, navy, centred, with `assets/elements/check-mark.svg` after the last word; the English line in Familjen Grotesk 600, blue `#06547F`. Keep both in the middle of the white.
+
+## The photo overlay
+
+A transparent layer for a photograph: the veil rises from the bottom edge into white and the logo stands on the white, bottom right. The rest of the photo is untouched.
+
+- **A photo gets this layer and nothing else.** No title on top of the photo, no name band, no facets, no bands, no filters.
+- Keep faces and anything important out of the **bottom fifth** of the photo: that is where the veil and the logo go.
+- Real people and real events. No stock imagery, no AI-generated people.
+- What the photo shows is told in the caption of the post.
+
+**In Canva, Google Slides or any image editor:** put the photo on the page, put the overlay PNG of the same proportions on top and stretch it to the full size of the photo.
+
+**With the script** (it crops the photo to the size and writes the finished picture):
+
+```
+node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out my-post.png
+node tools/render-still.mjs "templates/still/social-overlay.html?w=1080&h=1080&photo=my-photo.jpg" --out my-post-square.png
+```
+
+Give the photo's path relative to the template, or as a full `file:///` address. Add `&pos=50%2030%` to choose which part of the photo is kept when it is cropped (here: centre, 30% from the top).
+
+## Which piece for which post
+
+| The post | Use |
+|---|---|
+| An invitation, an event, a date, a piece of news | The social post |
+| A photo from an event, of people, of a place | The photo overlay |
+| A link to a page of arcai.fi | The social post at 1200 × 627, or let the page's own preview show |
+| A story or a vertical video cover | `templates/still/social-story-1080x1920.html` and the motion templates (`06-still-media.md`, `07-motion.md`) |
+| A campaign that repeats a printed poster | The poster's own look, from `templates/still/` |
+
+## Captions
+
+- The voice of `01-brand-core.md`: warm, plain, concrete. Say what, when, where and what it costs.
+- A post may carry Finnish first and English after it.
+- Only confirmed facts, as they stand on arcai.fi. A plan is told as a plan.
+- No emoji in the picture; sparingly, if at all, in the caption.
+
+## Do not
+
+- Put a title on a photograph, or the name band on a photograph.
+- Use a dark or night-sky picture, or a photograph of northern lights.
+- Shrink text to make more fit.
+- Redraw the logo, the check-mark or the veil. Use the files and the templates.
+
+---
+
+# 13 · The Holvi store
+
+The association's store, holvi.com/shop/arcticai, sells membership fees, event tickets and other products. Holvi draws the page; three pictures are ours: the banner, the logo tile and the product images.
+
+| Picture | Size | File or template |
+|---|---|---|
+| Banner | 3840 × 700 px | `templates/still/holvi-banner-3840x700.html` |
+| Logo tile | Square, 450 px or more | `assets/logo/png/arctic-ai-logo.png` on white |
+| Product image | 1200 × 1200 px | `templates/still/holvi-product-1200.html` |
+
+## How a product image is built
+
+The store page is already branded by the banner and the logo tile, so **a product image is quiet**. It is one of the cards of arcai.fi: a white pane with a hairline and the gradient line along its top edge. And because Holvi shows it at only **220 px** in the product list, **it has no small print**: every word in it can be read at that size.
+
+| Part | Value | At 220 px |
+|---|---|---|
+| Size | 1200 × 1200 px, square. Holvi never crops it; it shows it at 220 px in the list and up to 1100 px on the product page | |
+| Ground | White `#FEFEFE` | |
+| Hairline | Navy at 12%, 0.5u (6 px) inside the edge | 1 px |
+| Gradient line | Along the top edge, 1.4u (17 px), blue on the left | 3 px |
+| Left margin | 7u (84 px). Everything hangs on it | |
+| Name | Familjen Grotesk 700, sentence case, navy, 15u (180 px), line height 1.02, tracking −0.03em | 33 px |
+| u | 1% of the width: 12 px | |
+
+The name is set like a card title of arcai.fi, not in Archivo: at a given width its letters are almost twice as tall, which is what a 220 px picture needs.
+
+There are two kinds of product image.
+
+### A fee, or any product that is not an event
+
+```
+┌════════════════════════┐  gradient line
+│                        │
+│  ☑                     │  1 the ticked box, 20u wide
+│                        │
+│  Henkilöjäsen          │  2 the name, one or two lines, 15u
+│  2026–2027             │  3 one line in blue, 15u
+│                        │
+└────────────────────────┘
+```
+
+1. **The ticked box**, top left: `assets/elements/check-mark-boxed.svg`, 20u wide.
+2. **The name**: what the product is in the buyer's words, on one or two lines ("Henkilöjäsen", "Opiskelija tai / eläkeläinen").
+3. **One line in blue** `#06547F`, in the same size as the name: the years the fee covers ("2026–2027").
+
+### An event
+
+```
+┌════════════════════════┐  gradient line
+│               ✓        │
+│  ┌───────────┐         │  1 the date box, the whole date on one line
+│  │ 27.1.2027 │         │
+│  └───────────┘         │
+│  Arctic AI             │  2 the event's name, one or two lines, 15u
+│  Night #1              │
+│  First Light           │  3 the theme, blue, 12u
+└────────────────────────┘
+```
+
+1. **The date box**, top left, widened so that the whole date stands in it on one line: "27.1.2027", Familjen Grotesk 700, 13.5u (`.arcai-date--wide`). The check-mark sits on its top-right corner once the date is confirmed; leave it out until then (`&open`).
+2. **The event's name** on one or two lines, 15u.
+3. **The theme** in blue, 12u ("First Light").
+
+### For both
+
+- **Nothing is smaller than 12u** (144 px; 26 px in the product list). There is no third line of small text.
+- **A line that is too long is shortened, not shrunk.** All product images share the same sizes, so the list reads as one series.
+- **Not in the picture:** the logo and the aurora (the page shows them), the price (Holvi shows it), the word "Jäsenmaksu" or "Lippu" (the product's name says it), a web address, a button, a QR code, a description.
+- What does not fit in these lines belongs in the product's **name** and **description**, which Holvi shows beside the picture.
+
+Render one with words from the address (`|` starts a new line, `%23` is the # sign):
+
+```
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out henkilojasen.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Arctic AI|Night %231&sub=First Light&date=27.1.2027" --out arctic-ai-night-1.png
+```
+
+### A product shown by a photograph
+
+When the product is a real thing and the picture is a photograph of it, the picture carries **no words**. The photo fills the square, and its lower part gets the photo overlay of the social style: the veil rising from the bottom edge into white, and the logo on the white (`12-social-media.md`).
+
+```
+node tools/render-still.mjs "templates/still/social-overlay.html?w=1200&h=1200&photo=my-product.jpg" --out product.png
+```
+
+Or lay `assets/social/overlay-1200x1200.png` over the square photo in any image editor. Keep the product out of the bottom fifth of the photo.
+
+## The banner
+
+Holvi crops the uploaded banner to 3840 × 700 px and then cuts it differently on every screen: a wide screen shows almost all of it, a phone only the middle third, and the store's logo tile covers part of it. So **the banner carries no text and no logo**. It is the aurora on white, as behind the top of arcai.fi: the veils hang from the top edge and fade into the white of the store page.
+
+```
+node tools/render-still.mjs templates/still/holvi-banner-3840x700.html --out holvi-banner.png
+```
+
+## The words of a product
+
+- **Name:** what it is, then what tells it apart: "Henkilöjäsenen jäsenmaksu 2026–2027", "Arctic AI Night #1 – First Light, lippu 27.1.2027".
+- **Description:** the facts as they stand on the product's page on arcai.fi, in the voice of `01-brand-core.md`. For an event: what it is in one sentence; time and place; the price and the member price; that everyone needs a ticket; the programme; a link to the event's page.
+- **Member prices:** say that the event is free, or cheaper, for members with the member code they have been given, and that the contact person of a member organisation or of a Node, Hub or Core partner has a code for its people.
+- The store is in Finnish. A product that is open to everyone, such as an event, carries the description in English below the Finnish.
+- Only confirmed facts. A speaker or a title that is not confirmed is "vahvistetaan myöhemmin", not a guess.
+
+## Do not
+
+- Put small text in a product image, or a second line of facts.
+- Use the social post's name band, the veil or the logo in a product image that has words.
+- Use a dark or night-sky picture as the banner or as a product image.
+- Give every product its own look. The series is the brand.
 
 ---
 
@@ -1431,17 +1970,42 @@ When you deliver, say in two or three lines:
   --arcai-text-accent: var(--arcai-blue);   /* sub-headings, links, URLs */
   --arcai-text-on-navy: var(--arcai-white);
   --arcai-focus: var(--arcai-blue);
-  --arcai-rule: rgb(1 48 71 / 0.12);          /* hairlines: navy at 12% */
+  --arcai-rule: rgb(1 48 71 / 0.12);          /* hairlines: navy at 12% (cards, tables) */
+  --arcai-rule-strong: rgb(1 48 71 / 0.25);   /* dividers between open columns and rows: navy at 25% */
   --arcai-text-quiet: rgb(1 48 71 / 0.72);    /* secondary text: navy at 72% (7:1 on white) */
+
+  /* status labels: the steps of the meter that are off */
+  --arcai-status-off: #dbe1e4;                /* navy at 14% on white */
+  --arcai-status-off-on-navy: #406475;        /* white at 25% on navy */
 
   /* gradients */
   --arcai-gradient-line: linear-gradient(90deg, #06547f, #17b588, #1efd6e);
   --arcai-gradient-cta: linear-gradient(90deg, #1efd6e 35%, #17b588 125%);
   --arcai-gradient-navy: linear-gradient(115deg, #013047 55%, #06547f 135%);
+  /* the brochure cover background: the one dark ground. Covers and closing pages of brochures and
+     presentation material only (guidelines/05-graphic-elements.md) */
+  --arcai-cover-ground:
+    linear-gradient(115deg, transparent 30%, rgb(30 253 110 / 0.18) 42%, transparent 55%),
+    linear-gradient(100deg, transparent 45%, rgb(23 181 136 / 0.22) 58%, transparent 70%),
+    radial-gradient(120% 70% at 85% 0%, #0a4f6f 0%, #013047 55%, #001c2b 100%);
 
   /* type */
   --arcai-font-display: 'Archivo', 'Arial Black', sans-serif;                    /* largest titles only */
   --arcai-font-text: 'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;          /* everything else */
+
+  /* web pages: one spacing scale and one type scale, as on arcai.fi */
+  --arcai-s1: 0.5rem;
+  --arcai-s2: 0.75rem;
+  --arcai-s3: 1rem;
+  --arcai-s4: 1.5rem;
+  --arcai-s5: 2rem;
+  --arcai-s6: 3rem;
+  --arcai-s7: 4.5rem;
+  --arcai-sect: clamp(3.5rem, 8vw, 6.5rem);   /* space above a section */
+  --arcai-t-small: 0.9375rem;
+  --arcai-t-lead: clamp(1.1875rem, 1.6vw, 1.375rem);
+  --arcai-t-h3: 1.375rem;
+  --arcai-t-h2: clamp(1.75rem, 3.2vw, 2.5rem);
 
   /* shape */
   --arcai-radius: 0px;
