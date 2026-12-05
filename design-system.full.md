@@ -4,7 +4,7 @@
 
 # Arctic AI design system: start here
 
-You are making something for **Arctic AI Association ry** (Arctic AI, arcai.fi): an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, it helps the Nordics learn AI and use it responsibly, at work and in everyday life. It is an association for people, open to everyone. This package holds everything you need to make web pages, social media, store images, print, brochures and animated material that looks and reads like Arctic AI. Read this page first. It is enough for most jobs; the `guidelines/` files go deeper.
+You are making something for **Arctic AI Association ry** (Arctic AI, arcai.fi): an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, it helps the Nordics learn AI and use it responsibly, at work and in everyday life. It is an association for people, open to everyone. This package holds everything you need to make web pages, social media, store images, print, brochures, the media kit and animated material that looks and reads like Arctic AI. Read this page first. It is enough for most jobs; the `guidelines/` files go deeper.
 
 Version 1.2, 5 December 2026. It carries the look and the wording of the website as rebuilt for its launch on 8 December 2026.
 
@@ -38,7 +38,8 @@ A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a 
 | Product image or banner for the Holvi store | `templates/still/holvi-product-1200.html`, `templates/still/holvi-banner-3840x700.html` | `guidelines/13-holvi-store.md` |
 | Web page or web component | `tokens/tokens.css`, `components/web.css`, `components/arcai.css`, `components/buttons.css`, `components/aurora.js` | `guidelines/11-web-pages.md`, `guidelines/08-buttons.md` |
 | Status label | `.arcai-status` in `components/arcai.css`, `assets/elements/status-*.svg` | `guidelines/05-graphic-elements.md` |
-| Brochure, media kit, presentation | `templates/still/print-a4-brochure-cover.html` for the cover and closing page, white pages between | `guidelines/06-still-media.md` |
+| The media kit, updated | `templates/media-kit/media-kit.html` (Finnish and English in one file), `templates/media-kit/alliance-picture.html` | `guidelines/14-media-kit.md` |
+| Brochure, presentation | `templates/still/print-a4-brochure-cover.html` for the cover and closing page, white pages between | `guidelines/06-still-media.md` |
 | A4 poster, flyer, handout | `templates/still/print-a4-facets.html`, `templates/still/print-a4-bands.html` (the two approved layouts) | `guidelines/06-still-media.md` |
 | Letter, minutes, report, invoice, press release | `templates/still/print-a4-document.html` | `guidelines/06-still-media.md` |
 | Story, Reel cover, vertical image | `templates/still/social-story-1080x1920.html` | `guidelines/06-still-media.md` |
@@ -47,12 +48,15 @@ A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a 
 | Image for an AI image or video generator | Background art only; text and logo are added afterwards | `guidelines/09-working-with-ai-tools.md` |
 | Copy (captions, headlines, posts, emails, product descriptions) | The descriptions, names, headlines and calls to action in `guidelines/01-brand-core.md`, and the facts on arcai.fi | `guidelines/01-brand-core.md` |
 
+**Three jobs come back again and again, and each has a numbered path from "I need a new one" to "it is in use":** a social post (`guidelines/12-social-media.md`), a product image for the Holvi store (`guidelines/13-holvi-store.md`) and an updated media kit (`guidelines/14-media-kit.md`). Follow the steps in order, so that everyone's material comes out the same.
+
 Every template is plain HTML and CSS. Change the words, keep the positions, then render:
 
 ```
 node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post.png
 node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out photo-post.png
-node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out product.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out holvi-tuotekuva-henkilojasen.png
+node tools/render-still.mjs templates/media-kit/media-kit.html --lang en --out "Arctic AI Association ry – media kit 2026-12 EN.pdf"
 node tools/render-still.mjs templates/still/print-a4-bands.html --lang en --out sheet.pdf
 node tools/render-video.mjs templates/motion/story-1080x1920.html --out story.mp4
 ```
@@ -78,7 +82,7 @@ AGENTS.md                  this page
 design-system.full.md      every guideline in one file, to paste or attach to a prompt
 guidelines/                01 brand core · 02 logo · 03 colour · 04 typography · 05 graphic elements
                            06 still media · 07 motion · 08 buttons · 09 working with AI tools · 10 checklist
-                           11 web pages · 12 social media · 13 Holvi store
+                           11 web pages · 12 social media · 13 Holvi store · 14 media kit
 tokens/                    tokens.json · tokens.css · tailwind-theme.css
 assets/logo/               the logo: 4 versions as SVG, PNG in png/ · symbol only
 assets/elements/           check-marks, arrow, gradient line, status meters, QR placeholder
@@ -93,6 +97,8 @@ components/                arcai.css (layout blocks, status label, date box, nam
 templates/still/           social post · photo overlay · Holvi product image and banner · brochure cover
                            the 2 approved A4 layouts · A4 document · 5 older social formats; PNG previews
                            campaign-examples/ holds the volunteer-fair originals (layout reference, not a copy source)
+templates/media-kit/       the association's media kit (7 pages A4, Finnish and English) · the Arctic AI Alliance picture
+                           alliance-net.js draws the Alliance graph for both; PNG previews
 templates/motion/          3 animated formats
 tools/                     render-still.mjs · render-video.mjs · build-bundle.mjs · build-status.mjs
 examples/                  rendered samples: social, holvi, videos
@@ -866,7 +872,8 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 |---|---|---|
 | **LinkedIn and Facebook feed** | 1080 × 1350 (also 1080 × 1080 and 1200 × 627) | **`social-post.html`, or `social-overlay.html` for a photograph: see `12-social-media.md`** |
 | **Holvi store** product image, banner | 1200 × 1200, 3840 × 700 | **`holvi-product-1200.html`, `holvi-banner-3840x700.html`: see `13-holvi-store.md`** |
-| **Brochure, media kit, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
+| **Brochure, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
+| **The media kit** | A4, seven pages | **`templates/media-kit/media-kit.html`: see `14-media-kit.md`** |
 | Feed post that repeats a printed poster, square | 1080 × 1080 | square |
 | Feed post that repeats a printed poster, portrait | 1080 × 1350 | portrait |
 | Carousel slide | 1080 × 1350, same margins on every slide | portrait |
@@ -968,6 +975,7 @@ A brochure, a media kit or a deck has a **cover** and a **closing page** on the 
 - **Inside pages:** white. A page starts with the gradient line across the top of its content, then a heading in Familjen Grotesk 700 and the content: text, check-mark lists, tables with thin navy rules, status labels, at most one navy band. Page number and the name of the piece in a 9 pt footer.
 - On a 16:9 deck the first and the last slide use `assets/backgrounds/brochure-cover-16x9.png`; every slide between them is white.
 - The cover background is not for posters, flyers or social pictures.
+- The association's media kit is a brochure built this way: `templates/media-kit/media-kit.html`, seven pages in Finnish and English. How to update it: `14-media-kit.md`.
 
 ## Documents
 
@@ -1384,6 +1392,15 @@ Use templates/still/holvi-product-1200.html. Show it to me at full size and at 2
 If a line is too long, propose a shorter one instead of smaller type.
 ```
 
+**An updated media kit**
+
+```
+Read guidelines/14-media-kit.md in the Arctic AI design system at <path or URL> and follow its steps.
+Update the media kit with: <what has changed, and where it stands on arcai.fi>.
+Change the Finnish and the English text together and leave everything else as it is.
+Render both PDFs, check every page, and show me the pages you changed.
+```
+
 **An animated story**
 
 ```
@@ -1605,6 +1622,14 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 - [ ] The brochure cover background only on the cover and the closing page; inside pages are white.
 - [ ] Negative logo, white text, on-navy check-mark. No facets, bands or gradient line on it.
 
+## Media kit
+
+- [ ] Every fact stands on arcai.fi or in the association's media information. No sum of money, no partner's name.
+- [ ] Every activity carries the status label it has on arcai.fi.
+- [ ] The Finnish and the English PDF have seven pages each and say the same; nothing is cut off at the foot of a page.
+- [ ] The month on the cover is the month in the file name.
+- [ ] The kit's pages on arcai.fi say the same as the PDFs.
+
 ## Animation and video
 
 - [ ] First and last frames are white with the logo; no dark frames.
@@ -1732,6 +1757,19 @@ The social style, approved by the chair in December 2026. Two pieces: the **soci
 | Ready-made | `assets/social/post-base-*.png` (the bare base, without words) | `assets/social/overlay-*.png` (transparent) |
 | Example | `examples/social/social-post-1080x1350.png` | `examples/social/overlay-on-photo-example.png` |
 
+## Step by step: a new post
+
+The rules for each step are in the sections below.
+
+1. **Choose the piece.** A picture made of words (an invitation, an event, a date, news) is the social post. A photograph gets the photo overlay. See "Which piece for which post".
+2. **Choose the size.** 1080 × 1350, unless the channel or a link needs another ("Sizes").
+3. **Write the words, or choose the photo.** For a post: a Finnish title of two to four words on one to three lines, and one English line or none. For a photo: a real picture of real people or a real event, with nothing important in its bottom fifth.
+4. **Make the picture.** With the tools: the commands under "The social post" and "The photo overlay". Without them: the ready-made PNGs of `assets/social/` in Canva, Google Slides or any image editor, as told in the same sections.
+5. **Check it** with the "Social image" checks of `10-checklist.md`. Then look at it as small as a phone shows it: every word can be read, and the title is as large as in the example. A title that came out smaller has a line that is too long: shorten it.
+6. **Write the alt text.** It repeats the words in the picture. For a photograph it says what the photo shows.
+7. **Write the caption** ("Captions"): what, when, where and what it costs, Finnish first, and the address arcai.fi.
+8. **Post it:** the picture, its alt text and the caption together.
+
 ## Sizes
 
 | Size | Use |
@@ -1790,7 +1828,9 @@ node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&
 node tools/render-still.mjs "templates/still/social-post.html?w=1080&h=1080&title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post-square.png
 ```
 
-**Without the tools:** open `assets/social/post-base-1080x1350.png` (or the square or the link size) in Canva, Google Slides or any image editor and add the words yourself: the title in Archivo Expanded Black, capitals, navy, centred, with `assets/elements/check-mark.svg` after the last word; the English line in Familjen Grotesk 600, blue `#06547F`. Keep both in the middle of the white.
+`|` starts a new line in the title. An empty `&sub=` leaves the English line out.
+
+**Without the tools:** open `assets/social/post-base-1080x1350.png` (or the square or the link size) in Canva, Google Slides or any image editor and add the words yourself: the title in Archivo Expanded Black, capitals, navy, centred, with `assets/elements/check-mark.svg` after the last word; the English line in Familjen Grotesk 600, blue `#06547F`. Keep both in the middle of the white. In Canva or Google Slides, set the page to the picture's size in pixels, let the base fill the whole page, and download the page as a PNG.
 
 ## The photo overlay
 
@@ -1847,6 +1887,26 @@ The association's store, holvi.com/shop/arcticai, sells membership fees, event t
 | Banner | 3840 × 700 px | `templates/still/holvi-banner-3840x700.html` |
 | Logo tile | Square, 450 px or more | `assets/logo/png/arctic-ai-logo.png` on white |
 | Product image | 1200 × 1200 px | `templates/still/holvi-product-1200.html` |
+
+## Step by step: a new product image
+
+The rules for each step are in the sections below.
+
+1. **Choose the kind.** A membership fee, or any product that is not an event: the fee card. An event with a date: the event card. A real thing shown by a photograph: the photo with the overlay, without words.
+2. **Choose the words.** A fee: the name in the buyer's words on one or two lines, and the years it covers. An event: the whole date, the event's name, its theme. Nothing else goes in the picture.
+3. **Name the file** `holvi-tuotekuva-<product>.png`, in lower case, with hyphens and without ä or ö: `holvi-tuotekuva-henkilojasen.png`, `holvi-tuotekuva-arctic-ai-night-1.png`.
+4. **Render it** with your words in the address. The commands of the current series are under "The current series": copy the nearest one and change the words.
+5. **Check it** with the "Store product image" checks of `10-checklist.md`. Then render the same address once more at the size of the store's product list, 220 px, and look at that picture:
+
+   ```
+   node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --scale 0.1834 --out check-220.png
+   ```
+
+   Every word can be read, and no line runs past the right margin. A line that does is shortened, not shrunk.
+6. **Upload** the 1200 px picture as the product's image in the Holvi store.
+7. **Write the product's name and description** by "The words of a product".
+8. **For an event, pass on the address of the ticket page.** When the product is in the store, give its address to whoever maintains arcai.fi. The button on the event's page ("Hanki lippusi", "Get your ticket") leads there, and it stays switched off until it has the address.
+9. **Look at the store** on a computer and on a phone: the new picture stands in the list as one of the series.
 
 ## How a product image is built
 
@@ -1911,8 +1971,8 @@ There are two kinds of product image.
 Render one with words from the address (`|` starts a new line, `%23` is the # sign):
 
 ```
-node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out henkilojasen.png
-node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Arctic AI|Night %231&sub=First Light&date=27.1.2027" --out arctic-ai-night-1.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out holvi-tuotekuva-henkilojasen.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Arctic AI|Night %231&sub=First Light&date=27.1.2027" --out holvi-tuotekuva-arctic-ai-night-1.png
 ```
 
 ### A product shown by a photograph
@@ -1920,7 +1980,7 @@ node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Arcti
 When the product is a real thing and the picture is a photograph of it, the picture carries **no words**. The photo fills the square, and its lower part gets the photo overlay of the social style: the veil rising from the bottom edge into white, and the logo on the white (`12-social-media.md`).
 
 ```
-node tools/render-still.mjs "templates/still/social-overlay.html?w=1200&h=1200&photo=my-product.jpg" --out product.png
+node tools/render-still.mjs "templates/still/social-overlay.html?w=1200&h=1200&photo=my-product.jpg" --out holvi-tuotekuva-my-product.png
 ```
 
 Or lay `assets/social/overlay-1200x1200.png` over the square photo in any image editor. Keep the product out of the bottom fifth of the photo.
@@ -1930,7 +1990,7 @@ Or lay `assets/social/overlay-1200x1200.png` over the square photo in any image 
 Holvi crops the uploaded banner to 3840 × 700 px and then cuts it differently on every screen: a wide screen shows almost all of it, a phone only the middle third, and the store's logo tile covers part of it. So **the banner carries no text and no logo**. It is the aurora on white, as behind the top of arcai.fi: the veils hang from the top edge and fade into the white of the store page.
 
 ```
-node tools/render-still.mjs templates/still/holvi-banner-3840x700.html --out holvi-banner.png
+node tools/render-still.mjs templates/still/holvi-banner-3840x700.html --out holvi-banneri-3840x700.png
 ```
 
 ## The words of a product
@@ -1941,12 +2001,160 @@ node tools/render-still.mjs templates/still/holvi-banner-3840x700.html --out hol
 - The store is in Finnish. A product that is open to everyone, such as an event, carries the description in English below the Finnish.
 - Only confirmed facts. A speaker or a title that is not confirmed is "vahvistetaan myöhemmin", not a guess.
 
+## The current series
+
+The store's five product images come from these commands. To add a product, copy the nearest line and change the words and the file name. When the membership years change, change `sub=` in the four fee lines and render them again.
+
+```
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out holvi-tuotekuva-henkilojasen.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Opiskelija tai|eläkeläinen&sub=2026–2027" --out holvi-tuotekuva-opiskelija-elakelainen.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Pienyritys&sub=2026–2027" --out holvi-tuotekuva-pienyritys.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Yritys tai|yhteisö&sub=2026–2027" --out holvi-tuotekuva-yritys-yhteiso.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Arctic AI|Night %231&sub=First Light&date=27.1.2027" --out holvi-tuotekuva-arctic-ai-night-1.png
+```
+
+The dash between the years is an en dash (–). Add `&open` to an event's address while its date is not confirmed.
+
 ## Do not
 
 - Put small text in a product image, or a second line of facts.
 - Use the social post's name band, the veil or the logo in a product image that has words.
 - Use a dark or night-sky picture as the banner or as a product image.
 - Give every product its own look. The series is the brand.
+
+---
+
+# 14 · The media kit
+
+The association's background paper for the press: seven A4 pages, as one PDF in Finnish and one in English, and as a page of arcai.fi in both languages. It is a brochure (`06-still-media.md`): the cover and the closing page stand on the brochure cover background, and the five pages between them are white.
+
+| Piece | Source | Finished file |
+|---|---|---|
+| Media kit, Finnish | `templates/media-kit/media-kit.html` | `Arctic AI Association ry – mediapaketti YYYY-MM FI.pdf` |
+| Media kit, English | The same file, rendered with `--lang en` | `Arctic AI Association ry – media kit YYYY-MM EN.pdf` |
+| Media kit on the website | A copy of the same file, which the website builds into two pages | `arcai.fi/fi/mediapaketti/`, `arcai.fi/en/media-kit/` |
+| Arctic AI Alliance picture | `templates/media-kit/alliance-picture.html` | `arctic-ai-alliance-fi.png`, `arctic-ai-alliance-en.png`, and both as `.jpg` |
+
+`YYYY-MM` is the month on the cover: `2026-12` for December 2026. The dash in the file name is an en dash (–), as in the kit's title.
+
+## The pages
+
+| Page | Holds | Update it when |
+|---|---|---|
+| 1 Cover | The title, one sentence, the month | Every time: the month |
+| 2 In brief | The short and the longer description; AI literacy in three parts | The descriptions on arcai.fi change |
+| 3 Key facts | Name, mission, founder, board, numbers, who can join, funding; how we work | The board, a number or another fact changes |
+| 4 Activities and dates | Every activity with its status label; the coming dates | An activity starts, gets another status or ends; an event is set, moved or over |
+| 5 Arctic AI Alliance | What it is, whom we look for, how to join; the graph | The Alliance page of arcai.fi changes |
+| 6 Brand | Logo versions, colours, typefaces, the name | The brand changes |
+| 7 Closing page | The media contact, the addresses, the channels | A contact or a channel changes |
+
+Update the kit when it no longer says what arcai.fi and the association's media information say. One changed fact is reason enough.
+
+## The rules of the kit
+
+- **Two sources, nothing else.** Every fact stands on arcai.fi or in the association's media information: the facts the association has confirmed for the press. A fact from anywhere else does not go in.
+- **No amounts of money.** No membership fees and no ticket prices. The kit may say that something is free; it gives no sums.
+- **Partners are not named,** not even as a venue. A place is given by its street address: "Isokatu 56, Oulu".
+- **Only confirmed facts.** A plan is told as a plan, with its condition. Every activity carries the status label it has on the What we do page of arcai.fi.
+- **Finnish and English are separate versions:** two PDFs, never two languages in one.
+- **The brochure cover background stands on the cover and on the closing page only.** Every page between them is white.
+- **Change what has changed.** The rest of the text is approved as it stands: do not reword it.
+
+## Step by step: an updated kit
+
+1. **List what has changed,** and where each change stands: the page of arcai.fi, or the media information. A change without a source does not go in.
+2. **Open `templates/media-kit/media-kit.html`.** Both languages are in this one file, side by side: `<span lang="fi">…</span><span lang="en">…</span>`. Change both in the same edit. Text outside the spans (names, addresses, the business ID) is shared by both versions.
+3. **Take each wording from its own language.** Finnish from the Finnish pages of arcai.fi, English from the English pages. Do not translate one from the other.
+4. **Set the status labels** on pages 4 and 5 as they are on arcai.fi: the number in `style="--v:4"` and the word in both languages.
+
+   | Label | `--v` | Finnish |
+   |---|---|---|
+   | Running | 5 | Käynnissä |
+   | Starting | 4 | Alkamassa |
+   | In preparation | 3 | Valmisteilla |
+   | Planned | 2 | Suunnitteilla |
+   | Blueprint | 1 | Luonnos |
+
+5. **Set the month** on the cover, in both languages ("joulukuu 2026", "December 2026"). Give a number with the day it was counted, as on page 3.
+6. **Render both PDFs** from the root of the design system, with the month in the file names:
+
+   ```
+   node tools/render-still.mjs templates/media-kit/media-kit.html --out "Arctic AI Association ry – mediapaketti 2026-12 FI.pdf"
+   node tools/render-still.mjs templates/media-kit/media-kit.html --lang en --out "Arctic AI Association ry – media kit 2026-12 EN.pdf"
+   ```
+
+7. **Check both PDFs** page by page, with the list below.
+8. **If page 5 changed, change the Alliance picture too** (below).
+9. **Re-render the previews** that stand beside the source:
+
+   ```
+   node tools/render-still.mjs templates/media-kit/media-kit.html --out templates/media-kit/media-kit.png
+   node tools/render-still.mjs templates/media-kit/media-kit.html --lang en --out templates/media-kit/media-kit.en.png
+   ```
+
+10. **Put the kit in use.** The finished PDFs replace the old ones in the association's media bank folder in Google Drive, so that the folder holds one kit in each language. Save the changed source in the design system.
+11. **Bring the change to arcai.fi.** The kit is also a page of the website in both languages, `arcai.fi/fi/mediapaketti/` and `arcai.fi/en/media-kit/`, linked from the "Contact and media" page. The pages are the same document as the PDFs: the website builds them from a copy of this template. When the PDFs are approved, run this in the website's repository, `arctic-ai-ry.github.io` in the same GitHub organisation:
+
+    ```
+    node scripts/sync-media-kit.mjs <path to the design system>
+    ```
+
+    It copies `templates/media-kit/media-kit.html`, `templates/media-kit/alliance-net.js`, `tokens/tokens.css`, `components/arcai.css`, `components/brochure.css` and the logo and check-mark files they use into the site's `src/media-kit/`. Then build the site, look at both pages, and commit. The pages change on arcai.fi when the website is next published.
+
+## Keep the file fit for the website
+
+The website builds its two pages from copies of `media-kit.html` and of the files it uses. So in `media-kit.html`:
+
+- Keep the links to the design system as relative paths of these forms: `../../tokens/…`, `../../components/…`, `../../assets/logo/…`, `../../assets/elements/…`.
+- Keep `alliance-net.js` beside the file.
+- Keep the two languages as `<span lang="fi">` and `<span lang="en">` pairs.
+
+## What to check in the PDF
+
+- **Seven pages** in each PDF.
+- **Nothing is cut off.** A page does not grow: text that does not fit is cut at the bottom edge, or runs into the foot line. Look at the end of every page. Where it is tight, shorten the text; do not shrink the type.
+- **Both languages say the same:** the same facts, numbers and dates on the same pages. No English left in the Finnish kit and no Finnish in the English one, apart from names, addresses and the tagline.
+- **The fonts are in.** The cover title stands in the wide, heavy Archivo. If it does not, the fonts did not load: the templates need a network connection. Render again.
+- **No sum of money and no partner's name.** Search each PDF for "€" and "euro".
+- **Every status label** is the one on arcai.fi today.
+- **The month** on the cover is the month in the file name.
+- **The cover and the closing page** stand on the dark background with the negative logo. Pages 2–6 are white, start with the gradient line and carry their page number in the foot.
+
+## The Arctic AI Alliance picture
+
+The Alliance in one picture, in the bands look. It belongs to the media material. Its words come from the Alliance page of arcai.fi, as do those of page 5 of the kit: when that page changes, change both files. The graph is drawn by `templates/media-kit/alliance-net.js`, for the picture and for page 5 alike; its seven labels are the `labels` list at the end of each HTML file.
+
+Render both languages at 2800 × 2100 px:
+
+```
+node tools/render-still.mjs templates/media-kit/alliance-picture.html --scale 2 --out arctic-ai-alliance-fi.png
+node tools/render-still.mjs templates/media-kit/alliance-picture.html --lang en --scale 2 --out arctic-ai-alliance-en.png
+```
+
+The picture is handed out as PNG and as JPG. Make the JPG from the PNG at the same size, in any image editor or with ffmpeg:
+
+```
+ffmpeg -i arctic-ai-alliance-fi.png -q:v 2 arctic-ai-alliance-fi.jpg
+ffmpeg -i arctic-ai-alliance-en.png -q:v 2 arctic-ai-alliance-en.jpg
+```
+
+Check that every label of the graph is whole and stands clear of the others, that the status label is the Alliance's label on arcai.fi, and that each picture is in one language. The four files replace the old ones in the media bank folder. Then re-render the previews:
+
+```
+node tools/render-still.mjs templates/media-kit/alliance-picture.html --out templates/media-kit/alliance-picture.png
+node tools/render-still.mjs templates/media-kit/alliance-picture.html --lang en --out templates/media-kit/alliance-picture.en.png
+```
+
+## Do not
+
+- Add a fee, a price or any other sum.
+- Name a partner, or give a venue by a partner's name.
+- Tell a plan as decided, or leave an activity without its status label.
+- Use the cover background on a page between the cover and the closing page.
+- Render one language and leave the other as it was.
+- Leave the pages on arcai.fi behind: they are the same document as the PDFs.
+- Rewrite text that has not changed.
 
 ---
 

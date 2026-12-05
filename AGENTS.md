@@ -1,6 +1,6 @@
 # Arctic AI design system: start here
 
-You are making something for **Arctic AI Association ry** (Arctic AI, arcai.fi): an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, it helps the Nordics learn AI and use it responsibly, at work and in everyday life. It is an association for people, open to everyone. This package holds everything you need to make web pages, social media, store images, print, brochures and animated material that looks and reads like Arctic AI. Read this page first. It is enough for most jobs; the `guidelines/` files go deeper.
+You are making something for **Arctic AI Association ry** (Arctic AI, arcai.fi): an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, it helps the Nordics learn AI and use it responsibly, at work and in everyday life. It is an association for people, open to everyone. This package holds everything you need to make web pages, social media, store images, print, brochures, the media kit and animated material that looks and reads like Arctic AI. Read this page first. It is enough for most jobs; the `guidelines/` files go deeper.
 
 Version 1.2, 5 December 2026. It carries the look and the wording of the website as rebuilt for its launch on 8 December 2026.
 
@@ -34,7 +34,8 @@ A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a 
 | Product image or banner for the Holvi store | `templates/still/holvi-product-1200.html`, `templates/still/holvi-banner-3840x700.html` | `guidelines/13-holvi-store.md` |
 | Web page or web component | `tokens/tokens.css`, `components/web.css`, `components/arcai.css`, `components/buttons.css`, `components/aurora.js` | `guidelines/11-web-pages.md`, `guidelines/08-buttons.md` |
 | Status label | `.arcai-status` in `components/arcai.css`, `assets/elements/status-*.svg` | `guidelines/05-graphic-elements.md` |
-| Brochure, media kit, presentation | `templates/still/print-a4-brochure-cover.html` for the cover and closing page, white pages between | `guidelines/06-still-media.md` |
+| The media kit, updated | `templates/media-kit/media-kit.html` (Finnish and English in one file), `templates/media-kit/alliance-picture.html` | `guidelines/14-media-kit.md` |
+| Brochure, presentation | `templates/still/print-a4-brochure-cover.html` for the cover and closing page, white pages between | `guidelines/06-still-media.md` |
 | A4 poster, flyer, handout | `templates/still/print-a4-facets.html`, `templates/still/print-a4-bands.html` (the two approved layouts) | `guidelines/06-still-media.md` |
 | Letter, minutes, report, invoice, press release | `templates/still/print-a4-document.html` | `guidelines/06-still-media.md` |
 | Story, Reel cover, vertical image | `templates/still/social-story-1080x1920.html` | `guidelines/06-still-media.md` |
@@ -43,12 +44,15 @@ A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a 
 | Image for an AI image or video generator | Background art only; text and logo are added afterwards | `guidelines/09-working-with-ai-tools.md` |
 | Copy (captions, headlines, posts, emails, product descriptions) | The descriptions, names, headlines and calls to action in `guidelines/01-brand-core.md`, and the facts on arcai.fi | `guidelines/01-brand-core.md` |
 
+**Three jobs come back again and again, and each has a numbered path from "I need a new one" to "it is in use":** a social post (`guidelines/12-social-media.md`), a product image for the Holvi store (`guidelines/13-holvi-store.md`) and an updated media kit (`guidelines/14-media-kit.md`). Follow the steps in order, so that everyone's material comes out the same.
+
 Every template is plain HTML and CSS. Change the words, keep the positions, then render:
 
 ```
 node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post.png
 node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out photo-post.png
-node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out product.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&sub=2026–2027" --out holvi-tuotekuva-henkilojasen.png
+node tools/render-still.mjs templates/media-kit/media-kit.html --lang en --out "Arctic AI Association ry – media kit 2026-12 EN.pdf"
 node tools/render-still.mjs templates/still/print-a4-bands.html --lang en --out sheet.pdf
 node tools/render-video.mjs templates/motion/story-1080x1920.html --out story.mp4
 ```
@@ -74,7 +78,7 @@ AGENTS.md                  this page
 design-system.full.md      every guideline in one file, to paste or attach to a prompt
 guidelines/                01 brand core · 02 logo · 03 colour · 04 typography · 05 graphic elements
                            06 still media · 07 motion · 08 buttons · 09 working with AI tools · 10 checklist
-                           11 web pages · 12 social media · 13 Holvi store
+                           11 web pages · 12 social media · 13 Holvi store · 14 media kit
 tokens/                    tokens.json · tokens.css · tailwind-theme.css
 assets/logo/               the logo: 4 versions as SVG, PNG in png/ · symbol only
 assets/elements/           check-marks, arrow, gradient line, status meters, QR placeholder
@@ -89,6 +93,8 @@ components/                arcai.css (layout blocks, status label, date box, nam
 templates/still/           social post · photo overlay · Holvi product image and banner · brochure cover
                            the 2 approved A4 layouts · A4 document · 5 older social formats; PNG previews
                            campaign-examples/ holds the volunteer-fair originals (layout reference, not a copy source)
+templates/media-kit/       the association's media kit (7 pages A4, Finnish and English) · the Arctic AI Alliance picture
+                           alliance-net.js draws the Alliance graph for both; PNG previews
 templates/motion/          3 animated formats
 tools/                     render-still.mjs · render-video.mjs · build-bundle.mjs · build-status.mjs
 examples/                  rendered samples: social, holvi, videos

@@ -56,6 +56,14 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 - [ ] The brochure cover background only on the cover and the closing page; inside pages are white.
 - [ ] Negative logo, white text, on-navy check-mark. No facets, bands or gradient line on it.
 
+## Media kit
+
+- [ ] Every fact stands on arcai.fi or in the association's media information. No sum of money, no partner's name.
+- [ ] Every activity carries the status label it has on arcai.fi.
+- [ ] The Finnish and the English PDF have seven pages each and say the same; nothing is cut off at the foot of a page.
+- [ ] The month on the cover is the month in the file name.
+- [ ] The kit's pages on arcai.fi say the same as the PDFs.
+
 ## Animation and video
 
 - [ ] First and last frames are white with the logo; no dark frames.

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic AI Association ry – mediapaketti / media kit</title>
+<script src="../../components/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<link rel="stylesheet" href="../../components/brochure.css">
+<style>
+/* The media kit of Arctic AI Association ry, in Finnish and English (separate versions), seven A4 pages.
+   Every fact is from arcai.fi or from the association's media information. No amounts of money; partners are not named.
+   Both languages stand side by side in this file: change both. Finnish shows by default; --lang en (or ?lang=en) gives English.
+   The website builds the kit's pages on arcai.fi from a copy of this file: keep the ../../ paths, keep alliance-net.js beside it,
+   and keep the two languages as pairs of span elements, one with lang fi and one with lang en.
+   How to update it: guidelines/14-media-kit.md. Render from the root of the design system, with the month of the cover in the file name:
+     node tools/render-still.mjs templates/media-kit/media-kit.html --out "Arctic AI Association ry – mediapaketti 2026-12 FI.pdf"
+     node tools/render-still.mjs templates/media-kit/media-kit.html --lang en --out "Arctic AI Association ry – media kit 2026-12 EN.pdf" */
+html[data-lang="fi"] .cover__title { font-size: 16.4mm; }
+.legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm 5mm; margin: 0 0 6mm; padding: 0; list-style: none; font-size: 9pt; line-height: 1.3; }
+.legend .arcai-status { display: flex; margin-bottom: 1mm; font-size: 9.5pt; }
+.acts td:first-child { width: 43mm; font-weight: 700; }
+.acts td:last-child { width: 32mm; white-space: nowrap; }
+.acts .arcai-status { font-size: 9.5pt; }
+.page table.acts { font-size: 9.5pt; }
+.fig-row { display: grid; grid-template-columns: 92mm 1fr; gap: 0 9mm; align-items: start; margin: 2mm 0 2mm; }
+#net svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--arcai-font-text); }
+.fig-row h2:first-child { margin-top: 2mm; }
+.logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 0 0 3mm; }
+.logos figure, .type figure { margin: 0; }
+.logos .tile { display: grid; place-items: center; height: 30mm; }
+.logos .tile img { width: 27mm; height: auto; }
+.logos figcaption, .type figcaption { margin-top: 1.5mm; font-size: 8.5pt; line-height: 1.3; color: var(--arcai-text-quiet); }
+.logos figcaption b, .type figcaption b { display: block; color: var(--arcai-navy); font-weight: 700; font-size: 9.5pt; }
+.t-white { box-shadow: inset 0 0 0 0.3pt rgb(1 48 71 / 0.35); }
+.t-navy { background: var(--arcai-navy); }
+.t-green { background: var(--arcai-gradient-cta); }
+.t-blue { background: var(--arcai-blue); }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 0 4mm; font-size: 8.5pt; line-height: 1.35; }
+.swatches > div > i { display: block; height: 17mm; margin-bottom: 1.6mm; }
+.swatches > div:last-child > i { box-shadow: inset 0 0 0 0.3pt rgb(1 48 71 / 0.35); }
+.swatches b { display: block; font-size: 9.5pt; }
+.type { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin: 0 0 3mm; }
+.type .sample-a { margin: 0; font-size: 21pt; white-space: nowrap; }
+.type .sample-f { margin: 0; font-weight: 600; font-size: 19pt; line-height: 1.1; letter-spacing: -0.01em; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; margin-top: 11mm; font-size: 11.5pt; line-height: 1.55; }
+.contact-grid h2 { margin: 0 0 1.5mm; font-weight: 700; font-size: 12pt; color: var(--arcai-flare); }
+.contact-grid p { margin: 0 0 5mm; }
+.page--closing .closing__body { top: 74mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 cover ============ -->
+<main class="page page--cover">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo-negative.svg" alt="Arctic AI">
+  <div class="cover__body">
+    <p class="cover__kicker">Arctic AI Association ry</p>
+    <h1 class="arcai-title cover__title"><span lang="fi">Mediapaketti</span><span lang="en">Media<br>kit</span><img class="arcai-tick" src="../../assets/elements/check-mark-on-navy.svg" alt=""></h1>
+    <p class="cover__lead"><span lang="fi">Esittely, faktat, toiminta, Arctic AI Alliance, brändi ja yhteystiedot.</span><span lang="en">Introduction, key facts, activities, the Arctic AI Alliance, brand and contacts.</span></p>
+  </div>
+  <p class="cover__foot"><span>Arctic intelligence –<br>Connecting people and ideas.</span><span style="text-align:right"><span lang="fi">joulukuu 2026</span><span lang="en">December 2026</span><br><b>arcai.fi</b></span></p>
+</main>
+
+<!-- ============ 2 in brief ============ -->
+<section class="page">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <p class="page__kicker">01</p>
+  <h1><span lang="fi">Lyhyesti</span><span lang="en">In brief</span></h1>
+  <p class="lede"><span lang="fi">Riippumaton, voittoa tavoittelematon yhdistys Pohjois-Suomesta. Autamme ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti. Avoin kaikille.</span><span lang="en">An independent, non-profit association from Northern Finland. We help people learn AI and use it responsibly. Open to everyone.</span></p>
+
+  <h2><span lang="fi">Lyhyt kuvaus</span><span lang="en">Short description</span></h2>
+  <p><span lang="fi">Arctic AI Association ry on riippumaton, voittoa tavoittelematon yhdistys, joka on perustettu Oulussa lokakuussa 2026. Alkaen Pohjois-Suomesta autamme Pohjoismaiden ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti niin työssä kuin arjessa. Olemme avoimia kaikille.</span><span lang="en">Arctic AI Association ry is an independent, non-profit association founded in Oulu in October 2026. Starting from Northern Finland, we help the Nordics learn AI and use it responsibly, at work and in everyday life. We are open to everyone.</span></p>
+
+  <h2><span lang="fi">Pidempi kuvaus</span><span lang="en">Longer description</span></h2>
+  <p><span lang="fi">Arctic AI Association ry on Oulussa lokakuussa 2026 perustettu riippumaton, voittoa tavoittelematon yhdistys, joka tulee julkisuuteen 8. joulukuuta 2026. Se haluaa olla ensimmäinen paikka, jonka puoleen kuka tahansa tekoälystä kiinnostunut tai tekoälyn tuomista ongelmista kärsivä voi kääntyä, yrityksistä ja opettajista nuoriin ja ikäihmisiin. Yhdistyksen mukaan tekoälyn perustaitojen tulisi olla jokaisen kansalaistaito: jokaisen tulisi ymmärtää, mitä tekoäly on ja mitä se ei ole, käyttää sitä hyvin ja säilyttää kriittisyys sitä kohtaan. Yhdistyksen mukaan kukaan ei huolehdi tästä nykyään.</span><span lang="en">Arctic AI Association ry is an independent, non-profit association founded in Oulu in October 2026, which goes public on 8 December 2026. It wants to be the first place anyone interested in AI, or struggling with the problems it brings, can turn to, from businesses and teachers to young people and seniors. It holds that everyone should get basic AI skills as a civic skill – understanding what AI is and is not, using it well and staying critical of it – and that no one is taking care of this today.</span></p>
+  <p><span lang="fi">Yhdistys tuo ihmisiä yhteen oppimaan: maksuton avoin ilta kerran kuukaudessa, AI-lounaat ja Arctic AI Night -tapahtumasarja Oulussa sekä verkkoyhteisö Discordissa ja WhatsAppissa. Valmisteilla on Arktista Älyä, koulutusohjelma opettajille, kouluttajille ja työpaikkaohjaajille, ja käynnistymässä on organisaatioiden, yhteisöjen ja verkostojen Arctic AI Alliance. Yhdistyksen unelma on järjestää Pohjoismaiden suurin tekoälytapahtuma, Arctic AI Week 2028. Jäseneksi voi liittyä jokainen, joka hyväksyy yhdistyksen tarkoituksen ja säännöt, henkilönä tai organisaationa.</span><span lang="en">The association brings people together to learn: a free monthly open evening, AI lunches and the Arctic AI Night event series in Oulu, and an online community on Discord and WhatsApp. It is preparing Arctic Intelligence, a training programme for teachers, trainers and workplace mentors, and starting the Arctic AI Alliance of organisations, communities and networks. Its dream is to organise the largest AI event in the Nordic countries, Arctic AI Week 2028. Anyone who accepts its purpose and rules can join, as a person or as an organisation.</span></p>
+
+  <div class="arcai-band">
+    <h2><span lang="fi">Tekoälylukutaito kolmessa osassa</span><span lang="en">AI literacy in three parts</span></h2>
+    <ul class="arcai-checks arcai-checks--boxed">
+      <li><span lang="fi">Ymmärrä, mitä tekoäly on ja mitä se ei ole.<small>Tiedä pääpiirteissään, miten se toimii, mihin se pystyy ja mihin ei.</small></span><span lang="en">Understand what AI is and is not.<small>Know roughly how it works, what it can do and what it cannot.</small></span></li>
+      <li><span lang="fi">Käytä sitä hyvin.<small>Valitse oikea työkalu tehtävään ja osaa saada siitä hyödyllinen lopputulos.</small></span><span lang="en">Use it well.<small>Choose the right tool for the task and know how to get a useful result.</small></span></li>
+      <li><span lang="fi">Säilytä kriittisyys sitä kohtaan.<small>Tekoäly voi olla väärässä ja silti kuulostaa varmalta. Tarkista sen antamat tiedot ja tee päätös itse.</small></span><span lang="en">Stay critical of it.<small>AI can be wrong and still sound sure. Check what it gives you, and make the decision yourself.</small></span></li>
+    </ul>
+  </div>
+
+  <p class="page__foot"><span>Arctic AI Association ry · <span lang="fi">Mediapaketti</span><span lang="en">Media kit</span> · arcai.fi</span><span>2</span></p>
+</section>
+
+<!-- ============ 3 key facts ============ -->
+<section class="page">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <p class="page__kicker">02</p>
+  <h1><span lang="fi">Faktat</span><span lang="en">Key facts</span></h1>
+  <table>
+    <tbody>
+      <tr><th><span lang="fi">Nimi</span><span lang="en">Name</span></th><td><span lang="fi">Arctic AI Association ry, lyhyesti Arctic AI</span><span lang="en">Arctic AI Association ry, Arctic AI for short. "ry" marks a registered Finnish association.</span></td></tr>
+      <tr><th><span lang="fi">Mikä se on</span><span lang="en">What it is</span></th><td><span lang="fi">Riippumaton, voittoa tavoittelematon yhdistys, avoin kaikille</span><span lang="en">An independent, non-profit association, open to everyone</span></td></tr>
+      <tr><th><span lang="fi">Missio</span><span lang="en">Mission</span></th><td><span lang="fi">Alkaen Pohjois-Suomesta autamme Pohjoismaiden ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti niin työssä kuin arjessa.</span><span lang="en">Starting from Northern Finland, we help the Nordics learn AI and use it responsibly, at work and in everyday life.</span></td></tr>
+      <tr><th><span lang="fi">Tunnuslause</span><span lang="en">Tagline</span></th><td>Arctic intelligence – Connecting people and ideas.</td></tr>
+      <tr><th><span lang="fi">Visio</span><span lang="en">Vision</span></th><td><span lang="fi">Revontulten alla kaikki tekoälyihmiset kokoontuvat oppimaan, kasvamaan ja viihtymään.</span><span lang="en">Under the Northern Lights, all AI people come together to learn, grow and enjoy.</span></td></tr>
+      <tr><th><span lang="fi">Perustaja</span><span lang="en">Founder</span></th><td><span lang="fi">Elina Heikkinen, insinööri, joka perusti yhdistyksen yhdessä omistautuneiden ammattilaisten ydinporukan kanssa ja toimii sen hallituksen puheenjohtajana</span><span lang="en">Elina Heikkinen, an engineer, who started the association with a core group of dedicated professionals and chairs its board</span></td></tr>
+      <tr><th><span lang="fi">Perustettu</span><span lang="en">Founded</span></th><td><span lang="fi">14. lokakuuta 2026 Oulussa</span><span lang="en">14 October 2026, in Oulu, Finland</span></td></tr>
+      <tr><th><span lang="fi">Rekisteröity</span><span lang="en">Registered</span></th><td><span lang="fi">Merkitty yhdistysrekisteriin 20. lokakuuta 2026</span><span lang="en">Entered in the Register of Associations on 20 October 2026</span></td></tr>
+      <tr><th><span lang="fi">Y-tunnus</span><span lang="en">Business ID</span></th><td>3663885-8</td></tr>
+      <tr><th><span lang="fi">Kotipaikka</span><span lang="en">Registered office</span></th><td><span lang="fi">Oulu</span><span lang="en">Oulu, Finland</span></td></tr>
+      <tr><th><span lang="fi">Julkinen käynnistys</span><span lang="en">Public launch</span></th><td><span lang="fi">Tiistaina 8. joulukuuta 2026</span><span lang="en">Tuesday 8 December 2026</span></td></tr>
+      <tr><th><span lang="fi">Hallitus</span><span lang="en">Board</span></th><td><span lang="fi">Elina Heikkinen (puheenjohtaja), Janne Ikola (varapuheenjohtaja), Satu Nikula (sihteeri), Teuvo Virsu (rahastonhoitaja), Kari Vierimaa, Pekka Salo ja Petteri Heikkinen (varajäsen)</span><span lang="en">Elina Heikkinen (chair), Janne Ikola (vice chair), Satu Nikula (secretary), Teuvo Virsu (treasurer), Kari Vierimaa, Pekka Salo and Petteri Heikkinen (deputy member)</span></td></tr>
+      <tr><th><span lang="fi">Ennen käynnistystä</span><span lang="en">Before the launch</span></th><td><span lang="fi">Yhteensä 25 jäsentä ja jäsenhakemusta sekä 14 vapaaehtoishakemusta (5. joulukuuta 2026)</span><span lang="en">25 members and membership applications, and 14 volunteer applications (5 December 2026)</span></td></tr>
+      <tr><th><span lang="fi">Kuka voi liittyä</span><span lang="en">Who can join</span></th><td><span lang="fi">Jokainen henkilö tai organisaatio, joka hyväksyy yhdistyksen tarkoituksen ja säännöt. Kokemusta tekoälystä ei tarvita.</span><span lang="en">Any person or organisation that accepts the association's purpose and rules. No AI experience needed.</span></td></tr>
+      <tr><th><span lang="fi">Rahoitus</span><span lang="en">Funding</span></th><td><span lang="fi">Jäsenmaksut, kumppanuudet ja sponsoroinnit, apurahat ja julkinen rahoitus, tapahtumaliput, maksulliset koulutukset ja verkkokaupan tuotteet. Yhdistys ei tavoittele voittoa.</span><span lang="en">Membership fees, partnerships and sponsorships, grants and public funding, event tickets, paid trainings and webstore products. The association does not seek profit.</span></td></tr>
+      <tr><th><span lang="fi">Verkkosivusto</span><span lang="en">Website</span></th><td><span lang="fi">arcai.fi/fi/</span><span lang="en">arcai.fi/en/</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span lang="fi">Miten toimimme</span><span lang="en">How we work</span></h2>
+  <ul class="arcai-checks cols2">
+    <li><span lang="fi"><b>Autamme toisiamme.</b> Tule kysymyksen kanssa, jaa oppimasi.</span><span lang="en"><b>We help each other.</b> Come with a question, share what you have learned.</span></li>
+    <li><span lang="fi"><b>Avoin kaikille.</b> Aloittelijat ja ammattilaiset ovat yhtä tervetulleita.</span><span lang="en"><b>Open to everyone.</b> Beginners and professionals are equally welcome.</span></li>
+    <li><span lang="fi"><b>Puolueeton toimija.</b> Kumppanit saavat näkyvyyttä, eivät koskaan suositustamme.</span><span lang="en"><b>Neutral ground.</b> Partners get visibility, never our endorsement.</span></li>
+    <li><span lang="fi"><b>Teemme, mitä opetamme.</b> Käytämme tekoälyä omassa työssämme ja kerromme, miten.</span><span lang="en"><b>We do what we teach.</b> We use AI in our own work and share how.</span></li>
+  </ul>
+
+  <p class="page__foot"><span>Arctic AI Association ry · <span lang="fi">Mediapaketti</span><span lang="en">Media kit</span> · arcai.fi</span><span>3</span></p>
+</section>
+
+<!-- ============ 4 activities and dates ============ -->
+<section class="page">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <p class="page__kicker">03</p>
+  <h1><span lang="fi">Toiminta ja aikataulu</span><span lang="en">Activities and dates</span></h1>
+  <p class="lede"><span lang="fi">Jokaisella toimintamuodolla on tilamerkintä.</span><span lang="en">Every activity has a label.</span></p>
+  <ul class="legend">
+    <li><span class="arcai-status" style="--v:5"><i aria-hidden="true"></i><span lang="fi">Käynnissä</span><span lang="en">Running</span></span><span lang="fi">Voit osallistua nyt.</span><span lang="en">You can take part now.</span></li>
+    <li><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span><span lang="fi">Alkaa pian.</span><span lang="en">About to begin.</span></li>
+    <li><span class="arcai-status" style="--v:3"><i aria-hidden="true"></i><span lang="fi">Valmisteilla</span><span lang="en">In preparation</span></span><span lang="fi">Työstämme tätä parhaillaan.</span><span lang="en">We are working on it.</span></li>
+    <li><span class="arcai-status" style="--v:2"><i aria-hidden="true"></i><span lang="fi">Suunnitteilla</span><span lang="en">Planned</span></span><span lang="fi">Aiomme toteuttaa tämän vuonna 2027.</span><span lang="en">We intend to do it in 2027.</span></li>
+    <li><span class="arcai-status" style="--v:1"><i aria-hidden="true"></i><span lang="fi">Luonnos</span><span lang="en">Blueprint</span></span><span lang="fi">Idea paperilla, ei vielä päätetty.</span><span lang="en">An idea on paper, not decided yet.</span></li>
+  </ul>
+
+  <table class="acts">
+    <tbody>
+      <tr><td><span lang="fi">AI-lounas</span><span lang="en">AI lunch</span></td><td><span lang="fi">Ihmiset tapaavat lounaan merkeissä Oulussa ja keskustelevat tekoälystä. Avoin kaikille; jokainen maksaa oman lounaansa.</span><span lang="en">People meet over lunch in Oulu and talk about AI. Open to everyone; everyone pays for their own lunch.</span></td><td><span class="arcai-status" style="--v:5"><i aria-hidden="true"></i><span lang="fi">Käynnissä</span><span lang="en">Running</span></span></td></tr>
+      <tr><td><span lang="fi">Discord ja WhatsApp-yhteisö</span><span lang="en">Discord and WhatsApp community</span></td><td><span lang="fi">Kuka tahansa voi liittyä heti ilman jäsenyyttä. Discordissa on suomen- ja englanninkielisiä kanavia; WhatsApp-yhteisö on pääosin suomeksi.</span><span lang="en">Anyone can join straight away, without membership. Discord has Finnish and English channels; the WhatsApp community is mainly in Finnish.</span></td><td><span class="arcai-status" style="--v:5"><i aria-hidden="true"></i><span lang="fi">Käynnissä</span><span lang="en">Running</span></span></td></tr>
+      <tr><td><span lang="fi">Blogi</span><span lang="en">Blog</span></td><td><span lang="fi">Yhdessä kirjoitettu blogi tekoälystä.</span><span lang="en">A blog about AI, written cooperatively.</span></td><td><span class="arcai-status" style="--v:5"><i aria-hidden="true"></i><span lang="fi">Käynnissä</span><span lang="en">Running</span></span></td></tr>
+      <tr><td>AI-Lounge</td><td><span lang="fi">Maksuton avoin ilta kerran kuukaudessa Hemingway's Oulussa. Ensimmäinen järjestetään ke 20. tammikuuta 2027 klo 19.00.</span><span lang="en">A free open evening once a month at Hemingway's Oulu. The first one is on Wed 20 January 2027 at 19:00.</span></td><td><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span></td></tr>
+      <tr><td>Arctic AI Night #1 – First Light</td><td><span lang="fi">Yhdistyksen ensimmäinen avoin tapahtuma: ilta täynnä puheenvuoroja ja verkostoitumista. Ke 27. tammikuuta 2027 klo 17.30–21.00, Isokatu 56, Oulu.</span><span lang="en">The association's first open event: an evening of talks and networking. Wed 27 January 2027, 17:30–21:00, at Isokatu 56, Oulu.</span></td><td><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span></td></tr>
+      <tr><td>Arctic AI Pulse</td><td><span lang="fi">Nimetön kysely kaikille siitä, mitä ihmiset tarvitsevat ja missä tekoäly tuntuu vaikealta. Avoinna käynnistyksestä alkaen.</span><span lang="en">An anonymous survey for everyone on what people need and where AI gets difficult. Open from the launch.</span></td><td><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span></td></tr>
+      <tr><td>Arctic AI Alliance</td><td><span lang="fi">Organisaatiot, yhteisöt ja verkostot, jotka ovat kytkeytyneet meihin ja toisiinsa.</span><span lang="en">Organisations, communities and networks linked with us and with each other.</span></td><td><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span></td></tr>
+      <tr><td><span lang="fi">Arktista Älyä</span><span lang="en">Arctic Intelligence</span></td><td><span lang="fi">Koulutusohjelma heille, jotka opettavat ja ohjaavat muita: opettajille, kouluttajille ja työpaikkaohjaajille. Esikysely avautuu tammikuussa 2027. Ensimmäiset pilottityöpajat keväällä 2027, jos rahoitusta saadaan kerättyä riittävästi.</span><span lang="en">A training programme for the people who teach and guide others: teachers, trainers and workplace mentors. The pre-survey opens in January 2027. The first pilot workshops in spring 2027, if enough funding is secured.</span></td><td><span class="arcai-status" style="--v:3"><i aria-hidden="true"></i><span lang="fi">Valmisteilla</span><span lang="en">In preparation</span></span></td></tr>
+      <tr><td>Arctic AI Week 2028</td><td><span lang="fi">Unelma Pohjoismaiden suurimmasta tekoälytapahtumasta: viikon mittainen tapahtumakokonaisuus Oulussa ja eri puolilla Pohjoismaita keväällä 2028. Lopullinen päätös tehdään, kun mukana on riittävästi järjestäjiä, rahoittajia ja sponsoreita; päivämääriä ja tapahtumapaikkaa ei ole lyöty lukkoon.</span><span lang="en">The dream of the largest AI event in the Nordic countries: a week of events in Oulu and around the Nordics in spring 2028. The final decision is made when enough organisers, funders and sponsors are on board; the dates and the venue are not set.</span></td><td><span class="arcai-status" style="--v:1"><i aria-hidden="true"></i><span lang="fi">Luonnos</span><span lang="en">Blueprint</span></span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span lang="fi">Päivämääriä</span><span lang="en">Dates</span></h2>
+  <table>
+    <tbody>
+      <tr><th><span lang="fi">Ti 8.12.2026</span><span lang="en">Tue 8 December 2026</span></th><td><span lang="fi">Julkinen käynnistys</span><span lang="en">Public launch</span></td></tr>
+      <tr><th><span lang="fi">Ke 20.1.2027 klo 19.00</span><span lang="en">Wed 20 January 2027, 19:00</span></th><td><span lang="fi">Ensimmäinen AI-Lounge, Hemingway's Oulu</span><span lang="en">First AI-Lounge, Hemingway's Oulu</span></td></tr>
+      <tr><th><span lang="fi">Ke 27.1.2027 klo 17.30–21.00</span><span lang="en">Wed 27 January 2027, 17:30–21:00</span></th><td>Arctic AI Night #1 – First Light, Isokatu 56, Oulu</td></tr>
+      <tr><th><span lang="fi">31.3.2027</span><span lang="en">31 March 2027</span></th><td><span lang="fi">Viimeinen päivä hakea jäsenyyttä ja saada Perustajajäsen-titteli</span><span lang="en">Last day to apply for membership and become a Founding Member</span></td></tr>
+    </tbody>
+  </table>
+
+  <p class="page__foot"><span>Arctic AI Association ry · <span lang="fi">Mediapaketti</span><span lang="en">Media kit</span> · arcai.fi</span><span>4</span></p>
+</section>
+
+<!-- ============ 5 alliance ============ -->
+<section class="page">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <p class="page__kicker">04</p>
+  <h1>Arctic AI Alliance</h1>
+  <p><span class="arcai-status" style="--v:4"><i aria-hidden="true"></i><span lang="fi">Alkamassa</span><span lang="en">Starting</span></span></p>
+  <p class="lede"><span lang="fi">Arctic AI Alliance yhdistää organisaatiot, yhteisöt ja verkostot meihin ja toisiinsa. Hyötyjinä ovat jäsenemme, verkostot itse sekä suuri yleisö.</span><span lang="en">The Arctic AI Alliance links organisations, communities and networks with us and with each other. The ones who gain are our members, the networks themselves and the general public.</span></p>
+
+  <div class="fig-row">
+    <div id="net"></div>
+    <div>
+      <h2><span lang="fi">Keitä etsimme</span><span lang="en">Who we are looking for</span></h2>
+      <p><span lang="fi">Muita tekoälyverkostoja ja -yhteisöjä, opiskelijajärjestöjä, kouluja ja korkeakouluja, kirjastoja, julkisia toimijoita, pohjoismaisia verkostoja sekä yhteiskunnalle takaisin antavia yrityksiä.</span><span lang="en">Other AI networks and communities, student organisations, schools and universities, libraries, public bodies, Nordic networks, and companies giving back to the public.</span></p>
+      <p><span lang="fi">Allianssijäsen on aina organisaatio, yhteisö tai verkosto, ei yksityishenkilö.</span><span lang="en">An Alliance associate is always an organisation, a community or a network, not an individual person.</span></p>
+      <h2><span lang="fi">Mitä allianssijäsenyys tarkoittaa</span><span lang="en">What being an Alliance associate means</span></h2>
+      <ul class="arcai-checks">
+        <li><span lang="fi">Näytämme toistemme nimen ja linkin.</span><span lang="en">We show each other's name and link.</span></li>
+        <li><span lang="fi">Edistämme toistemme voittoa tavoittelemattomia palveluita.</span><span lang="en">We promote each other's non-profit services.</span></li>
+        <li><span lang="fi">Voimme toteuttaa jotain yhdessä.</span><span lang="en">We may run something together.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols2">
+    <div>
+      <h2><span lang="fi">Miksi Allianssi</span><span lang="en">Why the Alliance</span></h2>
+      <p><span lang="fi">Monet tahot tarjoavat tekoälytietoa, koulutusta ja maksuttomia palveluita, mutta niitä tarvitsevien on vaikea löytää kaikkea. Mikään yksittäinen paikka ei tuo kaikkea saataville.</span><span lang="en">Many parties offer AI knowledge, education and free services, but the people who need them struggle to find it all. No single place brings everything within their reach.</span></p>
+      <p><span class="arcai-status" style="--v:2"><i aria-hidden="true"></i><span lang="fi">Suunnitteilla</span><span lang="en">Planned</span></span></p>
+      <p><span lang="fi">Rakennamme palvelun, josta ihmiset löytävät tarvitsemansa: tekoälyavusteinen ylläpito ja semanttinen haku, ensisijaisesti avoimesti saatavilla olevat resurssit, ja käyttäjäkokemus, joka suunnitellaan yhdessä tulevien käyttäjien kanssa.</span><span lang="en">We will build a service where people can find what they need: AI-assisted maintenance and semantic search, openly available resources first, and a user experience designed together with its future users.</span></p>
+    </div>
+    <div>
+      <h2><span lang="fi">Näin liitytään</span><span lang="en">How to join</span></h2>
+      <p><span lang="fi">Kirjoittakaa osoitteeseen alliance@arcai.fi. Sovimme allianssin tarkoituksesta ja siitä, miten voimme yhdistää voimamme, ja hallitus hyväksyy liittymisen.</span><span lang="en">Write to alliance@arcai.fi. We agree on the purpose of the alliance and how we can combine our forces, and the board approves.</span></p>
+      <p><span lang="fi">Maksuton: ei rahaa eikä muuta vastiketta. Virallista sopimusta ei tarvita, keskinäinen yhteisymmärrys riittää. Ainoa vaatimus on, että tarjotut resurssit ovat maksuttomia.</span><span lang="en">It costs nothing, in money or in kind. No official contract is required; mutual understanding is enough. The one requirement is that the offered resources are free.</span></p>
+      <p><span lang="fi">Allianssi käynnistyy nyt. Organisaationne voi olla ensimmäisten joukossa.</span><span lang="en">The Alliance is starting now. Your organisation can be among the first.</span></p>
+      <p><a href="mailto:alliance@arcai.fi">alliance@arcai.fi</a> · <span lang="fi">arcai.fi/fi/allianssi/</span><span lang="en">arcai.fi/en/alliance/</span></p>
+    </div>
+  </div>
+
+  <p class="page__foot"><span>Arctic AI Association ry · <span lang="fi">Mediapaketti</span><span lang="en">Media kit</span> · arcai.fi</span><span>5</span></p>
+</section>
+
+<!-- ============ 6 brand ============ -->
+<section class="page">
+  <div class="arcai-gradient-line" aria-hidden="true"></div>
+  <p class="page__kicker">05</p>
+  <h1><span lang="fi">Brändi</span><span lang="en">Brand</span></h1>
+  <p class="lede"><span lang="fi">Käytä logotiedostoja sellaisenaan. Valitse versio taustan mukaan.</span><span lang="en">Use the logo files as they are. Pick the version for the background.</span></p>
+
+  <div class="logos">
+    <figure><div class="tile t-white"><img src="../../assets/logo/arctic-ai-logo.svg" alt=""></div><figcaption><b><span lang="fi">Oletus</span><span lang="en">Default</span></b><span lang="fi">Valkoisille taustoille.</span><span lang="en">For white backgrounds.</span></figcaption></figure>
+    <figure><div class="tile t-navy"><img src="../../assets/logo/arctic-ai-logo-negative.svg" alt=""></div><figcaption><b><span lang="fi">Negatiivi</span><span lang="en">Negative</span></b><span lang="fi">Tummille taustoille.</span><span lang="en">For dark backgrounds.</span></figcaption></figure>
+    <figure><div class="tile t-green"><img src="../../assets/logo/arctic-ai-logo-navy.svg" alt=""></div><figcaption><b><span lang="fi">Yksivärinen, tummansininen</span><span lang="en">One colour, navy</span></b><span lang="fi">Valkoisille taustoille, leimoihin, vihreälle taustapalkille ja hyvin pieniin kokoihin.</span><span lang="en">For white backgrounds, stamps, the green band and very small sizes.</span></figcaption></figure>
+    <figure><div class="tile t-blue"><img src="../../assets/logo/arctic-ai-logo-white.svg" alt=""></div><figcaption><b><span lang="fi">Yksivärinen, valkoinen</span><span lang="en">One colour, white</span></b><span lang="fi">Valokuviin ja voimakkaille väreille.</span><span lang="en">For photos and strong colour.</span></figcaption></figure>
+  </div>
+  <p><span lang="fi">Logot SVG- ja PNG-tiedostoina: <a href="https://arcai.fi/fi/yhteystiedot/">arcai.fi/fi/yhteystiedot/</a></span><span lang="en">The logos as SVG and PNG files: <a href="https://arcai.fi/en/contact/">arcai.fi/en/contact/</a></span></p>
+
+  <h2><span lang="fi">Värit</span><span lang="en">Colours</span></h2>
+  <div class="swatches">
+    <div><i style="background:#013047"></i><b>Navy</b>#013047<br>RGB 1 48 71</div>
+    <div><i style="background:#06547f"></i><b>Blue</b>#06547F<br>RGB 6 84 127</div>
+    <div><i style="background:#17b588"></i><b>Teal</b>#17B588<br>RGB 23 181 136</div>
+    <div><i style="background:#1efd6e"></i><b>Flare green</b>#1EFD6E<br>RGB 30 253 110</div>
+    <div><i style="background:#fefefe"></i><b>White</b>#FEFEFE<br>RGB 254 254 254</div>
+  </div>
+  <p class="note"><span lang="fi">Teksti on tummansinistä (Navy) valkoisella. Kirkas vihreä ja turkoosi eivät ole tekstivärejä valkoisella pohjalla.</span><span lang="en">Text is navy on white. Flare green and teal are never text colours on white.</span></p>
+
+  <h2><span lang="fi">Kirjasintyypit</span><span lang="en">Typefaces</span></h2>
+  <div class="type">
+    <figure><p class="arcai-title sample-a">Arctic AI<img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></p><figcaption><b>Archivo</b><span lang="fi">Suurimmat otsikot: lihavuus 900, leveys 125 %, isot kirjaimet. Otsikko päättyy valintamerkkiin.</span><span lang="en">The largest titles: weight 900, width 125%, capitals. The title ends in the check-mark.</span></figcaption></figure>
+    <figure><p class="sample-f">Connecting people and ideas.</p><figcaption><b>Familjen Grotesk</b><span lang="fi">Kaikki muu teksti, lihavuudet 400–700.</span><span lang="en">Everything else, weights 400–700.</span></figcaption></figure>
+  </div>
+
+  <h2><span lang="fi">Nimi</span><span lang="en">The name</span></h2>
+  <ul class="arcai-checks">
+    <li><span lang="fi"><b>Arctic AI Association ry</b> ensimmäisellä maininnalla, sen jälkeen <b>Arctic AI</b>.</span><span lang="en"><b>Arctic AI Association ry</b> at first mention, <b>Arctic AI</b> after that.</span></li>
+    <li><span lang="fi">Verkkosivusto on <b>arcai.fi</b>, pienin kirjaimin.</span><span lang="en">The website is <b>arcai.fi</b>, in lower case.</span></li>
+    <li><span lang="fi">Tunnuslause on englanniksi myös suomenkielisissä yhteyksissä: Arctic intelligence – Connecting people and ideas.</span><span lang="en">The tagline: Arctic intelligence – Connecting people and ideas.</span></li>
+    <li><span lang="fi">"Arctic intelligence" pienellä i:llä on tunnuslause; koulutusohjelman nimi on Arktista Älyä (englanniksi Arctic Intelligence).</span><span lang="en">"Arctic intelligence" with a small i is the tagline; "Arctic Intelligence" with a capital I is the training programme.</span></li>
+  </ul>
+
+  <p class="page__foot"><span>Arctic AI Association ry · <span lang="fi">Mediapaketti</span><span lang="en">Media kit</span> · arcai.fi</span><span>6</span></p>
+</section>
+
+<!-- ============ 7 contact ============ -->
+<section class="page page--closing">
+  <img class="arcai-logo" src="../../assets/logo/arctic-ai-logo-negative.svg" alt="Arctic AI">
+  <div class="closing__body">
+    <h1 class="closing__title"><span lang="fi">Median yhteyshenkilö</span><span lang="en">Media contact</span></h1>
+    <p class="closing__name">Elina Heikkinen</p>
+    <p class="closing__role"><span lang="fi">perustaja ja hallituksen puheenjohtaja</span><span lang="en">founder and chair of the board</span></p>
+    <a class="closing__mail" href="mailto:puheenjohtaja@arcai.fi">puheenjohtaja@arcai.fi</a>
+    <ul class="closing__lines">
+      <li><b>+358 40 487 9200</b></li>
+    </ul>
+    <div class="contact-grid">
+      <div>
+        <h2><span lang="fi">Yhdistys</span><span lang="en">The association</span></h2>
+        <p><span lang="fi">Yleinen osoite: info@arcai.fi<br>Verkkosivusto: arcai.fi<br>Logot lehdistölle: arcai.fi/fi/yhteystiedot/</span><span lang="en">General address: info@arcai.fi<br>Website: arcai.fi<br>Logos for the press: arcai.fi/en/contact/</span></p>
+        <h2><span lang="fi">Muut osoitteet</span><span lang="en">Other addresses</span></h2>
+        <p><span lang="fi">Jäsenasiat: jasensihteeri@arcai.fi<br>Kumppanit: kumppanit@arcai.fi<br>Arctic AI Alliance: alliance@arcai.fi</span><span lang="en">Members: jasensihteeri@arcai.fi<br>Partners: kumppanit@arcai.fi<br>Arctic AI Alliance: alliance@arcai.fi</span></p>
+      </div>
+      <div>
+        <h2><span lang="fi">Kanavat</span><span lang="en">Channels</span></h2>
+        <p>LinkedIn: linkedin.com/company/arctic-ai-association<br>Facebook: facebook.com/arcticaiassociation<br>GitHub: github.com/arctic-ai-ry<br>Discord: discord.gg/yBsyDP3S3H</p>
+      </div>
+    </div>
+  </div>
+  <p class="cover__foot"><span>Arctic intelligence –<br>Connecting people and ideas.</span><span style="text-align:right">Arctic AI Association ry<br><b>arcai.fi</b></span></p>
+</section>
+
+<script src="alliance-net.js"></script>
+<script>
+  const labels = {
+    fi: [['Muut tekoälyverkostot', 'ja -yhteisöt'], ['Opiskelija-', 'järjestöt'], ['Koulut ja', 'korkeakoulut'], ['Kirjastot'], ['Julkiset toimijat'], ['Pohjoismaiset', 'verkostot'], ['Yhteiskunnalle takaisin', 'antavat yritykset']],
+    en: [['Other AI networks', 'and communities'], ['Student', 'organisations'], ['Schools and', 'universities'], ['Libraries'], ['Public bodies'], ['Nordic', 'networks'], ['Companies giving back', 'to the public']]
+  };
+  ArcaiAllianceNet('#net', labels[document.documentElement.dataset.lang] || labels.fi, '../../assets/logo/arctic-ai-logo.svg');
+</script>
+</body>
+</html>

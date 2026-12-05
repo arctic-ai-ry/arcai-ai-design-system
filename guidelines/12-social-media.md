@@ -8,6 +8,19 @@ The social style, approved by the chair in December 2026. Two pieces: the **soci
 | Ready-made | `assets/social/post-base-*.png` (the bare base, without words) | `assets/social/overlay-*.png` (transparent) |
 | Example | `examples/social/social-post-1080x1350.png` | `examples/social/overlay-on-photo-example.png` |
 
+## Step by step: a new post
+
+The rules for each step are in the sections below.
+
+1. **Choose the piece.** A picture made of words (an invitation, an event, a date, news) is the social post. A photograph gets the photo overlay. See "Which piece for which post".
+2. **Choose the size.** 1080 × 1350, unless the channel or a link needs another ("Sizes").
+3. **Write the words, or choose the photo.** For a post: a Finnish title of two to four words on one to three lines, and one English line or none. For a photo: a real picture of real people or a real event, with nothing important in its bottom fifth.
+4. **Make the picture.** With the tools: the commands under "The social post" and "The photo overlay". Without them: the ready-made PNGs of `assets/social/` in Canva, Google Slides or any image editor, as told in the same sections.
+5. **Check it** with the "Social image" checks of `10-checklist.md`. Then look at it as small as a phone shows it: every word can be read, and the title is as large as in the example. A title that came out smaller has a line that is too long: shorten it.
+6. **Write the alt text.** It repeats the words in the picture. For a photograph it says what the photo shows.
+7. **Write the caption** ("Captions"): what, when, where and what it costs, Finnish first, and the address arcai.fi.
+8. **Post it:** the picture, its alt text and the caption together.
+
 ## Sizes
 
 | Size | Use |
@@ -66,7 +79,9 @@ node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&
 node tools/render-still.mjs "templates/still/social-post.html?w=1080&h=1080&title=Tule|mukaan&sub=Join us · arcai.fi" --scale 2 --out post-square.png
 ```
 
-**Without the tools:** open `assets/social/post-base-1080x1350.png` (or the square or the link size) in Canva, Google Slides or any image editor and add the words yourself: the title in Archivo Expanded Black, capitals, navy, centred, with `assets/elements/check-mark.svg` after the last word; the English line in Familjen Grotesk 600, blue `#06547F`. Keep both in the middle of the white.
+`|` starts a new line in the title. An empty `&sub=` leaves the English line out.
+
+**Without the tools:** open `assets/social/post-base-1080x1350.png` (or the square or the link size) in Canva, Google Slides or any image editor and add the words yourself: the title in Archivo Expanded Black, capitals, navy, centred, with `assets/elements/check-mark.svg` after the last word; the English line in Familjen Grotesk 600, blue `#06547F`. Keep both in the middle of the white. In Canva or Google Slides, set the page to the picture's size in pixels, let the base fill the whole page, and download the page as a PNG.
 
 ## The photo overlay
 

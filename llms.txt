@@ -1,6 +1,6 @@
 # Arctic AI design system
 
-> Brand and design rules, wording, assets, templates and render tools for Arctic AI Association ry (arcai.fi): an independent, non-profit association founded in Oulu in October 2026, which helps people learn AI and use it responsibly, starting from Northern Finland. Finnish and English. Use it to make on-brand web pages, social media, store images, print, brochures and animated material. Start with AGENTS.md. Never redraw the logo or check-mark: use the files. Take facts only from arcai.fi.
+> Brand and design rules, wording, assets, templates and render tools for Arctic AI Association ry (arcai.fi): an independent, non-profit association founded in Oulu in October 2026, which helps people learn AI and use it responsibly, starting from Northern Finland. Finnish and English. Use it to make on-brand web pages, social media, store images, print, brochures, the media kit and animated material. Start with AGENTS.md. Never redraw the logo or check-mark: use the files. Take facts only from arcai.fi.
 
 ## Start here
 
@@ -20,8 +20,9 @@
 - [09 Working with AI tools](guidelines/09-working-with-ai-tools.md): prompts for coding agents, image and video generators
 - [10 Checklist](guidelines/10-checklist.md): checks before publishing
 - [11 Web pages](guidelines/11-web-pages.md): the look of arcai.fi: page anatomy, building blocks, rules
-- [12 Social media](guidelines/12-social-media.md): the social post and the photo overlay for LinkedIn and Facebook
-- [13 Holvi store](guidelines/13-holvi-store.md): how a product image is built, the banner, the words of a product
+- [12 Social media](guidelines/12-social-media.md): the social post and the photo overlay for LinkedIn and Facebook; a new post step by step
+- [13 Holvi store](guidelines/13-holvi-store.md): how a product image is built, the banner, the words of a product; a new product image step by step, and the commands of the current images
+- [14 Media kit](guidelines/14-media-kit.md): the media kit in Finnish and English: its rules, how to update and render it step by step, what to check, its pages on arcai.fi, the Arctic AI Alliance picture
 
 ## Tokens
 
@@ -46,6 +47,8 @@
 - [Holvi store product image 1200 × 1200](templates/still/holvi-product-1200.html)
 - [Holvi store banner 3840 × 700](templates/still/holvi-banner-3840x700.html)
 - [Brochure cover and closing page, A4](templates/still/print-a4-brochure-cover.html)
+- [Media kit, seven A4 pages, Finnish and English](templates/media-kit/media-kit.html)
+- [Arctic AI Alliance picture, 1400 × 1050](templates/media-kit/alliance-picture.html), with its graph drawn by [alliance-net.js](templates/media-kit/alliance-net.js)
 - [Square post 1080 × 1080](templates/still/social-square-1080.html)
 - [Portrait post 1080 × 1350](templates/still/social-portrait-1080x1350.html)
 - [Story 1080 × 1920](templates/still/social-story-1080x1920.html)

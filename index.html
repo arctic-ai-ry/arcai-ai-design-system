@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Arctic AI design system</title>
-<meta name="description" content="Rules, assets, templates and render tools for making Arctic AI Association ry material with AI assistants: web pages, social media, store images, print, brochures and animation.">
+<meta name="description" content="Rules, assets, templates and render tools for making Arctic AI Association ry material with AI assistants: web pages, social media, store images, print, brochures, the media kit and animation.">
 <link rel="icon" href="assets/logo/arctic-ai-symbol.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +94,7 @@ figcaption a { font-weight: 700; }
   <div class="wrap hero__inner">
     <img class="hero__logo" src="assets/logo/arctic-ai-logo.svg" alt="Arctic AI">
     <h1 class="arcai-title hero__title"><span class="row">Design</span><br><span class="row">system<img class="arcai-tick" src="assets/elements/check-mark.svg" alt=""></span></h1>
-    <p class="hero__lead">Everything an AI assistant needs to make Arctic AI material: the look and the words of arcai.fi, social media, store images, print, brochures and animation.</p>
+    <p class="hero__lead">Everything an AI assistant needs to make Arctic AI material: the look and the words of arcai.fi, social media, store images, print, brochures, the media kit and animation.</p>
     <div class="hero__actions">
       <a class="arcai-btn" href="AGENTS.md"><span class="arcai-btn__label">Open AGENTS.md</span><span class="arcai-btn__icon" aria-hidden="true"><svg class="arcai-btn__arrow" viewBox="0 0 64 30"><path d="M0 10.5H40V1L64 15L40 29V19.5H0Z"/></svg></span></a>
       <a class="arcai-btn arcai-btn--quiet" href="design-system.full.md"><span class="arcai-btn__label">All rules in one file</span></a>
@@ -126,7 +126,7 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
 
   <section id="guidelines">
     <h2>Guidelines</h2>
-    <p class="lead">Thirteen short documents, written for AI assistants and readable by people.</p>
+    <p class="lead">Fourteen short documents, written for AI assistants and readable by people. Three of them hold a numbered path for a job that comes back again and again: a social post (12), a product image for the store (13) and an updated media kit (14).</p>
     <ul class="docs">
       <li><a href="AGENTS.md">AGENTS.md</a><small>Start here: the look, the hard rules, which template to use</small></li>
       <li><a href="guidelines/01-brand-core.md">01 Brand core</a><small>Who we are in the website's words: mission, tagline, vision, names, voice, headlines</small></li>
@@ -140,8 +140,9 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
       <li><a href="guidelines/09-working-with-ai-tools.md">09 Working with AI tools</a><small>Prompts for coding agents, image and video generators</small></li>
       <li><a href="guidelines/10-checklist.md">10 Checklist</a><small>Checks before anything is published</small></li>
       <li><a href="guidelines/11-web-pages.md">11 Web pages</a><small>The look of arcai.fi: page anatomy, building blocks, rules</small></li>
-      <li><a href="guidelines/12-social-media.md">12 Social media</a><small>The social post and the photo overlay for LinkedIn and Facebook</small></li>
-      <li><a href="guidelines/13-holvi-store.md">13 Holvi store</a><small>How a product image is built; the banner; the words of a product</small></li>
+      <li><a href="guidelines/12-social-media.md">12 Social media</a><small>The social post and the photo overlay for LinkedIn and Facebook; a new post step by step</small></li>
+      <li><a href="guidelines/13-holvi-store.md">13 Holvi store</a><small>How a product image is built; the banner; the words of a product; a new product image step by step</small></li>
+      <li><a href="guidelines/14-media-kit.md">14 Media kit</a><small>The media kit in Finnish and English: its rules, how to update and render it, what to check, its pages on arcai.fi</small></li>
       <li><a href="llms.txt">llms.txt</a><small>Index for AI crawlers</small></li>
     </ul>
   </section>
@@ -181,6 +182,13 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
       <figure><img class="sheet" src="templates/still/print-a4-brochure-cover.png" alt="Brochure cover on the dark cover background"><figcaption><a href="templates/still/print-a4-brochure-cover.html">Brochure</a><br>Cover, white page, closing page</figcaption></figure>
     </div>
     <figure style="margin-bottom:1.5rem"><img class="sheet" src="templates/still/holvi-banner-3840x700.png" alt="Store banner: the aurora veil hanging from the top edge on white"><figcaption><a href="templates/still/holvi-banner-3840x700.html">Store banner</a>, 3840 × 700</figcaption></figure>
+
+    <h3>The media kit</h3>
+    <div class="grid grid--4 grid--end">
+      <figure><img class="sheet" src="templates/media-kit/media-kit.png" alt="The cover of the media kit on the dark cover background: Mediapaketti"><figcaption><a href="templates/media-kit/media-kit.html">Media kit</a><br>Seven A4 pages, Finnish</figcaption></figure>
+      <figure><img class="sheet" src="templates/media-kit/media-kit.en.png" alt="The cover of the English media kit: Media kit"><figcaption><a href="templates/media-kit/media-kit.html?lang=en">Media kit</a><br>The same file in English</figcaption></figure>
+      <figure><img class="sheet" src="templates/media-kit/alliance-picture.png" alt="The Arctic AI Alliance picture: the title, the graph of the organisations we are looking for, a navy band with two ticked lists and a green band"><figcaption><a href="templates/media-kit/alliance-picture.html">Arctic AI Alliance picture</a><br>1400 × 1050, Finnish and English</figcaption></figure>
+    </div>
 
     <h3>Print, documents and the older social formats</h3>
     <div class="grid grid--6 grid--end">
@@ -276,7 +284,9 @@ If the text does not fit, propose shorter text instead of smaller type.</pre>
     <p class="lead">From a template to a file. Needs Node 22 or newer and Chrome, Chromium or Edge; video also needs ffmpeg.</p>
     <div class="cmd"><pre>node tools/render-still.mjs "templates/still/social-post.html?title=Tule|mukaan&amp;sub=Join us · arcai.fi" --scale 2 --out post.png
 node tools/render-still.mjs "templates/still/social-overlay.html?photo=my-photo.jpg" --out photo-post.png
-node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&amp;sub=2026–2027" --out product.png
+node tools/render-still.mjs "templates/still/holvi-product-1200.html?title=Henkilöjäsen&amp;sub=2026–2027" --out holvi-tuotekuva-henkilojasen.png
+node tools/render-still.mjs templates/media-kit/media-kit.html --out "Arctic AI Association ry – mediapaketti 2026-12 FI.pdf"
+node tools/render-still.mjs templates/media-kit/media-kit.html --lang en --out "Arctic AI Association ry – media kit 2026-12 EN.pdf"
 node tools/render-still.mjs templates/still/print-a4-bands.html --out sheet.pdf
 node tools/render-still.mjs templates/still/print-a4-bands.html --lang en --out sheet-en.pdf
 node tools/render-video.mjs templates/motion/story-1080x1920.html --out story.mp4

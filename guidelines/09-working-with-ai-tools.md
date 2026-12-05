@@ -43,6 +43,15 @@ Use templates/still/holvi-product-1200.html. Show it to me at full size and at 2
 If a line is too long, propose a shorter one instead of smaller type.
 ```
 
+**An updated media kit**
+
+```
+Read guidelines/14-media-kit.md in the Arctic AI design system at <path or URL> and follow its steps.
+Update the media kit with: <what has changed, and where it stands on arcai.fi>.
+Change the Finnish and the English text together and leave everything else as it is.
+Render both PDFs, check every page, and show me the pages you changed.
+```
+
 **An animated story**
 
 ```

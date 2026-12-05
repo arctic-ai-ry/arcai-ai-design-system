@@ -30,7 +30,8 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 |---|---|---|
 | **LinkedIn and Facebook feed** | 1080 × 1350 (also 1080 × 1080 and 1200 × 627) | **`social-post.html`, or `social-overlay.html` for a photograph: see `12-social-media.md`** |
 | **Holvi store** product image, banner | 1200 × 1200, 3840 × 700 | **`holvi-product-1200.html`, `holvi-banner-3840x700.html`: see `13-holvi-store.md`** |
-| **Brochure, media kit, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
+| **Brochure, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
+| **The media kit** | A4, seven pages | **`templates/media-kit/media-kit.html`: see `14-media-kit.md`** |
 | Feed post that repeats a printed poster, square | 1080 × 1080 | square |
 | Feed post that repeats a printed poster, portrait | 1080 × 1350 | portrait |
 | Carousel slide | 1080 × 1350, same margins on every slide | portrait |
@@ -132,6 +133,7 @@ A brochure, a media kit or a deck has a **cover** and a **closing page** on the 
 - **Inside pages:** white. A page starts with the gradient line across the top of its content, then a heading in Familjen Grotesk 700 and the content: text, check-mark lists, tables with thin navy rules, status labels, at most one navy band. Page number and the name of the piece in a 9 pt footer.
 - On a 16:9 deck the first and the last slide use `assets/backgrounds/brochure-cover-16x9.png`; every slide between them is white.
 - The cover background is not for posters, flyers or social pictures.
+- The association's media kit is a brochure built this way: `templates/media-kit/media-kit.html`, seven pages in Finnish and English. How to update it: `14-media-kit.md`.
 
 ## Documents
 
