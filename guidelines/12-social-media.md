@@ -1,12 +1,12 @@
 # 12 · Social media: LinkedIn and Facebook
 
-The social style, approved by the chair in December 2026. Two pieces: the **social post**, when the picture is made of words, and the **photo overlay**, when it is a photograph.
+The social style, approved by the chair in December 2026. Two pieces for posts: the **social post**, when the picture is made of words, and the **photo overlay**, when it is a photograph. A third piece, the **LinkedIn banner**, is the picture across the top of a profile or of the association's page.
 
-| | Social post | Photo overlay |
-|---|---|---|
-| Template | `templates/still/social-post.html` | `templates/still/social-overlay.html` |
-| Ready-made | `assets/social/post-base-*.png` (the bare base, without words) | `assets/social/overlay-*.png` (transparent) |
-| Example | `examples/social/social-post-1080x1350.png` | `examples/social/overlay-on-photo-example.png` |
+| | Social post | Photo overlay | LinkedIn banner |
+|---|---|---|---|
+| Template | `templates/still/social-post.html` | `templates/still/social-overlay.html` | `templates/still/linkedin-banner.html` |
+| Ready-made | `assets/social/post-base-*.png` (the bare base, without words) | `assets/social/overlay-*.png` (transparent) | `assets/social/linkedin-banner-*.png` (finished, with its words) |
+| Example | `examples/social/social-post-1080x1350.png` | `examples/social/overlay-on-photo-example.png` | `templates/still/linkedin-banner.png`, `linkedin-banner.page.png` |
 
 ## Step by step: a new post
 
@@ -103,12 +103,52 @@ node tools/render-still.mjs "templates/still/social-overlay.html?w=1080&h=1080&p
 
 Give the photo's path relative to the template, or as a full `file:///` address. Add `&pos=50%2030%` to choose which part of the photo is kept when it is cropped (here: centre, 30% from the top).
 
+## The LinkedIn banner
+
+The picture across the top of a LinkedIn profile, or of the association's LinkedIn page. It is the social post in a wide, low format, and it is finished as it is: everyone uses the same file.
+
+| | Profile | Page |
+|---|---|---|
+| For | The background picture of a person's own profile | The cover image of the association's LinkedIn page |
+| Size LinkedIn asks for | 1584 × 396 px | 1512 × 256 px |
+| Ready-made, twice that size | `assets/social/linkedin-banner-profile-1584x396.png` | `assets/social/linkedin-banner-page-1512x256.png` |
+| Title | Two lines | One line |
+| Logo | To the right of the title, on white | None: LinkedIn shows the page's own logo beside the picture |
+
+```
+┌──────────────────────────────────────────────────────────┐
+│══════════════════════════════════════════════════════════│  gradient line
+│                       ARCTIC                             │  title: the tagline, Archivo,
+│                   INTELLIGENCE ✓               [logo]    │  ends in the check-mark
+│        Connecting people and ideas · arcai.fi            │  one line, blue
+│  ( )                                                     │  ( ) = the profile picture or
+│~~( )~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~│  the page's logo, laid on by LinkedIn
+└──────────────────────────────────────────────────────────┘
+```
+
+- **Top:** the gradient line of arcai.fi, alone. The name band does not fit a picture this low.
+- **Middle:** the tagline as the title, "Arctic intelligence", ending in the check-mark. Under it one line in blue: "Connecting people and ideas · arcai.fi". The tagline is in English on Finnish material too, so there is one banner for both languages.
+- **Foot:** the veil, low and rising to the right. On the profile size the logo stands above it, beside the title.
+- **The bottom-left corner stays empty.** LinkedIn lays the profile picture, or the page's logo, over it. No words and no logo in the left quarter of the picture.
+- **On the page size the words stand in the middle,** because LinkedIn may trim the sides of a cover image on a small screen.
+- Measures come from the height of the picture: u = 3% of the height.
+
+**To use it:** upload the ready-made file as the background picture of your profile, or as the cover image of the page, and leave LinkedIn's own crop as it is. Then look at the profile or the page on a phone as well: every word is clear of the profile picture or the logo.
+
+Render it again only when the tagline or the address changes:
+
+```
+node tools/render-still.mjs "templates/still/linkedin-banner.html?k=profile" --scale 2 --out assets/social/linkedin-banner-profile-1584x396.png
+node tools/render-still.mjs "templates/still/linkedin-banner.html?k=page" --scale 2 --out assets/social/linkedin-banner-page-1512x256.png
+```
+
 ## Which piece for which post
 
 | The post | Use |
 |---|---|
 | An invitation, an event, a date, a piece of news | The social post |
 | A photo from an event, of people, of a place | The photo overlay |
+| The picture across the top of a LinkedIn profile or of the association's page | The LinkedIn banner |
 | A link to a page of arcai.fi | The social post at 1200 × 627, or let the page's own preview show |
 | A story or a vertical video cover | `templates/still/social-story-1080x1920.html` and the motion templates (`06-still-media.md`, `07-motion.md`) |
 | A campaign that repeats a printed poster | The poster's own look, from `templates/still/` |
@@ -125,4 +165,5 @@ Give the photo's path relative to the template, or as a full `file:///` address.
 - Put a title on a photograph, or the name band on a photograph.
 - Use a dark or night-sky picture, or a photograph of northern lights.
 - Shrink text to make more fit.
+- Put words or the logo in the bottom-left corner of a LinkedIn banner, or make a banner of one's own in place of the ready-made file.
 - Redraw the logo, the check-mark or the veil. Use the files and the templates.

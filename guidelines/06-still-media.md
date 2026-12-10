@@ -16,6 +16,7 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 | `print-a4-document.html` | A4 portrait, two pages | Document with the gradient line | Derived |
 | `social-post.html` | 1080 × 1350, 1080 × 1080, 1200 × 627 px | Social style | **Approved**, December 2026 |
 | `social-overlay.html` | The same three sizes, and 1200 × 1200 | Social style, layer for photographs | **Approved**, December 2026 |
+| `linkedin-banner.html` | 1584 × 396 px (profile), 1512 × 256 px (page) | Social style, wide and low | **Approved**, December 2026 |
 | `holvi-product-1200.html` | 1200 × 1200 px | Store card | **Approved**, December 2026 |
 | `holvi-banner-3840x700.html` | 3840 × 700 px | Aurora on white | Derived |
 | `print-a4-brochure-cover.html` | A4 portrait, cover and closing page | Brochure cover background | Derived; the background is approved |
@@ -29,6 +30,7 @@ Start from a template in `templates/still/`. Each is a plain HTML file with a PN
 | Use | Size | Template to adapt |
 |---|---|---|
 | **LinkedIn and Facebook feed** | 1080 × 1350 (also 1080 × 1080 and 1200 × 627) | **`social-post.html`, or `social-overlay.html` for a photograph: see `12-social-media.md`** |
+| **LinkedIn banner:** a profile's background picture, the page's cover image | 1584 × 396, 1512 × 256 | **`linkedin-banner.html`, ready-made in `assets/social/`: see `12-social-media.md`** |
 | **Holvi store** product image, banner | 1200 × 1200, 3840 × 700 | **`holvi-product-1200.html`, `holvi-banner-3840x700.html`: see `13-holvi-store.md`** |
 | **Brochure, presentation:** cover and closing page | A4, 16:9 | **`print-a4-brochure-cover.html`** |
 | **The media kit** | A4, seven pages | **`templates/media-kit/media-kit.html`: see `14-media-kit.md`** |

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/arcai.css">
+<title>Arctic AI — LinkedIn banner</title>
+<style>
+/* The LinkedIn banner: the picture across the top of a LinkedIn profile or of the association's LinkedIn page.
+   It is the social post in a wide, low format:
+   - Top: the gradient line of arcai.fi. The name band does not fit a picture this low.
+   - Middle: the tagline as the title, in Archivo and ending in the check-mark, and under it one line in blue.
+   - Foot: the aurora veil, low and rising to the right.
+   - The profile size carries the logo, to the right of the title on white. The page size has no logo:
+     LinkedIn shows the page's own logo beside it.
+   The bottom-left corner stays empty: LinkedIn lays the profile picture or the page's logo over it.
+
+   Two sizes, chosen in the address:
+     ?k=profile   1584 × 396   the background picture of a person's profile (default)
+     ?k=page      1512 × 256   the cover image of the association's LinkedIn page
+   Measures come from the height of the picture: u = 3% of the height.
+   Words in the address (| starts a new line):  ?title=Arctic|intelligence&sub=Connecting people and ideas · arcai.fi
+   Render: node tools/render-still.mjs "templates/still/linkedin-banner.html?k=profile" --scale 2 --out linkedin-banner-profile.png
+           node tools/render-still.mjs "templates/still/linkedin-banner.html?k=page" --scale 2 --out linkedin-banner-page.png */
+html, body { margin: 0; background: #cfd6da; }
+.arcai-canvas.arcai-canvas--landscape { --u: calc(var(--h) * 0.03px); }
+.stack { position: absolute; left: var(--left); right: var(--right); top: var(--top); bottom: var(--bottom); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.arcai-title { font-size: calc(var(--u) * var(--title)); }
+.arcai-subtitle { margin-top: calc(var(--u) * var(--gap)); font-size: calc(var(--u) * var(--sub)); line-height: 1.1; white-space: nowrap; }
+/* profile: a title of two lines between the profile picture's corner and the logo */
+[data-kind="profile"] { --left: 29%; --right: 26%; --top: 6%; --bottom: 30%; --title: 6.6; --sub: 3.3; --gap: 1.5; }
+/* page: a title of one line, in the middle so that it survives LinkedIn trimming the sides */
+[data-kind="page"] { --left: 25%; --right: 21%; --top: 7%; --bottom: 31%; --title: 6.8; --sub: 4; --gap: 1.7; }
+</style>
+</head>
+<body>
+<main class="arcai-canvas" id="canvas">
+  <div class="stack">
+    <h1 class="arcai-title"><span id="title">Arctic<br>intelligence</span><img class="arcai-tick" src="../../assets/elements/check-mark.svg" alt=""></h1>
+    <p class="arcai-subtitle" id="sub">Connecting people and ideas · arcai.fi</p>
+  </div>
+  <div class="arcai-gradient-line"></div>
+</main>
+<script src="../../components/aurora.js"></script>
+<script src="../../components/social.js"></script>
+<script>
+  const canvas = document.getElementById('canvas');
+  const kinds = {
+    profile: { w: 1584, h: 396, foot: { tilt: -2.6, glowBottom: 0, glowHeight: 64, yl: 95, yr: 77, logo: 23, logoBottom: 12.6, t: 6 } },
+    page: { w: 1512, h: 256, title: 'Arctic intelligence', foot: { tilt: -2.2, glowBottom: 0, glowHeight: 66, yl: 96, yr: 74, logo: 0, t: 7 } }
+  };
+  const kind = kinds[ArcaiSocial.param('k')] ? ArcaiSocial.param('k') : 'profile';
+  const set = kinds[kind];
+  canvas.dataset.kind = kind;
+  canvas.dataset.w = set.w;
+  canvas.dataset.h = set.h;
+  ArcaiSocial.size(canvas);
+  if (set.title) document.getElementById('title').textContent = set.title;
+  ArcaiSocial.text('title', document.getElementById('title'));
+  ArcaiSocial.text('sub', document.getElementById('sub'));
+  ArcaiSocial.foot(canvas, '../../assets/logo/arctic-ai-logo.svg', set.foot);
+  // the words and the line stay on top of the veil
+  canvas.append(canvas.querySelector('.stack'), canvas.querySelector('.arcai-gradient-line'));
+  window.arcaiReady = document.fonts.ready.then(() => {
+    ArcaiSocial.fit(canvas.querySelector('.arcai-title'), canvas.querySelector('.stack').clientWidth);
+  });
+</script>
+</body>
+</html>

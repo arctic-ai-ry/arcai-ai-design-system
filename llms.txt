@@ -20,7 +20,7 @@
 - [09 Working with AI tools](guidelines/09-working-with-ai-tools.md): prompts for coding agents, image and video generators
 - [10 Checklist](guidelines/10-checklist.md): checks before publishing
 - [11 Web pages](guidelines/11-web-pages.md): the look of arcai.fi: page anatomy, building blocks, rules
-- [12 Social media](guidelines/12-social-media.md): the social post and the photo overlay for LinkedIn and Facebook; a new post step by step
+- [12 Social media](guidelines/12-social-media.md): the social post and the photo overlay for LinkedIn and Facebook; a new post step by step; the LinkedIn banner for a profile and for the page
 - [13 Holvi store](guidelines/13-holvi-store.md): how a product image is built, the banner, the words of a product; a new product image step by step, and the commands of the current images
 - [14 Media kit](guidelines/14-media-kit.md): the media kit in Finnish and English: its rules, how to update and render it step by step, what to check, its pages on arcai.fi, the Arctic AI Alliance picture
 
@@ -34,7 +34,7 @@
 
 - [arcai.css](components/arcai.css): canvas, title, check lists, bands, QR tile, facet placement, status label, date box, name band, brochure cover
 - [web.css](components/web.css): web pages: arrow link, cards, open columns, rows, steps, tables, navy and green bands as sections
-- [social.js](components/social.js): the foot of the social post and of the photo overlay
+- [social.js](components/social.js): the foot of the social post, of the photo overlay and of the LinkedIn banner
 - [buttons.css](components/buttons.css): the button: navy block, gradient line, a green flood sweeps in on hover
 - [aurora.js](components/aurora.js): the animated aurora veils from arcai.fi
 - [motion.js](components/motion.js): timeline and animation presets (rise, strike, bandIn, slideIn, crystallise …)
@@ -44,6 +44,7 @@
 
 - [Social post for LinkedIn and Facebook, 1080 × 1350 / 1080 × 1080 / 1200 × 627](templates/still/social-post.html)
 - [Photo overlay for social media, the same sizes and 1200 × 1200](templates/still/social-overlay.html)
+- [LinkedIn banner: profile 1584 × 396, page 1512 × 256](templates/still/linkedin-banner.html)
 - [Holvi store product image 1200 × 1200](templates/still/holvi-product-1200.html)
 - [Holvi store banner 3840 × 700](templates/still/holvi-banner-3840x700.html)
 - [Brochure cover and closing page, A4](templates/still/print-a4-brochure-cover.html)
@@ -70,6 +71,7 @@
 - Status meters: [Running](assets/elements/status-5-running.svg), [Starting](assets/elements/status-4-starting.svg), [In preparation](assets/elements/status-3-in-preparation.svg), [Planned](assets/elements/status-2-planned.svg), [Blueprint](assets/elements/status-1-blueprint.svg); each also as `-on-navy.svg`
 - Social post base: [1080 × 1350](assets/social/post-base-1080x1350.png), [1080 × 1080](assets/social/post-base-1080x1080.png), [1200 × 627](assets/social/post-base-1200x627.png)
 - Photo overlay: [1080 × 1350](assets/social/overlay-1080x1350.png), [1080 × 1080](assets/social/overlay-1080x1080.png), [1200 × 627](assets/social/overlay-1200x627.png), [1200 × 1200](assets/social/overlay-1200x1200.png)
+- LinkedIn banner, finished: [profile](assets/social/linkedin-banner-profile-1584x396.png), [page](assets/social/linkedin-banner-page-1512x256.png)
 - Brochure cover background: [A4](assets/backgrounds/brochure-cover-a4.png), [A4 landscape](assets/backgrounds/brochure-cover-a4-landscape.png), [16:9](assets/backgrounds/brochure-cover-16x9.png)
 - [Facets top-right](assets/facets/facets-top-right.svg), [bottom-right](assets/facets/facets-bottom-right.svg), [right edge](assets/facets/facets-right-edge.svg), [A4 full](assets/facets/facets-a4-full.svg)
 

@@ -2,8 +2,12 @@
  *  Needs aurora.js loaded first.
  *
  *  ArcaiSocial.size(canvas)            reads ?w=&h= from the address (default 1080 × 1350) and sets the canvas
- *  ArcaiSocial.foot(canvas)             the veil that rises from the bottom edge into white, with the logo
+ *  ArcaiSocial.foot(canvas, logo)       the veil that rises from the bottom edge into white, with the logo
  *                                       on the white in the bottom-right corner (the photo overlay's foot)
+ *  ArcaiSocial.foot(canvas, logo, set)  the same with other measures, for a format the three shapes do not
+ *                                       cover (the LinkedIn banner): any of tilt, glowBottom, glowHeight, yl, yr,
+ *                                       logo (width in u; 0 leaves the logo out), logoBottom (in u) and
+ *                                       t (which moment of the veil is drawn)
  *  ArcaiSocial.fit(el, maxWidth)        shrinks a title so that its longest line fits
  *  ArcaiSocial.text('t1', el)           fills an element from an address parameter, when it is given
  */
@@ -24,13 +28,16 @@
 
   /** The foot of a picture: a veil rising from the bottom edge into white, low on the left and rising
    *  to the right, and the logo on the white. Proportions as in the photo overlay. */
-  function foot(canvas, logoSrc) {
+  function foot(canvas, logoSrc, own) {
     var w = Number(canvas.style.getPropertyValue('--w')), h = Number(canvas.style.getPropertyValue('--h'));
     var set = w / h > 1.3
       ? { tilt: -3.5, glowBottom: 0, glowHeight: 56, yl: 93.5, yr: 75.5, logo: 18 }
       : w / h > 0.9
         ? { tilt: -6, glowBottom: -1, glowHeight: 46, yl: 94, yr: 79, logo: 19 }
         : { tilt: -7, glowBottom: -1, glowHeight: 40, yl: 94.5, yr: 82.5, logo: 19 };
+    set.logoBottom = 3.6;
+    set.t = 6.3;
+    Object.keys(own || {}).forEach(function (k) { set[k] = own[k]; });
     Object.keys(set).forEach(function (k) { set[k] = num(k, set[k]); });
     var d = set.yl - set.yr;
     var glow = document.createElement('div');
@@ -48,15 +55,16 @@
     var logo = document.createElement('img');
     logo.src = logoSrc;
     logo.alt = 'Arctic AI';
-    logo.style.cssText = 'position:absolute;right:calc(var(--u) * 4.2);bottom:calc(var(--u) * 3.6);width:calc(var(--u) * ' + set.logo + ');height:auto';
-    canvas.append(glow, base, logo);
+    logo.style.cssText = 'position:absolute;right:calc(var(--u) * 4.2);bottom:calc(var(--u) * ' + set.logoBottom + ');width:calc(var(--u) * ' + set.logo + ');height:auto';
+    canvas.append(glow, base);
+    if (set.logo > 0) canvas.append(logo);
     root.ArcaiAurora.mount(glow, {
       curtains: [
         { hue: 146, y: 0.03, speed: 0.22, alpha: 0.80, depth: 0.25 },
         { hue: 163, y: 0.10, speed: 0.16, alpha: 0.62, depth: 0.22 },
         { hue: 198, y: 0.06, speed: 0.13, alpha: 0.50, depth: 0.25 }
       ],
-      time: num('t', 6.3), blur: Math.round(Math.min(w, h) / 90), interactive: false
+      time: set.t, blur: Math.round(Math.min(w, h) / 90), interactive: false
     });
   }
 

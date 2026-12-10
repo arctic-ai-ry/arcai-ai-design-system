@@ -106,6 +106,7 @@ A thin horizontal line, blue → teal → flare. **It marks the top edge of some
 | **Table**, only on a page that has no other line (a schedule, a price list) | On top of the table, in place of a filled header row |
 | **Card** (a web card on hover; a product image in the store) | Along the top edge of the card |
 | **Name band** of a social picture | Twice: on the top edge, and again under the name |
+| **LinkedIn banner** | On the top edge, alone: the picture is too low for the name band |
 
 Drawing it:
 
@@ -135,7 +136,7 @@ Three soft, blurred veils of green, teal and blue light that drift slowly on whi
 
 - Always on white, always behind content, always soft. It is the one soft element in a sharp system.
 - It belongs to screens. In print use facets or bands instead. A still frame of the veils (`assets/aurora/`) may be used as a quiet backdrop for a slide or a video poster frame.
-- **In a social picture** one veil rises from the bottom edge into white, with the logo on that white: the foot of the social post and of the photo overlay (`12-social-media.md`). It appears once in a picture, at the foot, never repeated at the top.
+- **In a social picture** one veil rises from the bottom edge into white, with the logo on that white: the foot of the social post and of the photo overlay (`12-social-media.md`). It appears once in a picture, at the foot, never repeated at the top. On the LinkedIn banner the same veil lies lower and flatter, and the logo of the profile size stands above it, beside the title.
 - Do not combine veils and facets in one layout unless the facets are only the logo itself.
 
 ## Status label

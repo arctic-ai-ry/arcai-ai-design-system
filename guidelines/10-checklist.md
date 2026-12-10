@@ -43,6 +43,7 @@ Go through this for every piece. If an answer is "no", fix it or say so in your 
 - [ ] No QR code.
 - [ ] LinkedIn and Facebook: the social post (name band, Finnish title with the check-mark, one English line, the veil and the logo at the foot) or the photo overlay. No title on a photograph.
 - [ ] Smallest text 4u; the veil appears once, at the foot.
+- [ ] LinkedIn banner: the ready-made file for the profile or for the page, uploaded as it is; nothing in its bottom-left corner.
 
 ## Store product image
 

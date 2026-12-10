@@ -31,6 +31,7 @@ A **white** page. **Navy** type. One huge, wide, uppercase title that ends in a 
 |---|---|---|
 | LinkedIn or Facebook picture made of words | `templates/still/social-post.html`, or the bare base in `assets/social/post-base-*.png` | `guidelines/12-social-media.md` |
 | LinkedIn or Facebook picture that is a photograph | `templates/still/social-overlay.html`, or `assets/social/overlay-*.png` | `guidelines/12-social-media.md` |
+| Banner across the top of a LinkedIn profile or of the association's LinkedIn page | The ready-made `assets/social/linkedin-banner-*.png`; `templates/still/linkedin-banner.html` | `guidelines/12-social-media.md` |
 | Product image or banner for the Holvi store | `templates/still/holvi-product-1200.html`, `templates/still/holvi-banner-3840x700.html` | `guidelines/13-holvi-store.md` |
 | Web page or web component | `tokens/tokens.css`, `components/web.css`, `components/arcai.css`, `components/buttons.css`, `components/aurora.js` | `guidelines/11-web-pages.md`, `guidelines/08-buttons.md` |
 | Status label | `.arcai-status` in `components/arcai.css`, `assets/elements/status-*.svg` | `guidelines/05-graphic-elements.md` |
@@ -85,12 +86,13 @@ assets/elements/           check-marks, arrow, gradient line, status meters, QR 
 assets/facets/             the approved facet clusters (SVG)
 assets/aurora/             still frames of the aurora veils (PNG, transparent)
 assets/social/             the bare base of the social post, and the photo overlay (PNG, 3 sizes; overlay also 1200 × 1200)
+                           the finished LinkedIn banner (PNG: profile, page)
 assets/backgrounds/        the brochure cover background (PNG: A4, A4 landscape, 16:9)
 components/                arcai.css (layout blocks, status label, date box, name band, cover) · web.css (web pages) · brochure.css (A4 brochure pages)
-                           buttons.css (the button) · aurora.js (the veils) · social.js (social post and overlay)
+                           buttons.css (the button) · aurora.js (the veils) · social.js (social post, overlay, LinkedIn banner)
                            motion.js (timeline + signature moves) · lang.js (Finnish / English switch)
                            aurora-still.html · cover-still.html (one frame at any size)
-templates/still/           social post · photo overlay · Holvi product image and banner · brochure cover
+templates/still/           social post · photo overlay · LinkedIn banner · Holvi product image and banner · brochure cover
                            the 2 approved A4 layouts · A4 document · 5 older social formats; PNG previews
                            campaign-examples/ holds the volunteer-fair originals (layout reference, not a copy source)
 templates/media-kit/       the association's media kit (7 pages A4, Finnish and English) · the Arctic AI Alliance picture

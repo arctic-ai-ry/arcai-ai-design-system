@@ -44,9 +44,9 @@ Three things are made again and again. Each has a numbered path from "I need a n
 | `design-system.full.md` | Every guideline in one file |
 | `guidelines/` | Fourteen short documents: brand core, logo, colour, typography, graphic elements, still media, motion, buttons, AI tools, checklist, web pages, social media, Holvi store, media kit |
 | `tokens/` | Colours, type, layout and motion values as JSON, CSS variables and a Tailwind theme |
-| `assets/` | Logo (SVG, PNG), check-marks, arrow, gradient line, status meters, facet clusters, aurora stills, the social post base and photo overlay, the brochure cover background |
-| `components/` | `arcai.css` (layout blocks, status label, date box, name band), `web.css` (web pages), `brochure.css` (A4 brochure pages), `buttons.css` (the button), `aurora.js` (the animated aurora), `social.js` (social post and overlay), `motion.js` (animation presets), `lang.js` (language switch) |
-| `templates/still/` | The social post and the photo overlay, the Holvi product image and banner, the brochure cover, the two approved A4 layouts, an A4 document, and five older social formats |
+| `assets/` | Logo (SVG, PNG), check-marks, arrow, gradient line, status meters, facet clusters, aurora stills, the social post base and photo overlay, the finished LinkedIn banner, the brochure cover background |
+| `components/` | `arcai.css` (layout blocks, status label, date box, name band), `web.css` (web pages), `brochure.css` (A4 brochure pages), `buttons.css` (the button), `aurora.js` (the animated aurora), `social.js` (social post, overlay and LinkedIn banner), `motion.js` (animation presets), `lang.js` (language switch) |
+| `templates/still/` | The social post and the photo overlay, the LinkedIn banner, the Holvi product image and banner, the brochure cover, the two approved A4 layouts, an A4 document, and five older social formats |
 | `templates/media-kit/` | The association's media kit, seven A4 pages in Finnish and English, and the Arctic AI Alliance picture |
 | `templates/motion/` | Three animated formats (story, square, landscape) |
 | `tools/` | Scripts that turn a template into a PNG, PDF, MP4 or GIF |
@@ -86,6 +86,7 @@ You can also simply open any template in a browser to look at it. The templates 
 | The look of arcai.fi, December 2026: status labels, cards with a hairline, date box, arrow link, navy and green bands as sections, the button's hover | `components/web.css`, a port of the website's own styles |
 | The wording of arcai.fi, December 2026: mission, tagline, vision, names, calls to action | The copy in the templates, taken from the website |
 | The social style, December 2026: the social post (name band, Finnish title, English line, veil and logo at the foot) and the photo overlay | |
+| The LinkedIn banner, December 2026: the profile size and the page size | |
 | The Holvi product image, December 2026: the fee card and the event card | |
 | The brochure cover background, from the first media kit, for covers and closing pages | |
 | The media kit and the Arctic AI Alliance picture, December 2026 | |
@@ -105,7 +106,7 @@ The folder is a static site. Upload it as it is (for example to GitHub Pages) an
 - After editing any guideline, rebuild the one-file version: `node tools/build-bundle.mjs`.
 - After editing a template, re-render its preview: `node tools/render-still.mjs templates/still/<name>.html --out templates/still/<name>.png`.
 - **The website leads.** When the look or the wording of arcai.fi changes, bring the change here: `components/web.css` for the look, `guidelines/01-brand-core.md` for the words.
-- The status meters are generated: `node tools/build-status.mjs`. The social bases and overlays in `assets/social/` are rendered from `templates/still/social-post.html?blank` and `social-overlay.html`; the brochure backgrounds from `components/cover-still.html`.
+- The status meters are generated: `node tools/build-status.mjs`. The social bases and overlays in `assets/social/` are rendered from `templates/still/social-post.html?blank` and `social-overlay.html`, the LinkedIn banners from `templates/still/linkedin-banner.html` at `--scale 2`; the brochure backgrounds from `components/cover-still.html`.
 - `print-a4-facets.html` and `print-a4-bands.html` are the two approved layouts with the association's own content. The volunteer-fair originals are in `templates/still/campaign-examples/`; their generator scripts (`build.mjs`) are in `volunteer_recruitment_A4_pamphlets/`.
 - The print and story templates have Finnish and English text side by side (`<span lang="fi">`, `<span lang="en">`). Change both, and re-render both previews (`--lang en` for the `.en.png`).
 - The media kit follows arcai.fi: when a fact, an activity's status, an event or a contact changes, update it by the steps in `guidelines/14-media-kit.md`: the PDFs, the previews, and the kit's pages on arcai.fi.
