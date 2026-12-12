@@ -6,7 +6,7 @@ The association's background paper for the press: seven A4 pages, as one PDF in 
 |---|---|---|
 | Media kit, Finnish | `templates/media-kit/media-kit.html` | `Arctic AI Association ry – mediapaketti YYYY-MM FI.pdf` |
 | Media kit, English | The same file, rendered with `--lang en` | `Arctic AI Association ry – media kit YYYY-MM EN.pdf` |
-| Media kit on the website | A copy of the same file, which the website builds into two pages | `arcai.fi/fi/mediapaketti/`, `arcai.fi/en/media-kit/` |
+| Media kit on the website | A copy of the same file, which the website builds into two pages | `arcai.fi/mediapaketti/`, `arcai.fi/en/media-kit/` |
 | Arctic AI Alliance picture | `templates/media-kit/alliance-picture.html` | `arctic-ai-alliance-fi.png`, `arctic-ai-alliance-en.png`, and both as `.jpg` |
 
 `YYYY-MM` is the month on the cover: `2026-12` for December 2026. The dash in the file name is an en dash (–), as in the kit's title.
@@ -68,7 +68,7 @@ Update the kit when it no longer says what arcai.fi and the association's media 
    ```
 
 10. **Put the kit in use.** The finished PDFs replace the old ones in the association's media bank folder in Google Drive, so that the folder holds one kit in each language. Save the changed source in the design system.
-11. **Bring the change to arcai.fi.** The kit is also a page of the website in both languages, `arcai.fi/fi/mediapaketti/` and `arcai.fi/en/media-kit/`, linked from the "Contact and media" page. The pages are the same document as the PDFs: the website builds them from a copy of this template. When the PDFs are approved, run this in the website's repository, `arctic-ai-ry.github.io` in the same GitHub organisation:
+11. **Bring the change to arcai.fi.** The kit is also a page of the website in both languages, `arcai.fi/mediapaketti/` and `arcai.fi/en/media-kit/`, linked from the "Contact and media" page. The pages are the same document as the PDFs: the website builds them from a copy of this template. When the PDFs are approved, run this in the website's repository, `arctic-ai-ry.github.io` in the same GitHub organisation:
 
     ```
     node scripts/sync-media-kit.mjs <path to the design system>
